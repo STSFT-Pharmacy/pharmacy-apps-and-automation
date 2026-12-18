@@ -10,6 +10,4 @@ generated/
 !pharmboard/surgery_clinicians.csv
 !pharmboard/react_app/data/surgery_clinicians.csv
 !pharmboard/tests/fixtures/*
-*.pdf
-!pharmboard/react_app/data/guide.pdf
-!pharmboard/tests/fixtures/*.pdf
+MAINTENANCE.md

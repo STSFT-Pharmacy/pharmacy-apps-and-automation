@@ -1,6 +1,6 @@
 # STSFT Pharmacy automation
 
-Start with [MAINTENANCE.md](MAINTENANCE.md).
+Start with [Maintenance Guide](Pharmacy-Maintenance-Guide.pdf).
 
 **Keep this repository private.** It holds staff names and emails, and the tracker sheet password is in the scripts.
 
