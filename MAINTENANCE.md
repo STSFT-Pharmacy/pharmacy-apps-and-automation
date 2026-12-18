@@ -7,15 +7,16 @@ December 2026
 | System | What it does | Part |
 |---|---|---|
 | Workload Tracker | Ward workload and staffing | 2 |
-| Alerts | Over capacity warnings in Teams | 3 |
-| Live data | Workload history and dashboard | 4 |
-| Power Automate flows | Each flow, step by step | 5 |
-| Shift Swap App | Shift swap requests and approvals | 6 |
-| Phone Book, CIV Supply Manager | Department apps | 7 |
-| New starters and leavers | Giving and removing access | 8 |
-| Databases and lists | What each list is for | 9 |
-| Backups | Backup and restore | 10 |
-| Known limits | What is not covered | 11 |
+| PharmBoard | Reads ward lists for the tracker | 3 |
+| Alerts | Over capacity warnings in Teams | 4 |
+| Live data | Workload history and dashboard | 5 |
+| Power Automate flows | Each flow, step by step | 6 |
+| Shift Swap App | Shift swap requests and approvals | 7 |
+| Phone Book, CIV Supply Manager | Department apps | 8 |
+| New starters and leavers | Giving and removing access | 9 |
+| Databases and lists | What each list is for | 10 |
+| Backups | Backup and restore | 11 |
+| Known limits | What is not covered | 12 |
 
 ### What is maintained
 
@@ -74,7 +75,7 @@ SharePoint lists and Excel files are not inside the solution. They are on the Te
 2. **Check the environment** (top right) says **STSFT Pharmacy**. In the wrong one, nothing will appear.
 3. Choose **Solutions** > **Pharmacy Apps & Automation**.
 
-Some options are only offered inside Teams. If something is missing on the web, use Teams. You need a Power Apps licence (part 8) and access to the team.
+Some options are only offered inside Teams. If something is missing on the web, use Teams. You need a Power Apps licence (part 9) and access to the team.
 
 After editing an app, **save and publish**, or users will not see the change.
 
@@ -185,11 +186,97 @@ If the message is unclear, check what changed recently, then compare the script 
 
 Suggestion: keep one master copy of `ExtractRota` and add that same script to each file.
 
-### PharmBoard changes
+## 3. PharmBoard
+
+### How it is built
+
+A code component (React) placed inside a Power Apps canvas app. It reads reports **in your browser**. Nothing is uploaded or saved, so closing it clears the data.
+
+### What it needs
+
+| Need | Detail |
+|---|---|
+| Ward List report | Required. The **Pharmacy - Ward List** report, PDF or text. You can choose several at once |
+| Unreviewed items report | Optional. Adds unreviewed counts for each patient |
+| Access | A Power Apps licence and access to the app |
+
+Load both reports for the same wards. A patient with nothing in the unreviewed report shows 0, even if their ward was not in it.
+
+### How to use it
+
+1. Press **Choose reports** and pick the files.
+2. Read any red **Check:** warnings before using the numbers.
+3. **Clear any filters**, then press **Copy patients**.
+4. Paste into the tracker's `Import` sheet (part 2).
+
+**Copy patients only copies the patients currently shown.** If a filter is on, the tracker gets low numbers for some wards.
+
+### What it shows
+
+| Area | Shows |
+|---|---|
+| Filters | Narrow by ward, status, admit date and time, and more |
+| No PCP list | Patients with no status, and how long they have waited |
+| Charts | Patients per ward, status split, patients per directorate |
+| Patient table | Every patient, sortable. Click a value to copy it |
+| Guide | Built in user guide |
+
+| Button | Copies |
+|---|---|
+| Copy patients | Patient rows for the tracker (name, X number, date of birth and more, no NHS number) |
+| Copy all ward codes | Ward codes, to paste into Excel |
+| Copy order types | SCH, PRN, NR, STA, ONE |
+
+Copied data is patient data. Only paste it into the tracker.
+
+### Copy patients output (schema)
+
+Tab separated text. The first row holds the column names, then one row per patient shown.
+
+| # | Column | Format | Used by tracker |
+|---|---|---|---|
+| 1 | `ward` | Text, for example `DGC30` | Yes |
+| 2 | `bed` | Text | Yes |
+| 3 | `surname` | Text | |
+| 4 | `forename` | Text | |
+| 5 | `x_number` | Text, hospital number | |
+| 6 | `dob` | `yyyy-mm-dd` | |
+| 7 | `age` | Text, as on the report | |
+| 8 | `sex` | One letter | |
+| 9 | `consultant` | Consultant code | Yes |
+| 10 | `admit_datetime` | `yyyy-mm-dd hh:mm` | Yes |
+| 11 | `notes` | Text, several notes split by `\|` | |
+| 12 | `status_code` | Latest status, for example `UQ`, `TMR` | Yes |
+| 13 | `status_datetime` | `yyyy-mm-dd hh:mm` | Yes |
+| 14 | `status_comment` | Text | |
+| 15 | `unreviewed_total` | Number | Yes |
+| 16 | `unreviewed_sch` | Number | |
+| 17 | `unreviewed_prn` | Number | |
+| 18 | `unreviewed_nr` | Number | |
+| 19 | `unreviewed_sta` | Number | |
+| 20 | `unreviewed_one` | Number | |
+
+- Blank means the report had no value. Columns 15 to 20 are blank if no unreviewed report was loaded.
+- Status columns are blank for patients with no status (No PCP).
+- The tracker finds columns **by name**, so do not rename them. If you change them in `pharmboard/react_app/WardDashboard/lib/clipboard.ts` or `App.tsx`, update `auto_populate` to match.
+
+### If something is wrong
+
+| Problem | Check |
+|---|---|
+| "is not a Ward List or unreviewed items report" | Wrong report, or a scanned picture instead of a text PDF |
+| Unrecognised status code | A new code is in use. It needs adding to the code |
+| Item count does not match the total | Part of the unreviewed report was not read. Check by hand |
+| Items for patients not on the ward list | The two reports cover different wards or times |
+| Wrong medical boarder count | A surgical consultant is missing from the clinician list |
+
+If the report layout changes, the reading rules in `parse.ts` or `unreviewed.ts` must change too.
+
+### Changing PharmBoard
 
 Edit `pharmboard/react_app`, raise the version (see `pharmboard/CLAUDE.md`), build with `dotnet build -c Release` in `react_app/solution`, then import the zip. The surgical clinician list is in both PharmBoard and the tracker, so update both.
 
-## 3. Alerts (Surgery)
+## 4. Alerts (Surgery)
 
 ### How it is built
 
@@ -240,7 +327,7 @@ The **Snapshot** list is the flow's memory, one row per ward group. **Daily Snap
 
 **Snapshot list lost:** make a new list with these columns and re-select it in both flows: Title, CurrentUser, CompareKey, Status (all text, not Choice), Load, Capacity (numbers), LastChangedAt, FlaggedSince, LastAlertedAt, LastNudgedAt, LastCheckedAt (date and time).
 
-## 4. Live data (Surgery)
+## 5. Live data (Surgery)
 
 ### How it is built
 
@@ -252,7 +339,7 @@ The flow **Live Data Tracker** saves each SURG ward to the live data list every 
 - **Add a column:** add it to the list, then fill it in the flow step `Create_item_1`.
 - **List size:** about 500 rows a day. Index the `Time` column and archive old rows every few months.
 
-## 5. Power Automate flows
+## 6. Power Automate flows
 
 A flow is a list of steps that runs by itself on a timer, or when someone presses **Run**. Open them at make.powerautomate.com, in the STSFT Pharmacy environment.
 
@@ -317,9 +404,9 @@ Two steps, `Export_Rota` and `Import_Rota`. Setup is in part 2.
 
 ### Backup job
 
-Saves `SS_Requests` every 12 hours (part 10). It is not in the exported solution, so its steps are not listed here.
+Saves `SS_Requests` every 12 hours (part 11). It is not in the exported solution, so its steps are not listed here.
 
-## 6. Shift Swap App
+## 7. Shift Swap App
 
 ### How it is built
 
@@ -388,14 +475,14 @@ The requester can cancel at any of these three stages (`Cancelled_by_User`).
 
 The app sends no message to the colleague or approver when a request reaches them. They check the app, or see the daily summary.
 
-## 7. Other apps
+## 8. Other apps
 
 | App | Lists | Notes |
 |---|---|---|
 | Phone Book | `pharmacistDB`, `technicianDB`, `phonebookDB` | Staff and phone numbers |
 | CIV Supply Manager | `CIV_Patients`, `CIV_MedCourses`, `CIV_SupplyLog` | **Holds patient data** |
 
-## 8. New starters and leavers
+## 9. New starters and leavers
 
 ### New starter
 
@@ -427,7 +514,7 @@ Shift Swap only checks `pharmacistDB`. Someone listed only in `technicianDB` can
 
 Update `pharmacistDB` or `technicianDB`, remove them from `SS_RBAC` and the summary email list, and remove them from the team. If they owned a flow, move ownership and connections first. Then refresh the staff lists in Excel.
 
-## 9. Databases and lists
+## 10. Databases and lists
 
 All lists are SharePoint lists on the Teams site. There is no separate database server.
 
@@ -464,7 +551,7 @@ The tracker holds **copies** of `pharmacistDB` and `technicianDB` on hidden shee
 | `CIV_MedCourses` | Antibiotic courses per patient | Patient, medicine, indication, consultant, ward, start, planned stop, supply dates, status |
 | `CIV_SupplyLog` | Each supply made | Course, date, supplied by, notes |
 
-## 10. Backups
+## 11. Backups
 
 `SS_Requests` is backed up every 12 hours to **Documents > Admin > Backups**.
 
@@ -491,7 +578,7 @@ Try the SharePoint recycle bin or version history first. These steps are unteste
 5. Re-add the list in the app and publish. Re-select it in Daily Worker.
 6. Turn the flow on and test one request.
 
-## 11. Known limits
+## 12. Known limits
 
 - Alerts and history cover Surgery only.
 - No warning if a flow fails.
