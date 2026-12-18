@@ -1,0 +1,1912 @@
+"Screen_AdminRequestView As screen.'autoLayout_HeaderFooter_ver1.0'":
+    OnVisible: |-
+        =Refresh(SS_Requests);
+        Set(
+            varCurrentRequest, 
+            LookUp(SS_Requests, RequestID = varCurrentRequest.RequestID)
+        )
+
+    ScreenContainer7 As groupContainer.verticalAutoLayoutContainer:
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =16
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        Width: =Parent.Width
+        ZIndex: =1
+
+        HeaderContainer4_1 As groupContainer.horizontalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =75
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            ZIndex: =1
+
+            Label8_1 As Label:
+                Alignment: =Align.Center
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FillPortions: =1
+                FontSize: =25
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: |-
+                    =Copy(varCurrentRequest.RequestID);
+                    Notify("Copied to clipboard", NotificationType.Success)
+                Text: =varCurrentRequest.RequestID
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =2
+
+        MainContainer4_1 As groupContainer.verticalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            ZIndex: =3
+
+            Form1 As form:
+                DataSource: =SS_Requests
+                Item: =varCurrentRequest
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                NumberOfColumns: =2
+                ZIndex: =5
+
+                ShiftType_DataCard2 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="ShiftType"
+                    Default: =ThisItem.ShiftType
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,ShiftType)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =DataCardValue9.Selected
+                    Width: =659
+                    WidthFit: =true
+                    X: =1
+                    Y: =0
+                    ZIndex: =1
+
+                    DataCardKey16 As Label:
+                        AutoHeight: =true
+                        Color: =RGBA(40, 134, 222, 1)
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    DataCardValue9 As combobox:
+                        AccessibleLabel: =If(Parent.Required, Substitute("{0}. Required.", "{0}", Parent.DisplayName), Parent.DisplayName)
+                        DefaultSelectedItems: =Parent.Default
+                        DisplayFields: =["Value"]
+                        DisplayMode: =DisplayMode.View
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        Height: =32
+                        Items: =Choices([@SS_Requests].ShiftType)
+                        PaddingLeft: =12
+                        SearchFields: =["Value"]
+                        SearchItems: =Choices(SS_Requests.ShiftType,DataCardValue9.SearchText)
+                        SelectMultiple: =false
+                        Size: =12
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey16.Y + DataCardKey16.Height + 4
+                        ZIndex: =2
+
+                    ErrorMessage1 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue9.Y + DataCardValue9.Height
+                        ZIndex: =3
+
+                    StarVisible1 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey16.Y
+                        ZIndex: =4
+
+                Requester_DataCard4 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="Requester"
+                    Default: =ThisItem.Requester
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Requester)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =1
+                    ZIndex: =1
+
+                    ErrorMessage30 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue2_2.Y + DataCardValue2_2.Height
+                        ZIndex: =3
+
+                    StarVisible30 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey2_2.Y
+                        ZIndex: =4
+
+                    DataCardKey2_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =RGBA(240, 98, 15, 1)
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: =Parent.DisplayName
+                        TextRole: ="Default"
+                        Tooltip: =Parent.DisplayName
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =true
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =26
+                        Y: =0
+                        ZIndex: =5
+
+                    DataCardValue2_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: ="normal"
+                        Height: =32
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: |-
+                            =Trim(
+                                Left(
+                                    varCurrentRequest.Requester.DisplayName,
+                                    Find("(", varCurrentRequest.Requester.DisplayName) - 1
+                                )
+                            )
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: ="middle"
+                        Visible: =true
+                        Width: =320
+                        Wrap: =true
+                        X: =26
+                        Y: =28
+                        ZIndex: =6
+
+                RotaAdminNotes_DataCard3 As typedDataCard.pcfCoreTextualEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RotaAdminNotes"
+                    Default: =ThisItem.RotaAdminNotes
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RotaAdminNotes)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =DataCardValue13_1.Height + DataCardKey15.Height + 10
+                    MaxLength: =DataSourceInfo([@SS_Requests], DataSourceInfo.MaxLength, RotaAdminNotes)
+                    Required: =false
+                    Update: =
+                    Visible: =If(varCurrentRequest.RotaAdminRequired.Value = "Yes", true, false)
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =6
+                    ZIndex: =1
+
+                    DataCardKey15 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="Rota Admin Notes"
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =0
+                        ZIndex: =1
+
+                    ErrorMessage2 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue13_1.Y + DataCardValue13_1.Height
+                        ZIndex: =3
+
+                    StarVisible2 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey15.Y
+                        ZIndex: =4
+
+                    "DataCardValue13_1 As 'Text box'":
+                        AcceptsFocus: =true
+                        AccessibleLabel: =Parent.DisplayName
+                        ColorBackground: =
+                        ColorText: =
+                        ContentLanguage: =""
+                        DelayOutput: =false
+                        DisplayMode: =If(varUserRole = "RotaAdmin" && varCurrentRequest.Status.Value = "With_RotaAdmin", DisplayMode.Edit, DisplayMode.Disabled)
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: ="normal"
+                        Height: |
+                            =60
+                        Italic: =false
+                        Label: =""
+                        LabelFontSize: =10.5
+                        MaxLength: =-1
+                        Mode: ='TextBox.Mode'.Multiline
+                        OnChange: =false
+                        OnSelect: =false
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Placeholder: =""
+                        Required: =Parent.Required
+                        SpellCheck: =false
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Tooltip: =Parent.DisplayName
+                        Underline: =false
+                        Underlined: =false
+                        Value: =Parent.Default
+                        Visible: =true
+                        Width: =Parent.Width - 48
+                        X: =23
+                        Y: =31
+                        ZIndex: =5
+
+                RequesterDates_DataCard3 As typedDataCard.pcfCoreTextualEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RequesterDates"
+                    Default: =ThisItem.RequesterDates
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RequesterDates)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    MaxLength: =DataSourceInfo([@SS_Requests], DataSourceInfo.MaxLength, RequesterDates)
+                    Required: =false
+                    Update: =
+                    Width: =659
+                    WidthFit: =true
+                    X: =1
+                    Y: =1
+                    ZIndex: =2
+
+                    ErrorMessage25 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue4_2.Y + DataCardValue4_2.Height
+                        ZIndex: =3
+
+                    StarVisible25 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey4_2.Y
+                        ZIndex: =4
+
+                    DataCardKey4_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =RGBA(240, 98, 15, 1)
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: =Parent.DisplayName
+                        TextRole: ="Default"
+                        Tooltip: =Parent.DisplayName
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =true
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =26
+                        Y: =0
+                        ZIndex: =5
+
+                    DataCardValue4_2 As htmlViewer:
+                        AutoHeight: =true
+                        DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =60
+                        HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                        Size: =12
+                        X: =26
+                        Y: =26
+                        ZIndex: =44
+
+                Recipient_DataCard3 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="Recipient"
+                    Default: =ThisItem.Recipient
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Recipient)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =2
+                    ZIndex: =3
+
+                    ErrorMessage29 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue2_3.Y + DataCardValue2_3.Height
+                        ZIndex: =3
+
+                    StarVisible29 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey2_3.Y
+                        ZIndex: =4
+
+                    DataCardKey2_3 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =RGBA(52, 152, 47, 1)
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: =Parent.DisplayName
+                        TextRole: ="Default"
+                        Tooltip: =Parent.DisplayName
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =true
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =26
+                        Y: =0
+                        ZIndex: =5
+
+                    DataCardValue2_3 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: ="normal"
+                        Height: =32
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: |-
+                            =Trim(
+                                Left(
+                                    varCurrentRequest.Recipient.DisplayName,
+                                    Find("(", varCurrentRequest.Recipient.DisplayName) - 1
+                                )
+                            )
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: ="middle"
+                        Visible: =true
+                        Width: =320
+                        Wrap: =true
+                        X: =26
+                        Y: =28
+                        ZIndex: =6
+
+                RecipientDates_DataCard3 As typedDataCard.pcfCoreTextualEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RecipientDates"
+                    Default: =ThisItem.RecipientDates
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RecipientDates)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    MaxLength: =DataSourceInfo([@SS_Requests], DataSourceInfo.MaxLength, RecipientDates)
+                    Required: =false
+                    Update: =
+                    Width: =659
+                    WidthFit: =true
+                    X: =1
+                    Y: =2
+                    ZIndex: =4
+
+                    ErrorMessage28 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue4_3.Y + DataCardValue4_3.Height
+                        ZIndex: =3
+
+                    StarVisible28 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey4_3.Y
+                        ZIndex: =4
+
+                    DataCardKey4_3 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =RGBA(52, 152, 47, 1)
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: =Parent.DisplayName
+                        TextRole: ="Default"
+                        Tooltip: =Parent.DisplayName
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =true
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =26
+                        Y: =0
+                        ZIndex: =5
+
+                    DataCardValue4_3 As htmlViewer:
+                        AutoHeight: =true
+                        DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =60
+                        HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                        Size: =12
+                        X: =26
+                        Y: =26
+                        ZIndex: =45
+
+                RequestType_DataCard3 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RequestType"
+                    Default: =ThisItem.RequestType
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RequestType)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =DataCardValue31.Selected
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =5
+
+                    DataCardKey32 As Label:
+                        AutoHeight: =true
+                        Color: =RGBA(40, 134, 222, 1)
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    DataCardValue31 As combobox:
+                        AccessibleLabel: =If(Parent.Required, Substitute("{0}. Required.", "{0}", Parent.DisplayName), Parent.DisplayName)
+                        DefaultSelectedItems: =Parent.Default
+                        DisplayMode: =DisplayMode.View
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        Height: =32
+                        Items: =Choices([@SS_Requests].RequestType)
+                        PaddingLeft: =12
+                        SelectMultiple: =false
+                        Size: =12
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =38
+                        ZIndex: =2
+
+                    ErrorMessage22 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue31.Y + DataCardValue31.Height
+                        ZIndex: =3
+
+                    StarVisible22 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey32.Y
+                        ZIndex: =4
+
+                RecipientResponse_DataCard3 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RecipientResponse"
+                    Default: =ThisItem.RecipientResponse
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RecipientResponse)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =DataCardValue36.Selected
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =4
+                    ZIndex: =6
+
+                    DataCardKey37 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="Recipient Response"
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    DataCardValue36 As combobox:
+                        AccessibleLabel: =If(Parent.Required, Substitute("{0}. Required.", "{0}", Parent.DisplayName), Parent.DisplayName)
+                        DefaultSelectedItems: =Parent.Default
+                        DisplayMode: =DisplayMode.View
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        Height: =32
+                        Items: =Choices([@SS_Requests].RecipientResponse)
+                        PaddingLeft: =12
+                        SelectMultiple: =false
+                        Size: =12
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =38
+                        ZIndex: =2
+
+                    ErrorMessage27 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue36.Y + DataCardValue36.Height
+                        ZIndex: =3
+
+                    StarVisible27 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey37.Y
+                        ZIndex: =4
+
+                RestDays_DataCard3 As typedDataCard.pcfCoreTextualEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RestDays"
+                    Default: =ThisItem.RestDays
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RestDays)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    MaxLength: =DataSourceInfo([@SS_Requests], DataSourceInfo.MaxLength, RestDays)
+                    Required: =false
+                    Update: =
+                    Width: =1318
+                    WidthFit: =true
+                    X: =0
+                    Y: =3
+                    ZIndex: =7
+
+                    DataCardKey33 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="Rest Days"
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    ErrorMessage23 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue1_2.Y + DataCardValue1_2.Height
+                        ZIndex: =3
+
+                    StarVisible23 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey33.Y
+                        ZIndex: =4
+
+                    DataCardValue1_2 As htmlViewer:
+                        AutoHeight: =true
+                        DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =60
+                        HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                        Size: =12
+                        Width: =Parent.Width - 50
+                        X: =28
+                        Y: =32
+                        ZIndex: =46
+
+                RotaAdminRequired_DataCard2 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RotaAdminRequired"
+                    Default: =ThisItem.RotaAdminRequired
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RotaAdminRequired)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =DataCardValue29.Selected
+                    Visible: =If(varCurrentRequest.RotaAdminRequired.Value = "Yes", true, false)
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =5
+                    ZIndex: =8
+
+                    DataCardKey30 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="Rota Admin Required"
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    DataCardValue29 As combobox:
+                        AccessibleLabel: =If(Parent.Required, Substitute("{0}. Required.", "{0}", Parent.DisplayName), Parent.DisplayName)
+                        DefaultSelectedItems: =Parent.Default
+                        DisplayMode: =DisplayMode.View
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        Height: =32
+                        Items: =Choices([@SS_Requests].RotaAdminRequired)
+                        PaddingLeft: =12
+                        SelectMultiple: =false
+                        Size: =12
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =39
+                        ZIndex: =2
+
+                    ErrorMessage20 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue29.Y + DataCardValue29.Height
+                        ZIndex: =3
+
+                    StarVisible20 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey30.Y
+                        ZIndex: =4
+
+                RotaAdmin_DataCard2 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="RotaAdmin"
+                    Default: =ThisItem.RotaAdmin
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RotaAdmin)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: |-
+                        ={
+                            Claims: "i:0#.f|membership|" & User().Email,
+                            Department: "",
+                            DisplayName: User().FullName,
+                            Email: User().Email,
+                            JobTitle: "",
+                            Picture: ""
+                        }
+                    Visible: =If(varCurrentRequest.RotaAdminRequired.Value = "Yes", true, false)
+                    Width: =659
+                    WidthFit: =true
+                    X: =1
+                    Y: =5
+                    ZIndex: =9
+
+                    DataCardKey31 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="Rota Admin"
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    ErrorMessage21 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue31.Y + DataCardValue31.Height
+                        ZIndex: =3
+
+                    StarVisible21 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey31.Y
+                        ZIndex: =4
+
+                    DataCardValue2_4 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: ="normal"
+                        Height: =32
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: |-
+                            =Trim(
+                                Left(
+                                    varCurrentRequest.RotaAdmin.DisplayName,
+                                    Find("(", varCurrentRequest.RotaAdmin.DisplayName) - 1
+                                )
+                            )
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: ="middle"
+                        Visible: =true
+                        Width: =320
+                        Wrap: =true
+                        X: =32
+                        Y: =40
+                        ZIndex: =5
+
+                Admin_DataCard2 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="Admin"
+                    Default: =ThisItem.Admin
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Admin)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =
+                    Visible: =If(varCurrentRequest.Status.Value = "With_RotaAdmin", false, true)
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =7
+                    ZIndex: =10
+
+                    DataCardKey26 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="GROUP 3 Admin"
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    ErrorMessage16 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue2_5.Y + DataCardValue2_5.Height
+                        ZIndex: =3
+
+                    StarVisible16 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey26.Y
+                        ZIndex: =4
+
+                    DataCardValue2_5 As Label:
+                        AcceptsFocus: =false
+                        Alignment: ="left"
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: ="normal"
+                        Height: =32
+                        Italic: =false
+                        OnChange: =false
+                        OnSelect: =false
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: |-
+                            =If(
+                                IsBlank(varCurrentRequest.Admin.Email),
+                                "NIL",
+                                If(
+                                    "(" in varCurrentRequest.Admin.DisplayName,
+                                    Trim(
+                                        Left(
+                                            varCurrentRequest.Admin.DisplayName,
+                                            Find("(", varCurrentRequest.Admin.DisplayName) - 1
+                                        )
+                                    ),
+                                    varCurrentRequest.Admin.DisplayName
+                                )
+                            )
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: ="middle"
+                        Visible: =true
+                        Width: =320
+                        Wrap: =true
+                        X: =32
+                        Y: =34
+                        ZIndex: =5
+
+                AdminNotes_DataCard3 As typedDataCard.pcfCoreTextualEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="AdminNotes"
+                    Default: =ThisItem.AdminNotes
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,AdminNotes)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: |
+                        =DataCardValue26.Height + DataCardKey27.Height + 20
+                    MaxLength: =DataSourceInfo([@SS_Requests], DataSourceInfo.MaxLength, AdminNotes)
+                    Required: =false
+                    Update: =DataCardValue26.Value
+                    Visible: =If(varCurrentRequest.Status.Value = "With_RotaAdmin", false, true)
+                    Width: =1318
+                    WidthFit: =true
+                    X: =0
+                    Y: =8
+                    ZIndex: =12
+
+                    DataCardKey27 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="GROUP 3 Admin Notes"
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =7
+                        ZIndex: =1
+
+                    "DataCardValue26 As 'Text box'":
+                        AccessibleLabel: =Parent.DisplayName
+                        ColorBackground: =
+                        ColorText: =
+                        DisplayMode: =If(varUserRole = "Admin" && varCurrentRequest.Status.Value = "With_Admin", DisplayMode.Edit, DisplayMode.Disabled)
+                        FontSize: =12
+                        Height: =60
+                        Mode: ='TextBox.Mode'.Multiline
+                        PCFTeamsTheme: ="default"
+                        Required: =Parent.Required
+                        Tooltip: =Parent.DisplayName
+                        Value: =Parent.Default
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =38
+                        ZIndex: =2
+
+                    ErrorMessage17 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =DataCardValue26.Y + DataCardValue26.Height
+                        ZIndex: =3
+
+                    StarVisible17 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey27.Y
+                        ZIndex: =4
+
+                Status_DataCard3 As typedDataCard.pcfCoreComboBoxEditCard:
+                    BorderStyle: =BorderStyle.Solid
+                    DataField: ="Status"
+                    Default: =ThisItem.Status
+                    DisplayMode: =Parent.DisplayMode
+                    DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Status)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    Height: =70
+                    Required: =false
+                    Update: =DataCardValue29.Selected
+                    Width: =659
+                    WidthFit: =true
+                    X: =0
+                    Y: =9
+                    ZIndex: =13
+
+                    DataCardKey29 As Label:
+                        AutoHeight: =true
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =10
+                        ZIndex: =1
+
+                    ErrorMessage19 As Label:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =9
+                        Height: =30
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        Wrap: =true
+                        X: =24
+                        Y: =HtmlText6.Y + HtmlText6.Height
+                        ZIndex: =3
+
+                    StarVisible19 As Label:
+                        Alignment: =Align.Center
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        Height: =20
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        X: =0
+                        Y: =DataCardKey29.Y
+                        ZIndex: =4
+
+                    HtmlText6 As htmlViewer:
+                        HtmlText: |-
+                            =Switch(
+                                varCurrentRequest.Status.Value,
+                                "With_Recipient",
+                                "<span style='background-color:#FF69B4;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Waiting for Colleague</span>",
+                                "With_RotaAdmin",
+                                "<span style='background-color:#FFA500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Short-Notice (Rota Admin)</span>",
+                                "With_Admin",
+                                "<span style='background-color:#00BFFF;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Pending GROUP 3 Admin Approval</span>",
+                                "Approved",
+                                "<span style='background-color:#32CD32;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Swap Approved</span>",
+                                "Declined_by_Recipient",
+                                "<span style='background-color:#FF4500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Declined by " & Trim(
+                                    If(
+                                        Find(
+                                            "(",
+                                            varCurrentRequest.Recipient.DisplayName & "("
+                                        ) > 0,
+                                        Left(
+                                            varCurrentRequest.Recipient.DisplayName,
+                                            Find(
+                                                "(",
+                                                varCurrentRequest.Recipient.DisplayName
+                                            ) - 1
+                                        ),
+                                        varCurrentRequest.Recipient.DisplayName
+                                    )
+                                ) & "</span>",
+                                "Rejected_by_Admin",
+                                "<span style='background-color:#cc0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by GROUP 3 Admin</span>",
+                                "Rejected_by_RotaAdmin",
+                                "<span style='background-color:#DC143C;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by Rota Admin</span>",
+                                "Cancelled_by_User",
+                                "<span style='background-color:#808080;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Request Cancelled by User</span>",
+                                "<span style='background-color:#444444;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Unknown Status</span>",
+                                "Expired",
+                                "<span style='background-color:#8B0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Expired</span>"
+                            )
+                        Width: =Parent.Width-30
+                        X: =24
+                        Y: =30
+                        ZIndex: =6
+
+        FooterContainer2_1 As groupContainer.horizontalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =75
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            ZIndex: =35
+
+            RotaTeamApprove As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Alignment: ="center"
+                BorderColor: =
+                BorderRadius: =10
+                BorderStyle: =""
+                BorderThickness: =0
+                ButtonType: ="Primary"
+                ContentLanguage: =""
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: |-
+                    =If(
+                        (varUserRole = "RotaAdmin" || varUserRole = "SuperUser") &&
+                        User().Email <> varCurrentRequest.Recipient.Email &&
+                        User().Email <> varCurrentRequest.Requester.Email,
+                        DisplayMode.Edit,
+                        DisplayMode.Disabled
+                    )
+                FillColor: =RGBA(35, 209, 96, 1)
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =12
+                FontWeight: ="600"
+                Height: =40
+                HideFromAssistiveTechnologies: =false
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(35, 184, 87, 1)
+                HoverTextColor: =
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: |-
+                    =If(
+                        Confirm(
+                            "Confirm that the rota has been checked for request " & varCurrentRequest.RequestID & "?",
+                            {
+                                Title: "Rota Admin Review",
+                                ConfirmButton: "Approve & Send to Manager",
+                                CancelButton: "Go Back"
+                            }
+                        ),
+                        
+                        // 1. Update the record
+                        Patch(
+                            SS_Requests,
+                            LookUp(SS_Requests, ID = varCurrentRequest.ID),
+                            { 
+                                // Move it to the next stage
+                                Status: {Value: "With_Admin"},
+                                
+                                // Log WHO did the Rota check
+                                RotaAdmin: {
+                                    '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                    Claims: "i:0#.f|membership|" & Lower(User().Email),
+                                    Email: User().Email, 
+                                    DisplayName: User().FullName, 
+                                    Department: "",
+                                    JobTitle: "",
+                                    Picture: ""    
+                                },
+                                
+                                // Capture any notes they wrote
+                                RotaAdminNotes: DataCardValue13_1.Value
+                             }
+                        );
+                    
+                        // 2. Refresh everything
+                        Refresh(SS_Requests);
+                        Set(varCurrentRequest, LookUp(SS_Requests, ID = varCurrentRequest.ID));
+                    
+                        Notify("Rota review complete.", NotificationType.Success);
+                    
+                        Back()
+                    )
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(27, 143, 68, 1)
+                PressedTextColor: =
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="Rota Admin Approve"
+                TextColor: =
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: |-
+                    =varCurrentRequest.Status.Value = "With_RotaAdmin" &&
+                    (varUserRole = "RotaAdmin" || varUserRole = "SuperUser")
+                Width: =120
+                X: =0
+                Y: =0
+                ZIndex: =38
+
+            AdminApprove As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Alignment: ="center"
+                BorderColor: =
+                BorderRadius: =10
+                BorderStyle: =""
+                BorderThickness: =0
+                ButtonType: ="Primary"
+                ContentLanguage: =""
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: |-
+                    =If(
+                        (varUserRole = "Admin" || varUserRole = "SuperUser") &&
+                        User().Email <> varCurrentRequest.Recipient.Email &&
+                        User().Email <> varCurrentRequest.Requester.Email,
+                        DisplayMode.Edit,
+                        DisplayMode.Disabled
+                    )
+                FillColor: =RGBA(35, 209, 96, 1)
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =12
+                FontWeight: ="600"
+                Height: =40
+                HideFromAssistiveTechnologies: =false
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(32, 179, 83, 1)
+                HoverTextColor: =
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: |-
+                    =If(
+                        Confirm(
+                            "Confirm to approve swap request for " & varCurrentRequest.RequestID & "?",
+                            {
+                                Title: "Rota Admin Review",
+                                ConfirmButton: "Approve & Send to Manager",
+                                CancelButton: "Go Back"
+                            }
+                        ),
+                        
+                        // 1. Update the record
+                        Patch(
+                            SS_Requests,
+                            LookUp(SS_Requests, ID = varCurrentRequest.ID),
+                            { 
+                                // Move it to the next stage
+                                Status: {Value: "Approved"},
+                                
+                                // Log WHO did the Rota check
+                                Admin: {
+                                    '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                    Claims: "i:0#.f|membership|" & Lower(User().Email),
+                                    Email: User().Email, 
+                                    DisplayName: User().FullName, 
+                                    Department: "",
+                                    JobTitle: "",
+                                    Picture: ""    
+                                },
+                                
+                                // Capture any notes they wrote
+                                AdminNotes: DataCardValue26.Value
+                             }
+                        );
+                    
+                        // 2. Refresh everything
+                        Refresh(SS_Requests);
+                        Set(varCurrentRequest, LookUp(SS_Requests, ID = varCurrentRequest.ID));
+                    
+                        Notify("Swap Completed.", NotificationType.Success);
+                    )
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(24, 153, 69, 1)
+                PressedTextColor: =
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="GROUP 3 Approve"
+                TextColor: =
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: |-
+                    =varCurrentRequest.Status.Value = "With_Admin" &&
+                    (varUserRole = "Admin" || varUserRole = "SuperUser")
+                Width: =120
+                X: =0
+                Y: =0
+                ZIndex: =39
+
+            RotaTeamReject As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Alignment: ="center"
+                BorderColor: =
+                BorderRadius: =10
+                BorderStyle: =""
+                BorderThickness: =0
+                ButtonType: ="Primary"
+                ContentLanguage: =""
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: |-
+                    =If(
+                        (varUserRole = "RotaAdmin" || varUserRole = "SuperUser") &&
+                        User().Email <> varCurrentRequest.Recipient.Email &&
+                        User().Email <> varCurrentRequest.Requester.Email,
+                        DisplayMode.Edit,
+                        DisplayMode.Disabled
+                    )
+                FillColor: =RGBA(255, 56, 96, 1)
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =12
+                FontWeight: ="600"
+                Height: =40
+                HideFromAssistiveTechnologies: =false
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(212, 47, 80, 1)
+                HoverTextColor: =
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: |-
+                    =If(
+                        Confirm(
+                            "Are you sure you want to REJECT this short-notice request?",
+                            {
+                                Title: "Confirm Rota Rejection",
+                                ConfirmButton: "Yes, Reject",
+                                CancelButton: "No, Go Back"
+                            }
+                        ),
+                        
+                        Patch(
+                            SS_Requests,
+                            LookUp(SS_Requests, ID = varCurrentRequest.ID),
+                            { 
+                                Status: { Value: "Rejected_by_RotaAdmin" },
+                                
+                                RotaAdmin: {
+                                    '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                    Claims: "i:0#.f|membership|" & Lower(User().Email),
+                                    Email: User().Email, 
+                                    DisplayName: User().FullName, 
+                                    Department: "",
+                                    JobTitle: "",
+                                    Picture: ""    
+                                },
+                                
+                                RotaAdminNotes: DataCardValue13_1.Value
+                             }
+                        );
+                    
+                        Refresh(SS_Requests);
+                        Set(varCurrentRequest, LookUp(SS_Requests, ID = varCurrentRequest.ID));
+                    
+                        Notify("Request Rejected by Rota Admin.", NotificationType.Error);
+                    
+                        Back()
+                    )
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(217, 48, 81, 1)
+                PressedTextColor: =
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="Rota Admin Reject"
+                TextColor: =
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: |-
+                    =varCurrentRequest.Status.Value = "With_RotaAdmin" &&
+                    (varUserRole = "RotaAdmin" || varUserRole = "SuperUser")
+                Width: =120
+                X: =0
+                Y: =0
+                ZIndex: =40
+
+            AdminReject As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Alignment: ="center"
+                BorderColor: =
+                BorderRadius: =10
+                BorderStyle: =""
+                BorderThickness: =0
+                ButtonType: ="Primary"
+                ContentLanguage: =""
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: |-
+                    =If(
+                        (varUserRole = "Admin" || varUserRole = "SuperUser") &&
+                        User().Email <> varCurrentRequest.Recipient.Email &&
+                        User().Email <> varCurrentRequest.Requester.Email,
+                        DisplayMode.Edit,
+                        DisplayMode.Disabled
+                    )
+                FillColor: =RGBA(255, 56, 96, 1)
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =12
+                FontWeight: ="600"
+                Height: =40
+                HideFromAssistiveTechnologies: =false
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(217, 50, 83, 1)
+                HoverTextColor: =
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: |-
+                    =If(
+                        Confirm(
+                            "Are you sure you want to REJECT this request?",
+                            {
+                                Title: "Confirm Rota Rejection",
+                                ConfirmButton: "Yes, Reject",
+                                CancelButton: "No, Go Back"
+                            }
+                        ),
+                        
+                        Patch(
+                            SS_Requests,
+                            LookUp(SS_Requests, ID = varCurrentRequest.ID),
+                            { 
+                                Status: { Value: "Rejected_by_Admin" },
+                                
+                                Admin: {
+                                    '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                    Claims: "i:0#.f|membership|" & Lower(User().Email),
+                                    Email: User().Email, 
+                                    DisplayName: User().FullName, 
+                                    Department: "",
+                                    JobTitle: "",
+                                    Picture: ""    
+                                },
+                                
+                                AdminNotes: DataCardValue26.Value
+                             }
+                        );
+                    
+                        Refresh(SS_Requests);
+                        Set(varCurrentRequest, LookUp(SS_Requests, ID = varCurrentRequest.ID));
+                    
+                        Notify("Request Rejected by Admin.", NotificationType.Error);
+                    )
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(186, 41, 70, 1)
+                PressedTextColor: =
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="GROUP 3 Reject"
+                TextColor: =
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: |-
+                    =varCurrentRequest.Status.Value = "With_Admin" &&
+                    (varUserRole = "Admin" || varUserRole = "SuperUser")
+                Width: =120
+                X: =0
+                Y: =0
+                ZIndex: =41
+
+            Back2 As Button:
+                BorderColor: =
+                BorderRadius: |
+                    =10
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: =DisplayMode.Edit
+                FillColor: =RGBA(122, 138, 143, 1)
+                FontSize: =12
+                Height: =40
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(79, 90, 94, 1)
+                HoverTextColor: =
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: =Back()
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(53, 61, 63, 1)
+                PressedTextColor: =
+                Text: ="Back"
+                TextColor: =
+                Visible: =true
+                Width: =96
+                X: =0
+                Y: =0
+                ZIndex: =43
+

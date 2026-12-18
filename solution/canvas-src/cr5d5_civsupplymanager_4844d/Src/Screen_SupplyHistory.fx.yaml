@@ -1,0 +1,146 @@
+Screen_SupplyHistory As screen:
+    LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+
+    Gallery_SupplyHistory As gallery.BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore:
+        BorderColor: =RGBA(243, 242, 241, 1)
+        DelayItemLoading: =true
+        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+        FocusedBorderThickness: =2
+        Height: =637
+        Items: =Filter(CIV_SupplyLog, CourseLookup.Id = varSelectedCourse.ID)
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        TemplatePadding: =0
+        TemplateSize: =HtmlText1.Height + Title3.Height + 30
+        Width: =1288
+        X: =28
+        Y: =83
+        ZIndex: =1
+
+        Title3 As Label:
+            Color: =
+            DisplayMode: =DisplayMode.Edit
+            FontSize: =10.5
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            PCFTeamsTheme: ="default"
+            TabIndex: =-1
+            Text: =ThisItem.SuppliedDate
+            VerticalAlignment: =VerticalAlign.Top
+            Width: =Parent.TemplateWidth - Self.X - 8
+            X: =
+            Y: =0
+            ZIndex: =1
+
+        Subtitle3 As Label:
+            Color: =RGBA(0, 0, 0, 1)
+            DisplayMode: =DisplayMode.Edit
+            FontSize: =9
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            PCFTeamsTheme: ="default"
+            TabIndex: =-1
+            Text: =ThisItem.SuppliedBy.DisplayName
+            VerticalAlignment: =VerticalAlign.Top
+            Width: =Title3.Width
+            X: =Title3.X
+            Y: =Title3.Y + Title3.Height - 6
+            ZIndex: =2
+
+        HtmlText1 As htmlViewer:
+            AutoHeight: =true
+            Color: =RGBA(128, 128, 128, 1)
+            DisabledBorderColor: =RGBA(200, 198, 196, 1)
+            Font: =Font.'Segoe UI'
+            HtmlText: =Substitute(ThisItem.SupplyNotes, Char(10), "<br>")
+            OnSelect: =Select(Parent)
+            Size: =10.5
+            Width: =Parent.Width
+            Y: =35
+            ZIndex: =4
+
+    Label7_2 As Label:
+        AcceptsFocus: =false
+        Alignment: ="left"
+        AutoHeight: =false
+        Color: =
+        ContentLanguage: =""
+        DisplayMode: =DisplayMode.Edit
+        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+        FontSize: =30
+        FontWeight: =FontWeight.Bold
+        Height: =73
+        Italic: =false
+        OnChange: =false
+        OnSelect: =false
+        Overflow: ="Hidden"
+        PaddingBottom: =0
+        PaddingEnd: =0
+        PaddingStart: =0
+        PaddingTop: =0
+        PCFTeamsTheme: ="default"
+        Strikethrough: =false
+        TabIndex: =0
+        Text: ="Supply History"
+        TextRole: ="Default"
+        Tooltip: =""
+        Underline: =false
+        VerticalAlignment: ="middle"
+        Visible: =true
+        Width: =574
+        Wrap: =true
+        X: =28
+        Y: =18
+        ZIndex: =2
+
+    Button9_1 As Button:
+        AcceptsFocus: =true
+        AccessibleLabel: =""
+        Alignment: ="center"
+        BorderColor: =
+        BorderRadius: =0
+        BorderStyle: =""
+        BorderThickness: =0
+        ButtonType: ="Primary"
+        ContentLanguage: =""
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =RGBA(179, 179, 179, 1)
+        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+        FontSize: =10.5
+        FontWeight: ="600"
+        Height: =32
+        HideFromAssistiveTechnologies: =false
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        Italic: =false
+        OnChange: =false
+        OnSelect: =Back()
+        PaddingBottom: =0
+        PaddingEnd: =0
+        PaddingStart: =0
+        PaddingTop: =0
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Strikethrough: =false
+        TabIndex: =0
+        Text: ="Go Back"
+        TextColor: =
+        Tooltip: =""
+        Underline: =false
+        VerticalAlignment: ="middle"
+        Visible: =true
+        Width: =96
+        X: =347
+        Y: =39
+        ZIndex: =3
+

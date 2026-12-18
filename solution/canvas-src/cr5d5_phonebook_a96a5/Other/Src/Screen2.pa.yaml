@@ -1,0 +1,767 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen2:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    Children:
+      - ScreenContainer1_1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =10
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer1_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =App.Theme.Colors.Primary
+                  FillPortions: =0
+                  Height: =68
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =5
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =6
+                  PaddingTop: =8
+                Children:
+                  - ButtonCanvas3_3:
+                      Control: Button@0.0.45
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Appearance: ='ButtonCanvas.Appearance'.Secondary
+                        FillPortions: =1
+                        FontSize: =20
+                        Icon: ="Airplane"
+                        Layout: ='ButtonCanvas.Layout'.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =30
+                        OnSelect: =Navigate(Screen1, ScreenTransition.None)
+                        Text: ="Pharmacists"
+                  - ButtonCanvas3_4:
+                      Control: Button@0.0.45
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Appearance: =
+                        FillPortions: =1
+                        FontSize: =20
+                        Icon: ="Airplane"
+                        Layout: ='ButtonCanvas.Layout'.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =30
+                        OnSelect: =Navigate(Screen2, ScreenTransition.None)
+                        Text: ="Technicians"
+                  - ButtonCanvas3_5:
+                      Control: Button@0.0.45
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Appearance: ='ButtonCanvas.Appearance'.Secondary
+                        FillPortions: =1
+                        FontSize: =20
+                        Icon: ="Airplane"
+                        Layout: ='ButtonCanvas.Layout'.TextOnly
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =30
+                        OnSelect: =Navigate(Screen3, ScreenTransition.None)
+                        Text: ="Phone Book"
+            - BodyContainer1_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  PaddingBottom: =2
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =4
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - SidebarContainer1_1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =If(Screen2.Size = ScreenSize.Small,true, false)
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =10
+                        PaddingBottom: =10
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =10
+                        Visible: =If(Screen2.Size = ScreenSize.Small, !varShowDetail, true)
+                      Children:
+                        - SearchInput1_1:
+                            Control: FluentV8/TextBox@1.7.2
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              ColorBackground: =RGBA(0, 0, 0, 0)
+                              FontSize: =14
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Placeholder: ="Seach name, bleep or speciality"
+                              Width: =300
+                              X: =40
+                              Y: =40
+                        - Gallery1_1:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore
+                            Properties:
+                              BorderColor: =RGBA(54, 176, 75, 1)
+                              FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                              FocusedBorderThickness: =2
+                              Items: |-
+                                =Filter(
+                                    [@technicianDB],
+                                    status.Value = "ACTIVE" &&
+                                    (
+                                        SearchInput1_1.Value in Title ||
+                                        SearchInput1_1.Value in first_name ||
+                                        SearchInput1_1.Value in last_name ||
+                                        SearchInput1_1.Value in bleep ||
+                                        !IsEmpty(Filter(ThisRecord.speciality, SearchInput1_1.Value in Value))
+                                    )
+                                )
+                              LayoutMinHeight: =25
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =Set(varSelectedItgem, ThisItem);
+                                Set(varShowDetail, true)
+                              TemplatePadding: =2
+                              TemplateSize: =50
+                            Children:
+                              - Title1_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =14
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =34
+                                    OnSelect: =Select(Parent)
+                                    TabIndex: =-1
+                                    Text: =ThisItem.Title
+                                    VerticalAlignment: =VerticalAlign.Top
+                                    Width: =Parent.TemplateWidth - Self.X - 8
+                                    X: =
+                                    Y: =((Parent.TemplateHeight - 36) / 2) - 4
+                              - ButtonCanvas1_1:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Height: =47
+                                    OnSelect: =Select(Parent);
+                                    Text: =
+                                    Width: =Parent.Width
+                                    Y: =3
+                              - Icon3_1:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(98, 100, 167, 1)
+                                    DisabledBorderColor: =RGBA(243, 242, 241, 1)
+                                    DisabledColor: =RGBA(220, 220, 220, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    Height: =50
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =ColorFade(RGBA(98, 100, 167, 1), -30%)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.ChevronRight
+                                    OnSelect: =Select(Parent)
+                                    PaddingBottom: =3
+                                    PaddingLeft: =3
+                                    PaddingRight: =3
+                                    PaddingTop: =3
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =ColorFade(RGBA(98, 100, 167, 1), -30%)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =47
+                                    X: =Parent.Width - Self.Width - 10
+                              - Subtitle1_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =11
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =24
+                                    OnSelect: =Select(Parent)
+                                    TabIndex: =-1
+                                    Text: =ThisItem.bleep
+                                    VerticalAlignment: =VerticalAlign.Top
+                                    Width: =Title1_1.Width
+                                    X: =Title1_1.X
+                                    Y: =24
+                  - RightContainer1_1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =7
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        PaddingBottom: =2
+                        PaddingLeft: =2
+                        PaddingRight: =2
+                        PaddingTop: =8
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =If(Screen2.Size = ScreenSize.Small, varShowDetail, true)
+                        Width: =0
+                      Children:
+                        - Container1_1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =60
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =40
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                            Children:
+                              - ButtonCanvas2_1:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FontSize: =30
+                                    Height: =40
+                                    Icon: ="ChevronLeft"
+                                    Layout: ='ButtonCanvas.Layout'.IconBefore
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: =Set(varShowDetail, false)
+                                    Text: =
+                                    Visible: =Screen2.Size = ScreenSize.Small
+                                    Width: =40
+                              - Label1_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    FillPortions: =1
+                                    FontSize: =16
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: =Gallery1_1.Selected.Title
+                        - MainContainer1_1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =16
+                              LayoutMinHeight: =150
+                              LayoutMinWidth: =300
+                              LayoutOverflowY: =LayoutOverflow.Scroll
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                            Children:
+                              - Form1_1:
+                                  Control: Form@2.4.4
+                                  Layout: Vertical
+                                  Properties:
+                                    BorderColor: =RGBA(243, 242, 241, 1)
+                                    DataSource: =technicianDB
+                                    Item: =Gallery1_1.Selected
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                  Children:
+                                    - first_name_DataCard2_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: TextualEdit
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="field_2"
+                                          Default: =ThisItem.first_name
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,first_name)
+                                          MaxLength: =DataSourceInfo([@pharmacistDB], DataSourceInfo.MaxLength, first_name)
+                                          Required: =false
+                                          Width: =258
+                                          X: =0
+                                          Y: =0
+                                        Children:
+                                          - StarVisible15_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =30
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey15_1.Y
+                                          - DataCardKey15_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="First Name"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - ErrorMessage15_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =40
+                                          - TextCanvas2_10:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =Parent.Default
+                                                Width: =230
+                                                X: =24
+                                                Y: =40
+                                    - last_name_DataCard2_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: TextualEdit
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="field_3"
+                                          Default: =ThisItem.last_name
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,last_name)
+                                          MaxLength: =DataSourceInfo([@pharmacistDB], DataSourceInfo.MaxLength, last_name)
+                                          Required: =false
+                                          Width: =258
+                                          X: =1
+                                          Y: =0
+                                        Children:
+                                          - StarVisible16_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =30
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey16_1.Y
+                                          - DataCardKey16_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Last Name"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - ErrorMessage16_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =40
+                                          - TextCanvas2_11:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =Parent.Default
+                                                Width: =234
+                                                X: =24
+                                                Y: =40
+                                    - user_DataCard1_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxEdit
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="user"
+                                          Default: =ThisItem.user
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,user)
+                                          Required: =true
+                                          Width: =297
+                                          X: =2
+                                          Y: =0
+                                        Children:
+                                          - ErrorMessage1_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =
+                                          - DataCardKey1_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Job Title"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - TextCanvas2_19:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =ThisItem.user.JobTitle
+                                                Width: =232
+                                                X: =24
+                                                Y: =32
+                                    - band_DataCard3_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxView
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="field_5"
+                                          Default: =ThisItem.band
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,band)
+                                          Required: =true
+                                          Width: =258
+                                          X: =0
+                                          Y: =1
+                                        Children:
+                                          - DataCardKey28_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Band"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - TextCanvas2_12:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =Text(ThisItem.band.Value)
+                                                Width: =210
+                                                X: =24
+                                                Y: =40
+                                    - team_DataCard3_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxMultiSelectView
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="field_6"
+                                          Default: =ThisItem.team
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,team)
+                                          Required: =false
+                                          Width: =258
+                                          X: =1
+                                          Y: =1
+                                        Children:
+                                          - DataCardKey29_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Team"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - TextCanvas2_13:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =Concat(ThisItem.team, Value, ", ")
+                                                Width: =232
+                                                X: =24
+                                                Y: =40
+                                    - bleep_DataCard2_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: NumberEdit
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="field_8"
+                                          Default: =ThisItem.bleep
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,bleep)
+                                          Required: =false
+                                          Width: =258
+                                          X: =2
+                                          Y: =1
+                                        Children:
+                                          - StarVisible20_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =30
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey20_1.Y
+                                          - DataCardKey20_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Bleep"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - ErrorMessage20_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =40
+                                          - TextCanvas2_14:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =Parent.Default
+                                                Width: =210
+                                                X: =24
+                                                Y: =40
+                                    - speciality_DataCard2_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxMultiSelectEdit
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="field_11"
+                                          Default: =ThisItem.speciality
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,speciality)
+                                          Required: =false
+                                          Width: =258
+                                          X: =0
+                                          Y: =2
+                                        Children:
+                                          - StarVisible22_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =20
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey22_1.Y
+                                          - DataCardKey22_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Speciality"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - ErrorMessage22_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =40
+                                          - TextCanvas2_15:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =Concat(ThisItem.speciality, Value, ", ")
+                                                Width: =232
+                                                X: =26
+                                                Y: =40
+                                    - user_DataCard3_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxView
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="user"
+                                          Default: =ThisItem.user
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,user)
+                                          Required: =true
+                                          Width: =258
+                                          X: =1
+                                          Y: =2
+                                        Children:
+                                          - DataCardKey27_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Email"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =4
+                                          - TextCanvas2_16:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =ThisItem.user.Email
+                                                Width: =232
+                                                X: =26
+                                                Y: =40
+                                    - work_pattern_DataCard2_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: TextualEdit
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="work_pattern"
+                                          Default: =ThisItem.work_pattern
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,work_pattern)
+                                          MaxLength: =DataSourceInfo([@pharmacistDB], DataSourceInfo.MaxLength, work_pattern)
+                                          Required: =false
+                                          Width: =258
+                                          X: =2
+                                          Y: =2
+                                        Children:
+                                          - StarVisible24_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =30
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey24_1.Y
+                                          - DataCardKey24_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Work Pattern"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - ErrorMessage24_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =40
+                                          - TextCanvas2_17:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =Parent.Default
+                                                Width: =230
+                                                X: =24
+                                                Y: =40
+                                    - line_manager_DataCard2_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxEdit
+                                        Properties:
+                                          BorderColor: =RGBA(243, 242, 241, 1)
+                                          DataField: ="line_manager"
+                                          Default: =ThisItem.line_manager
+                                          DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,line_manager)
+                                          Required: =false
+                                          Width: =774
+                                          X: =0
+                                          Y: =3
+                                        Children:
+                                          - StarVisible25_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =20
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey25_1.Y
+                                          - DataCardKey25_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Line Manager"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - ErrorMessage25_1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =40
+                                          - TextCanvas2_18:
+                                              Control: Text@0.0.51
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Justify
+                                                Height: =30
+                                                Size: =16
+                                                Text: =ThisItem.line_manager.DisplayName
+                                                Width: =748
+                                                X: =26
+                                                Y: =40

@@ -1,0 +1,7 @@
+Unit Number   Patient Name          Patients Location Medication                              Px Date          Type
+X052646804    PEWS 13,TEST          DG06-1     Dummy Tablet       1 TAB   ONCE A DAY          07/10/26-1109    SCH RN
+X052646804    PEWS 13,TEST          DG06-1     Dummy Tablet       1 TAB   AS REQUIRED         07/10/26-1110    PRN RN
+                                                                                                              RF
+X 0 5 4 1 0 3 6 8 0  PHA,TEST7      DG06-1     Dummy Solution     5 ML    ONCE ONLY           0 8 / 1 0 / 2 6 - 1 3 0 1    ONE RN
+X000000000    NOTONLIST,TEST        DG06-9     Dummy Bag                                      08/10/26-1302    STA RN
+PRN = 1 SCH = 1 ONCE = 1 STA = 1 Grand Total = 4

@@ -1,0 +1,733 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_AdminDashboard:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =UpdateContext({
+            varStart: Date(Year(Today()), 1, 1),
+            varEnd: Date(Year(Today()), 12, 31)
+        });
+    Children:
+      - ScreenContainer5:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer5:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - Label11:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Alignment: =Align.Center
+                        AutoHeight: =true
+                        FillPortions: =1
+                        FontSize: =If(App.Width < 400, 20, 25)
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="Admin Dashboard"
+                  - Button11_2:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: =10
+                        FillColor: =RGBA(122, 138, 143, 1)
+                        HoverFillColor: =RGBA(79, 90, 94, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Navigate(Screen_ShiftSwapHome)
+                        PressedFillColor: =RGBA(53, 61, 63, 1)
+                        Text: ="Back"
+            - MainContainer5:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Visible: =If(App.Width < 500, false, true)
+                Children:
+                  - Container6_2:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(128, 128, 128, 1)
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =If(Screen_AdminDashboard.Size = ScreenSize.Small, 120, 48)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =2
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        LayoutWrap: =true
+                        PaddingBottom: =8
+                        PaddingLeft: =4
+                        PaddingRight: =4
+                        PaddingTop: =8
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txtSearchID_1:
+                            Control: FluentV8/TextBox@1.7.2
+                            Properties:
+                              FontSize: =12
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Placeholder: ="Search Request ID"
+                              Width: =If(Screen_MyRequests.Size = ScreenSize.Small, Parent.Width, 200)
+                        - cmbPharmacist_1:
+                            Control: FluentV8/ComboBox@1.5.6
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              AllowMultiSelect: =true
+                              AllowSearching: =true
+                              CheckedOptionBackgroundFill: =RGBA(0, 235, 199, 1)
+                              FontSize: =14
+                              Items: =pharmacistDB
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Visible: =false
+                              Width: =200
+                            Children:
+                              - Title2_1:
+                                  Control: FluentV8/ComboBoxDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Title"
+                                    FieldName: ="Title"
+                                    FieldType: ="s"
+                                    Order: =1
+                              - status1_1:
+                                  Control: FluentV8/ComboBoxDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="status"
+                                    FieldName: ="field_7"
+                                    FieldType: ="E"
+                                    Order: =6
+                              - user1_1:
+                                  Control: FluentV8/ComboBoxDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="user"
+                                    FieldName: ="user"
+                                    FieldType: ="E"
+                                    Order: =10
+                        - datesSortToggle_2:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =10
+                              FillColor: =RGBA(122, 138, 143, 1)
+                              HoverFillColor: =RGBA(79, 90, 94, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =Set(
+                                    varSortMode,
+                                    Switch(
+                                        varSortMode,
+                                        "NewestFirst", "OldestFirst",
+                                        "OldestFirst", "EarliestShift",
+                                        "NewestFirst"
+                                    )
+                                )
+                              PressedFillColor: =RGBA(79, 90, 94, 1)
+                              Text: |-
+                                =Switch(
+                                    varSortMode,
+                                    "NewestFirst",   "Newest",
+                                    "OldestFirst",   "Oldest",
+                                    "EarliestShift", "Earliest"
+                                )
+                              Visible: =false
+                              Width: =120
+                        - filterToggle_2:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =10
+                              FillColor: =RGBA(122, 138, 143, 1)
+                              FontSize: =10
+                              HoverFillColor: =RGBA(79, 90, 94, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =Set(
+                                    varAdminFilter,
+                                    Switch(varAdminFilter, "All", "Rota", "Rota", "Admin", "All")
+                                )
+                              PressedFillColor: =RGBA(79, 90, 94, 1)
+                              Text: |-
+                                =Switch(
+                                    varAdminFilter,
+                                    "All", "All Requests",
+                                    "Rota", "Rota Admin Only",
+                                    "Admin", "GROUP 3 Only"
+                                )
+                              Visible: =false
+                              Width: =140
+                        - yearInput1:
+                            Control: FluentV8/TextBox@1.7.2
+                            Properties:
+                              FontSize: =12
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              MaxLength: =4
+                              OnChange: |-
+                                =UpdateContext({
+                                    varStart: Date(Self.Value, 1, 1),
+                                    varEnd: Date(Self.Value, 12, 31)
+                                })
+                              Placeholder: ="Year"
+                              Visible: =false
+                              Width: =60
+                        - cmbPharmacist:
+                            Control: ModernCombobox@1.1.3
+                            Properties:
+                              AccessibleLabel: =
+                              InputTextPlaceholder: ="Select Staff"
+                              ItemDisplayText: =ThisItem.Title
+                              Items: =Sort(pharmacistDB, Title, SortOrder.Ascending)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              SelectMultiple: =false
+                              Width: =200
+                        - Cmb_AdminFilter:
+                            Control: ModernCombobox@1.1.3
+                            Properties:
+                              DefaultSelectedItems: |-
+                                =Filter(
+                                    ["All", "Rota Admin Only", "GROUP 3 Only"],
+                                    Value = Switch(
+                                        varUserRole,
+                                        "Admin", "GROUP 3 Only",
+                                        "RotaAdmin", "Rota Admin Only",
+                                        "All"
+                                    )
+                                )
+                              ItemDisplayText: =ThisItem.Value
+                              Items: |-
+                                =[
+                                    "All",
+                                    "Swap Approved",
+                                    "Waiting for Colleague",
+                                    "Rota Admin Only",
+                                    "GROUP 3 Only",
+                                    "All Rejected",
+                                    "Declined by Colleague",
+                                    "Rejected by Rota Admin",
+                                    "Rejected by GROUP 3",
+                                    "Expired",
+                                    "Cancelled by User"
+                                ]
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              SelectMultiple: =false
+                              Width: =150
+                        - Cmb_SortMode:
+                            Control: ModernCombobox@1.1.3
+                            Properties:
+                              DefaultSelectedItems: =Filter(["Newest First", "Oldest First", "Earliest Shift"], Value = "Earliest Shift")
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =["Newest First", "Oldest First", "Earliest Shift"]
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              SelectMultiple: =false
+                              Width: =140
+                        - Dp_From:
+                            Control: ModernDatePicker@1.0.2
+                            Properties:
+                              DefaultDate: =Today()
+                              Format: =DatePickerFormat.Short
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Placeholder: ="From Date"
+                              Width: =140
+                        - Dp_To:
+                            Control: ModernDatePicker@1.0.2
+                            Properties:
+                              DefaultDate: =DateAdd(Today(), 365, TimeUnit.Days)
+                              Format: =DatePickerFormat.Short
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Placeholder: ="To Date"
+                              Width: =140
+                        - reset_filters:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =10
+                              FillColor: =RGBA(79, 90, 94, 1)
+                              FontSize: =10
+                              HoverFillColor: =RGBA(53, 61, 63, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =Reset(Cmb_AdminFilter);
+                                Reset(Cmb_SortMode);
+                                Reset(Dp_From);
+                                Reset(Dp_To);
+                                Reset(txtSearchID_1);
+                                Reset(cmbPharmacist);
+                              PressedFillColor: =RGBA(0, 0, 0, 1)
+                              Text: ="Reset Filters"
+                        - refresh1_3:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =10
+                              FillColor: =RGBA(122, 138, 143, 1)
+                              FontSize: =10
+                              HoverFillColor: =RGBA(79, 90, 94, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =Refresh(SS_Requests);
+                                Refresh(SS_RBAC);
+                              PressedFillColor: =RGBA(53, 61, 63, 1)
+                              Text: ="Refresh"
+                  - Container3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(224, 237, 255, 1)
+                        FillPortions: =0
+                        Height: =48
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =2
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: |+
+                          =If(Screen_AdminDashboard.Size = ScreenSize.Small, false, true)
+                        Width: =Parent.Width
+                        X: =40
+                        Y: =40
+                      Children:
+                        - Label7:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              Color: =RGBA(0, 0, 0, 1)
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Request ID"
+                              Width: =151
+                        - Label7_1:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Submission Time"
+                              Width: =130
+                        - Label7_2:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Type"
+                              Width: =80
+                        - Label7_3:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Shift"
+                              Width: =80
+                        - Label7_4:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Requester"
+                              Width: =160
+                        - Label7_5:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Recipient"
+                              Width: =160
+                        - Label7_6:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Earliest Shift Date"
+                              Width: =90
+                        - Label7_7:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: ="Status"
+                              Width: =250
+                        - Label7_8:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              Alignment: =Align.Center
+                              FontSize: =12
+                              Height: =Parent.Height
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Text: =
+                              Width: =80
+                  - Gallery1:
+                      Control: Gallery@2.15.0
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore
+                      Properties:
+                        BorderColor: =RGBA(0, 18, 107, 1)
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        FocusedBorderThickness: =2
+                        Items: |-
+                          =If(
+                              Cmb_SortMode.Selected.Value = "Earliest Shift",
+                              Sort(
+                                  Filter(
+                                      SS_Requests,
+                                      (IsBlank(txtSearchID_1.Value) || StartsWith(RequestID, txtSearchID_1.Value)) &&
+                                      (IsBlank(cmbPharmacist.Selected.UserEmailText) || RequesterEmailText = cmbPharmacist.Selected.UserEmailText || RecipientEmailText = cmbPharmacist.Selected.UserEmailText ) &&
+                                      (
+                                          Cmb_AdminFilter.Selected.Value = "All" || 
+                                          (Cmb_AdminFilter.Selected.Value = "Rota Admin Only" && Status.Value = "With_RotaAdmin") ||
+                                          (Cmb_AdminFilter.Selected.Value = "GROUP 3 Only" && Status.Value = "With_Admin") || 
+                                          (Cmb_AdminFilter.Selected.Value = "Swap Approved" && Status.Value = "Approved") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Waiting for Colleague" && Status.Value = "With_Recipient") ||
+                                          (Cmb_AdminFilter.Selected.Value = "All Rejected" && (Status.Value = "Rejected_by_Admin" || Status.Value = "Rejected_by_RotaAdmin" || Status.Value = "Declined_by_Recipient")) ||
+                                          (Cmb_AdminFilter.Selected.Value = "Rejected by Rota Admin" && Status.Value = "Rejected_by_RotaAdmin") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Rejected by GROUP 3" && Status.Value = "Rejected_by_Admin") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Expired" && Status.Value = "Expired") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Cancelled by User" && Status.Value = "Cancelled_by_User") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Declined by Colleague" && Status.Value = "Declined_by_Recipient")
+                                      ) &&
+                                      EarliestShiftDate >= Dp_From.SelectedDate && 
+                                      EarliestShiftDate <= Dp_To.SelectedDate
+                                  ),
+                                  EarliestShiftDate,
+                                  SortOrder.Ascending
+                              ),
+                              Sort(
+                                  Filter(
+                                      SS_Requests,
+                                      (IsBlank(txtSearchID_1.Value) || StartsWith(RequestID, txtSearchID_1.Value)) &&
+                                      (IsBlank(cmbPharmacist.Selected.UserEmailText) || RequesterEmailText = cmbPharmacist.Selected.UserEmailText || RecipientEmailText = cmbPharmacist.Selected.UserEmailText) &&
+                                      (
+                                          Cmb_AdminFilter.Selected.Value = "All" || 
+                                          (Cmb_AdminFilter.Selected.Value = "Rota Admin Only" && Status.Value = "With_RotaAdmin") ||
+                                          (Cmb_AdminFilter.Selected.Value = "GROUP 3 Only" && Status.Value = "With_Admin") || 
+                                          (Cmb_AdminFilter.Selected.Value = "Swap Approved" && Status.Value = "Approved") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Waiting for Colleague" && Status.Value = "With_Recipient") ||
+                                          (Cmb_AdminFilter.Selected.Value = "All Rejected" && (Status.Value = "Rejected_by_Admin" || Status.Value = "Rejected_by_RotaAdmin" || Status.Value = "Declined_by_Recipient")) ||
+                                          (Cmb_AdminFilter.Selected.Value = "Rejected by Rota Admin" && Status.Value = "Rejected_by_RotaAdmin") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Rejected by GROUP 3" && Status.Value = "Rejected_by_Admin") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Expired" && Status.Value = "Expired") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Cancelled by User" && Status.Value = "Cancelled_by_User") ||
+                                          (Cmb_AdminFilter.Selected.Value = "Declined by Colleague" && Status.Value = "Declined_by_Recipient")
+                                      ) &&
+                                      EarliestShiftDate >= Dp_From.SelectedDate && 
+                                      EarliestShiftDate <= Dp_To.SelectedDate
+                                  ),
+                                  Created,
+                                  If(Cmb_SortMode.Selected.Value = "Oldest First", SortOrder.Ascending, SortOrder.Descending)
+                              )
+                          )
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        ShowNavigation: =true
+                        ShowScrollbar: =false
+                        TemplateSize: |+
+                          =If(Screen_MyRequests.Size = ScreenSize.Small, 200, 48)
+                        Width: =
+                      Children:
+                        - Container1_2:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Height: =If(Screen_MyRequests.Size = ScreenSize.Small, 200, 48)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =2
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              LayoutWrap: =true
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =Parent.Width
+                            Children:
+                              - RequestID_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Alignment: =Align.Center
+                                    Font: =Font.Lato
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =48
+                                    OnSelect: |-
+                                      =Copy(ThisItem.RequestID);
+                                      Notify("Copied to clipboard", NotificationType.Success)
+                                    TabIndex: =-1
+                                    Text: =ThisItem.RequestID
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =151
+                                    X: =
+                                    Y: =40
+                              - CreatedAt_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Alignment: =Align.Center
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =48
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: =Text(ThisItem.Created,"dd/mm/yyyy HH:mm")
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =130
+                                    X: =40
+                                    Y: =40
+                              - RequestType_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Alignment: =Align.Center
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =48
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: =ThisItem.RequestType.Value
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =80
+                                    X: =40
+                                    Y: =40
+                              - ShiftType_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Alignment: =Align.Center
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =48
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: =ThisItem.ShiftType.Value
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =80
+                                    X: =40
+                                    Y: =40
+                              - Requester_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Alignment: =Align.Center
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =48
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: |-
+                                      =Trim(
+                                          Left(
+                                              ThisItem.Requester.DisplayName,
+                                              Find("(", ThisItem.Requester.DisplayName) - 1
+                                          )
+                                      )
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =160
+                                    X: =40
+                                    Y: =40
+                              - Recipent_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Alignment: =Align.Center
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =48
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: |-
+                                      =Trim(
+                                          Left(
+                                              ThisItem.Recipient.DisplayName,
+                                              Find("(", ThisItem.Recipient.DisplayName) - 1
+                                          )
+                                      )
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =160
+                                    X: =40
+                                    Y: =40
+                              - EarliestShiftDate_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Alignment: =Align.Center
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =48
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: =Text(ThisItem.EarliestShiftDate, "dd/mm/yyyy")
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =90
+                                    X: =40
+                                    Y: =40
+                              - HtmlText3:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    Font: =Font.'Open Sans'
+                                    HtmlText: |-
+                                      =Switch(
+                                          ThisItem.Status.Value,
+                                          "With_Recipient",
+                                          "<span style='background-color:#FF69B4;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Waiting for Colleague</span>",
+                                          "With_RotaAdmin",
+                                          "<span style='background-color:#FFA500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Short-Notice (Rota Admin)</span>",
+                                          "With_Admin",
+                                          "<span style='background-color:#00BFFF;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Pending GROUP 3 Admin</span>",
+                                          "Approved",
+                                          "<span style='background-color:#32CD32;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Swap Approved</span>",
+                                          "Declined_by_Recipient",
+                                          "<span style='background-color:#FF4500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Declined by Colleague</span>",
+                                          "Rejected_by_Admin",
+                                          "<span style='background-color:#cc0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by G3 Admin</span>",
+                                          "Rejected_by_RotaAdmin",
+                                          "<span style='background-color:#DC143C;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by Rota Admin</span>",
+                                          "Cancelled_by_User",
+                                          "<span style='background-color:#808080;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Cancelled by User</span>",
+                                          "<span style='background-color:#444444;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Unknown Status</span>",
+                                          "Expired",
+                                          "<span style='background-color:#8B0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Expired</span>"
+                                      )
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Width: =If(Screen_MyRequests.Size = ScreenSize.Small, 250, 250)
+                              - Button8_2:
+                                  Control: FluentV8/Button@1.5.13
+                                  Properties:
+                                    BorderRadius: |
+                                      =10
+                                    FillColor: =RGBA(50, 115, 220, 1)
+                                    Height: =30
+                                    HoverFillColor: =RGBA(41, 97, 186, 1)
+                                    OnSelect: |-
+                                      =// 1. Store the clicked row into a global variable called 'varCurrentRequest'
+                                      Set(varCurrentRequest, ThisItem);
+
+                                      // 2. Move to the Details screen
+                                      Navigate(Screen_AdminRequestView, ScreenTransition.Fade)
+                                    PressedFillColor: =RGBA(36, 86, 166, 1)
+                                    Text: ="View"
+                                    Width: =80
+                                    X: =40
+                                    Y: =40
+      - No_items_lable_3:
+          Control: FluentV8/Label@1.8.6
+          Properties:
+            Alignment: =Align.Center
+            AutoHeight: =true
+            Font: =Font.Arial
+            FontSize: =20
+            FontWeight: =FontWeight.Semibold
+            Text: ="No requests found"
+            VerticalAlignment: =VerticalAlign.Middle
+            Visible: =CountRows(Gallery1.AllItems) = 0
+            X: =Parent.Width / 2 - No_items_lable_3.Width /2
+            Y: =Parent.Height / 3 - No_items_lable_3.Height /2
+      - ScreenSmallText:
+          Control: ModernText@1.0.2
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(255, 0, 0, 1)
+            Fill: =RGBA(255, 184, 174, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =336
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =25
+            Text: ="The Screen on this device is too small. Please use a larger screen, such as a computer with a 1920x1080p screen. Tablets are not recommended."
+            Visible: =If(App.Width < 500, true, false)
+            Width: =288
+            X: =App.Width / 2 - ScreenSmallText.Width /2
+            Y: =App.Height / 2 - ScreenSmallText.Height /2

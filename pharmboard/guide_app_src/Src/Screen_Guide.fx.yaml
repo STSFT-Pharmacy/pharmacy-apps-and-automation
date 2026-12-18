@@ -1,0 +1,132 @@
+Screen_Guide As screen:
+    LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    OnVisible: |-
+        =Set(varConverterUrl, "https://dawn-sun-2b2c.ramyarburhan26.workers.dev/ward_list_converter.html")
+
+    lblTitle As Label:
+        AutoHeight: =false
+        Color: =
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =28
+        FontWeight: =FontWeight.Bold
+        Height: =50
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="Ward List Converter  v1.0"
+        Alignment: =Align.Left
+        Width: =900
+        X: =60
+        Y: =24
+        ZIndex: =1
+
+    lblSubtitle As Label:
+        AutoHeight: =false
+        Color: =
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =16
+        FontWeight: =FontWeight.Normal
+        Height: =40
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="Read Ward List reports, filter the patients and save them as Excel tables. Everything runs in your browser: reports are never uploaded."
+        Alignment: =Align.Left
+        Width: =1240
+        X: =60
+        Y: =76
+        ZIndex: =2
+
+    lblHead1 As Label:
+        AutoHeight: =false
+        Color: =RGBA(43, 87, 154, 1)
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =20
+        FontWeight: =FontWeight.Bold
+        Height: =34
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="1. Get started"
+        Alignment: =Align.Left
+        Width: =380
+        X: =60
+        Y: =205
+        ZIndex: =3
+
+    lblBody1 As Label:
+        AutoHeight: =false
+        Color: =
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =15
+        FontWeight: =FontWeight.Normal
+        Height: =440
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="1. Press Download converter (above). The file ward_list_converter.html is saved to your Downloads folder." & Char(10) & "" & Char(10) & "2. Double-click it to open it in Edge or Chrome." & Char(10) & "" & Char(10) & "3. Optional: press Copy all ward codes to put the ward codes on the clipboard, ready to paste into Meditech to run the reports." & Char(10) & "" & Char(10) & "4. Choose the Ward List file(s), PDF or text, or drop them anywhere on the page. Several wards at once are fine." & Char(10) & "" & Char(10) & "5. Read any red Check: lines. They mean a line could not be read or an unknown status code was found. Check these before relying on the output."
+        Alignment: =Align.Left
+        Width: =380
+        X: =60
+        Y: =243
+        ZIndex: =4
+
+    lblHead2 As Label:
+        AutoHeight: =false
+        Color: =RGBA(43, 87, 154, 1)
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =20
+        FontWeight: =FontWeight.Bold
+        Height: =34
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="2. Filter and summarise"
+        Alignment: =Align.Left
+        Width: =380
+        X: =480
+        Y: =205
+        ZIndex: =5
+
+    lblBody2 As Label:
+        AutoHeight: =false
+        Color: =
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =15
+        FontWeight: =FontWeight.Normal
+        Height: =440
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="Ward: tick single wards or a whole group. All / None selects quickly." & Char(10) & "" & Char(10) & "Status code: PRC, PRI, TMR, Q, UQ, any other code found, and None (no status)." & Char(10) & "" & Char(10) & "Admit and Status date/time: Within the last or More than ... ago, quick buttons (24 hrs to 90 days), or a From / To range." & Char(10) & "" & Char(10) & "All filters combine: a patient must pass every one. Reset filters clears them." & Char(10) & "" & Char(10) & "Summary of selected filters: for each ticked ward, the number of patients with each status code, plus a Total row. It follows the filters." & Char(10) & "" & Char(10) & "Click a column heading in the Patients table to sort."
+        Alignment: =Align.Left
+        Width: =380
+        X: =480
+        Y: =243
+        ZIndex: =6
+
+    lblHead3 As Label:
+        AutoHeight: =false
+        Color: =RGBA(43, 87, 154, 1)
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =20
+        FontWeight: =FontWeight.Bold
+        Height: =34
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="3. Save to Excel"
+        Alignment: =Align.Left
+        Width: =380
+        X: =900
+        Y: =205
+        ZIndex: =7
+
+    lblBody3 As Label:
+        AutoHeight: =false
+        Color: =
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =15
+        FontWeight: =FontWeight.Normal
+        Height: =440
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: ="Click the download icon beside Summary of selected filters to save the summary as an Excel table (WardSummary, one row per ward)." & Char(10) & "" & Char(10) & "Click the download icon beside Patients to save the patients you can see as an Excel table (WardList), in the current sort order. With no filters it saves everyone; with filters the file name ends _filtered." & Char(10) & "" & Char(10) & "Dates are saved as text, yyyy-mm-dd hh:mm, and every cell is Text so bed numbers like 3.4 stay as typed." & Char(10) & "" & Char(10) & "Save the Excel file into the shared SharePoint folder."
+        Alignment: =Align.Left
+        Width: =380
+        X: =900
+        Y: =243
+        ZIndex: =8

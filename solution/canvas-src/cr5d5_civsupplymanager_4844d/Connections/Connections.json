@@ -1,0 +1,39 @@
+{
+  "ed8dd5b5-7bfb-442e-b332-478782aa0a63": {
+    "appActions": [
+      "providers/PowerPlatform.Governance/Operations/Read",
+      "providers/PowerPlatform.Governance/Operations/Write"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/releases/v1.0.1769/1.0.1769.4361/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://nhs.sharepoint.com/sites/msteams_6fb023": {
+        "dataSources": {
+          "CIV_MedCourses": {
+            "tableName": "d13639d7-06af-4dac-97e7-68c024873e14"
+          },
+          "CIV_Patients": {
+            "tableName": "3186e3d9-3f7c-4292-8e07-cddfe5f76a4f"
+          },
+          "CIV_SupplyLog": {
+            "tableName": "f2382316-d75f-41cf-b9bc-ba25cda7d80d"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "CIV_MedCourses",
+      "CIV_Patients",
+      "CIV_SupplyLog"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "ed8dd5b5-7bfb-442e-b332-478782aa0a63"
+  }
+}

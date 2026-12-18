@@ -1,0 +1,978 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedexcelonlinebusiness_a6d96"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_7ff8f"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_teams": {
+        "api": {
+          "name": "shared_teams"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedteams_d18e1"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedoffice365_29e1b"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "interval": 10,
+            "frequency": "Minute"
+          }
+        }
+      },
+      "actions": {
+        "Get_settings": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "groups/7952607e-44c6-491e-9217-08001364ccd6",
+              "drive": "b!5LMYOZnd2UWJhbaSa_bvnjeMLl-v2CxJhJWsW3GQAOcIX29p9BWhSIbEk749GBmU",
+              "file": "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF",
+              "table": "{A2E5276E-3EE4-4BCD-A893-C669BBFCB227}"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "GetItems",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "01KYIDJHQL73URHY6SPFFYKTC77DX4Z7JR": "/Surgery Workload Tracker DEMO.xlsx",
+            "tableId": "{A2E5276E-3EE4-4BCD-A893-C669BBFCB227}",
+            "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF": "/Admin/Apps/Workload Tracker/Workload Tracker.xlsx"
+          }
+        },
+        "varPenalty": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varPenalty",
+                "type": "integer",
+                "value": 20
+              }
+            ]
+          },
+          "runAfter": {
+            "varTimeNum": [
+              "Succeeded"
+            ]
+          }
+        },
+        "varMinCapacity": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varMinCapacity",
+                "type": "integer",
+                "value": 50
+              }
+            ]
+          },
+          "runAfter": {
+            "varTimeNum": [
+              "Succeeded"
+            ]
+          }
+        },
+        "varNudgeMins": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varNudgeMins",
+                "type": "integer",
+                "value": 60
+              }
+            ]
+          },
+          "runAfter": {
+            "varTimeNum": [
+              "Succeeded"
+            ]
+          }
+        },
+        "varEscalateMins": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varEscalateMins",
+                "type": "integer",
+                "value": 60
+              }
+            ]
+          },
+          "runAfter": {
+            "varTimeNum": [
+              "Succeeded"
+            ]
+          }
+        },
+        "varShiftCol": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varShiftCol",
+                "type": "string",
+                "value": "@if(less(variables('varTimeNum'), 1200), 'Pharmacist AM', 'Pharmacist PM')"
+              }
+            ]
+          },
+          "runAfter": {
+            "varTimeNum": [
+              "Succeeded"
+            ]
+          }
+        },
+        "varTimeNum": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varTimeNum",
+                "type": "integer",
+                "value": "@int(convertFromUtc(utcNow(), 'GMT Standard Time', 'HHmm'))"
+              }
+            ]
+          },
+          "runAfter": {
+            "Get_settings": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_wards": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "groups/7952607e-44c6-491e-9217-08001364ccd6",
+              "drive": "b!5LMYOZnd2UWJhbaSa_bvnjeMLl-v2CxJhJWsW3GQAOcIX29p9BWhSIbEk749GBmU",
+              "file": "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF",
+              "table": "{68E9B5D9-0E43-4CC0-8992-A66687B6F2E5}"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "GetItems",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "varShiftCol": [
+              "Succeeded"
+            ],
+            "varEscalateMins": [
+              "Succeeded"
+            ],
+            "varNudgeMins": [
+              "Succeeded"
+            ],
+            "varMinCapacity": [
+              "Succeeded"
+            ],
+            "varPenalty": [
+              "Succeeded"
+            ],
+            "varActiveGroups": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "01KYIDJHQL73URHY6SPFFYKTC77DX4Z7JR": "/Surgery Workload Tracker DEMO.xlsx",
+            "tableId": "{68E9B5D9-0E43-4CC0-8992-A66687B6F2E5}",
+            "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF": "/Admin/Apps/Workload Tracker/Workload Tracker.xlsx"
+          }
+        },
+        "Select_users": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Get_wards')?['body/value']",
+            "select": {
+              "User": "@item()?[variables('varShiftCol')]"
+            }
+          },
+          "runAfter": {
+            "Get_pharmacists": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Filter_users": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Select_users')",
+            "where": "@not(empty(item()?['User']))"
+          },
+          "runAfter": {
+            "Select_users": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Users": {
+          "type": "Compose",
+          "inputs": "@union(body('Filter_users'), body('Filter_users'))",
+          "runAfter": {
+            "Filter_users": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Each_pharmacist": {
+          "type": "Foreach",
+          "foreach": "@outputs('Users')",
+          "actions": {
+            "Filter_user_wards": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_wards')?['body/value']",
+                "where": "@equals(item()?[variables('varShiftCol')],items('Each_pharmacist')?['User'])"
+              }
+            },
+            "Select_load": {
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Filter_user_wards')",
+                "select": {
+                  "Load": "@float(if(empty(item()?['TTO Load %']), 0, item()?['TTO Load %']))"
+                }
+              },
+              "runAfter": {
+                "Filter_user_wards": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Load": {
+              "type": "Compose",
+              "inputs": "@mul(float(xpath(xml(json(concat('{\"r\":{\"v\":', string(body('Select_load')), '}}'))), 'sum(/r/v/Load)')), 100)",
+              "runAfter": {
+                "Select_ward_names": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Select_ward_names": {
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Filter_user_wards')",
+                "select": {
+                  "Ward": "@item()?['Ward']"
+                }
+              },
+              "runAfter": {
+                "Select_load": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Capacity": {
+              "type": "Compose",
+              "inputs": "@max(sub(100, mul(variables('varPenalty'), sub(length(body('Filter_user_wards')), 1))), variables('varMinCapacity'))",
+              "runAfter": {
+                "Load": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "CompareKey": {
+              "type": "Compose",
+              "inputs": "@concat(formatNumber(outputs('Load'), '0'), '|', outputs('Capacity'), '|', replace(replace(replace(replace(string(body('Select_ward_names')), '{\"Ward\":\"', ''), '\"}', ''), '[', ''), ']', ''))",
+              "runAfter": {
+                "Capacity": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Filter_pharmacist": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_pharmacists')?['body/value']",
+                "where": "@equals(item()?['Name + Bleep'], items('Each_pharmacist')?['User'])"
+              },
+              "runAfter": {
+                "Append_to_array_variable": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "UserEmail": {
+              "type": "Compose",
+              "inputs": "@coalesce(first(body('Filter_pharmacist'))?['UserEmailText'], '')",
+              "runAfter": {
+                "Filter_pharmacist": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "WardGroup": {
+              "type": "Compose",
+              "inputs": "@replace(replace(replace(replace(string(body('Select_ward_names')), '{\"Ward\":\"', ''), '\"}', ''), '[', ''), ']', '')",
+              "runAfter": {
+                "CompareKey": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Append_to_array_variable": {
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "varActiveGroups",
+                "value": "@outputs('WardGroup')"
+              },
+              "runAfter": {
+                "WardGroup": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Get_snapshot": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "9fc36c4f-d020-4d4a-b9c6-3869fd793e01",
+                  "$filter": "@concat('Title eq ''', replace(outputs('WardGroup'), '''', ''''''), '''')",
+                  "$top": 1
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "UserEmail": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "No_snapshot": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@empty(body('Get_snapshot')?['value'])",
+                      "@true"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Create_snapshot": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                      "table": "9fc36c4f-d020-4d4a-b9c6-3869fd793e01",
+                      "item/Title": "@outputs('WardGroup')"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "PostItem",
+                      "connectionName": "shared_sharepointonline"
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Get_snapshot": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Prev": {
+              "type": "Compose",
+              "inputs": "@coalesce(first(body('Get_snapshot')?['value']), json('{}'))",
+              "runAfter": {
+                "No_snapshot": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "SnapId": {
+              "type": "Compose",
+              "inputs": "@coalesce(outputs('Prev')?['ID'], body('Create_snapshot')?['ID'])",
+              "runAfter": {
+                "Prev": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Chunk_B": {
+              "type": "Scope",
+              "actions": {
+                "IsOver": {
+                  "type": "Compose",
+                  "inputs": "@greater(outputs('Load'), outputs('Capacity'))"
+                },
+                "Changed": {
+                  "type": "Compose",
+                  "inputs": "@not(equals(outputs('CompareKey'), coalesce(outputs('Prev')?['CompareKey'], '')))",
+                  "runAfter": {
+                    "IsOver": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "MinsSinceChange": {
+                  "type": "Compose",
+                  "inputs": "@div(sub(ticks(utcNow()), ticks(coalesce(outputs('Prev')?['LastChangedAt'], '2000-01-01T00:00:00Z'))), 600000000)",
+                  "runAfter": {
+                    "Changed": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "MinsSinceNudge": {
+                  "type": "Compose",
+                  "inputs": "@div(sub(ticks(utcNow()), ticks(coalesce(outputs('Prev')?['LastNudgedAt'], '2000-01-01T00:00:00Z'))), 600000000)",
+                  "runAfter": {
+                    "MinsSinceChange": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "MinsSinceAlert": {
+                  "type": "Compose",
+                  "inputs": "@div(sub(ticks(utcNow()), ticks(coalesce(outputs('Prev')?['LastAlertedAt'], '2000-01-01T00:00:00Z'))), 600000000)",
+                  "runAfter": {
+                    "MinsSinceNudge": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "HandedOver": {
+                  "type": "Compose",
+                  "inputs": "@and(outputs('IsOver'), not(empty(outputs('Prev')?['CurrentUser'])), not(equals(outputs('Prev')?['CurrentUser'], items('Each_pharmacist')?['User'])))",
+                  "runAfter": {
+                    "MinsSinceAlert": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "SendAlert": {
+                  "type": "Compose",
+                  "inputs": "@and(outputs('IsOver'), outputs('Changed'))",
+                  "runAfter": {
+                    "HandedOver": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "SendNudge": {
+                  "type": "Compose",
+                  "inputs": "@and(outputs('IsOver'), not(outputs('Changed')), not(outputs('HandedOver')), greaterOrEquals(outputs('MinsSinceChange'), variables('varNudgeMins')), greaterOrEquals(outputs('MinsSinceNudge'), variables('varNudgeMins')))",
+                  "runAfter": {
+                    "SendAlert": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Escalate": {
+                  "type": "Compose",
+                  "inputs": "@and(outputs('IsOver'), not(outputs('Changed')), greaterOrEquals(outputs('MinsSinceAlert'), variables('varEscalateMins')))",
+                  "runAfter": {
+                    "SendNudge": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "SendResolved": {
+                  "type": "Compose",
+                  "inputs": "@and(not(outputs('IsOver')), equals(outputs('Prev')?['Status'], 'Over'))",
+                  "runAfter": {
+                    "Escalate": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "SnapId": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Conditions": {
+              "type": "Scope",
+              "actions": {
+                "If_SendAlert": {
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@outputs('SendAlert')",
+                          "@true"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Post_message_in_a_chat_or_channel": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "poster": "Flow bot",
+                          "location": "Channel",
+                          "body/recipient/groupId": "7952607e-44c6-491e-9217-08001364ccd6",
+                          "body/recipient/channelId": "19:a3482980fd6240e081d7f4678afe57b2@thread.tacv2",
+                          "body/messageBody": "<p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\">OVER CAPACITY ALERT</strong></b></p><br><p class=\"editor-paragraph\">@{items('Each_pharmacist')?['User']} is currently exceeding the acceptable workload capacity on @{outputs('WardGroup')}.</p><br><p class=\"editor-paragraph\">May require additional assistance.</p><br><p class=\"editor-paragraph\"><a href=\"https://nhs.sharepoint.com/:x:/r/sites/msteams_6fb023/Shared%20Documents/Admin/Apps/Workload%20Tracker/Workload%20Tracker.xlsx?d=wf4050130047e43a6870616b57d97d865&amp;csf=1&amp;web=1&amp;e=pWrTAb&amp;nav=MTVfezk2RkJDOTcwLUQ1RTgtNEFCRS05REY4LTgzRDcxNkE2QjlCN30\" class=\"editor-link\"><b><strong class=\"editor-text-bold\">Click here to access tracker</strong></b></a></p><br><p class=\"editor-paragraph\"><i><em class=\"editor-text-italic\">[This is an automated message]</em></i></p>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                          "operationId": "PostMessageToConversation",
+                          "connectionName": "shared_teams"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                },
+                "If_SendNudge": {
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@and(outputs('SendNudge'), not(empty(outputs('UserEmail'))))",
+                          "@true"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Post_message_in_a_chat_or_channel_1": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "poster": "Flow bot",
+                          "location": "Chat with Flow bot",
+                          "body/recipient": "@outputs('UserEmail')",
+                          "body/messageBody": "<p class=\"editor-paragraph\">Your workload for @{outputs('WardGroup')} is showing over capacity and has not changed for a while.</p><br><p class=\"editor-paragraph\">Please check the workload figures are up to date or request assistance if needed.</p><br><p class=\"editor-paragraph\"><a href=\"https://nhs.sharepoint.com/:x:/r/sites/msteams_6fb023/Shared%20Documents/Admin/Apps/Workload%20Tracker/Workload%20Tracker.xlsx?d=wf4050130047e43a6870616b57d97d865&amp;csf=1&amp;web=1&amp;e=pWrTAb&amp;nav=MTVfezk2RkJDOTcwLUQ1RTgtNEFCRS05REY4LTgzRDcxNkE2QjlCN30\" class=\"editor-link\"><b><strong class=\"editor-text-bold\">Click Here to access tracker</strong></b></a></p><br><p class=\"editor-paragraph\"><i><em class=\"editor-text-italic\">[This is an automated message]</em></i></p>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                          "operationId": "PostMessageToConversation",
+                          "connectionName": "shared_teams"
+                        }
+                      }
+                    },
+                    "Send_an_email_from_a_shared_mailbox_(V2)": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "emailMessage/MailboxAddress": "stsft.pharmacyautomations@nhs.net",
+                          "emailMessage/To": "@outputs('UserEmail')",
+                          "emailMessage/Subject": "Please Update Workload - Workload Tracker",
+                          "emailMessage/Body": "<p class=\"editor-paragraph\">Your workload for @{outputs('WardGroup')} is showing over capacity and has not changed for a while.<br><br>Please check the workload figures are up to date or request assistance if needed.<br><br><a href=\"https://nhs.sharepoint.com/:x:/r/sites/msteams_6fb023/Shared%20Documents/Admin/Apps/Workload%20Tracker/Workload%20Tracker.xlsx?d=wf4050130047e43a6870616b57d97d865&amp;csf=1&amp;web=1&amp;e=pWrTAb&amp;nav=MTVfezk2RkJDOTcwLUQ1RTgtNEFCRS05REY4LTgzRDcxNkE2QjlCN30\" class=\"editor-link\"><b><strong class=\"editor-text-bold\">Click Here to access tracker</strong></b></a><br><br><i><em class=\"editor-text-italic\">[This is an automated message]</em></i></p>",
+                          "emailMessage/Importance": "Normal"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "operationId": "SharedMailboxSendEmailV2",
+                          "connectionName": "shared_office365"
+                        }
+                      },
+                      "runAfter": {
+                        "Post_message_in_a_chat_or_channel_1": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "runAfter": {
+                    "If_SendAlert": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "If_Escalate": {
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@outputs('Escalate')",
+                          "@true"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Post_message_in_a_chat_or_channel_2": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "poster": "Flow bot",
+                          "location": "Channel",
+                          "body/recipient/groupId": "7952607e-44c6-491e-9217-08001364ccd6",
+                          "body/recipient/channelId": "19:a3482980fd6240e081d7f4678afe57b2@thread.tacv2",
+                          "body/messageBody": "<p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\">STILL OVER CAPACITY ALERT</strong></b></p><br><p class=\"editor-paragraph\">@{items('Each_pharmacist')?['User']} on @{outputs('WardGroup')} is still exceeding the acceptable workload capacity.</p><br><p class=\"editor-paragraph\">Please ensure they receive the appropriate assistance.</p><br><p class=\"editor-paragraph\"><a href=\"https://nhs.sharepoint.com/:x:/r/sites/msteams_6fb023/Shared%20Documents/Admin/Apps/Workload%20Tracker/Workload%20Tracker.xlsx?d=wf4050130047e43a6870616b57d97d865&amp;csf=1&amp;web=1&amp;e=pWrTAb&amp;nav=MTVfezk2RkJDOTcwLUQ1RTgtNEFCRS05REY4LTgzRDcxNkE2QjlCN30\" class=\"editor-link\"><b><strong class=\"editor-text-bold\">Click Here to access tracker</strong></b></a></p><br><p class=\"editor-paragraph\"><i><em class=\"editor-text-italic\">[This is an automated message]</em></i></p>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                          "operationId": "PostMessageToConversation",
+                          "connectionName": "shared_teams"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "runAfter": {
+                    "If_SendNudge": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "If_SendResolved": {
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@outputs('SendResolved')",
+                          "@true"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Post_message_in_a_chat_or_channel_3": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "poster": "Flow bot",
+                          "location": "Channel",
+                          "body/recipient/groupId": "7952607e-44c6-491e-9217-08001364ccd6",
+                          "body/recipient/channelId": "19:a3482980fd6240e081d7f4678afe57b2@thread.tacv2",
+                          "body/messageBody": "<p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\">Workload RESOLVED</strong></b></p><br><p class=\"editor-paragraph\">@{items('Each_pharmacist')?['User']} on @{outputs('WardGroup')} is back within acceptable capacity.</p><br><p class=\"editor-paragraph\"><i><em class=\"editor-text-italic\">[This is an automated message]</em></i></p>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                          "operationId": "PostMessageToConversation",
+                          "connectionName": "shared_teams"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "runAfter": {
+                    "If_Escalate": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "If_HandedOver": {
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@and(outputs('HandedOver'), not(empty(outputs('UserEmail'))))",
+                          "@true"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Post_message_in_a_chat_or_channel_4": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "poster": "Flow bot",
+                          "location": "Chat with Flow bot",
+                          "body/recipient": "@outputs('UserEmail')",
+                          "body/messageBody": "<p class=\"editor-paragraph\">You have picked up @{outputs('WardGroup')}.</p><br><p class=\"editor-paragraph\">It is currently at @{formatNumber(outputs('Load'),'0')}% of @{outputs('Capacity')}% capacity.</p><br><p class=\"editor-paragraph\">View the tracker for breakdown of workload &amp; update accordingly.</p><br><p class=\"editor-paragraph\"><a href=\"https://nhs.sharepoint.com/:x:/r/sites/msteams_6fb023/Shared%20Documents/Admin/Apps/Workload%20Tracker/Workload%20Tracker.xlsx?d=wf4050130047e43a6870616b57d97d865&amp;csf=1&amp;web=1&amp;e=pWrTAb&amp;nav=MTVfezk2RkJDOTcwLUQ1RTgtNEFCRS05REY4LTgzRDcxNkE2QjlCN30\" class=\"editor-link\"><b><strong class=\"editor-text-bold\">Click here to access tracker</strong></b></a></p><br><p class=\"editor-paragraph\"><i><em class=\"editor-text-italic\">[This is an automated message]</em></i></p>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                          "operationId": "PostMessageToConversation",
+                          "connectionName": "shared_teams"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "runAfter": {
+                    "If_SendResolved": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "Chunk_B": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Update_snapshot": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "9fc36c4f-d020-4d4a-b9c6-3869fd793e01",
+                  "id": "@int(outputs('SnapId'))",
+                  "item/Title": "@outputs('WardGroup')",
+                  "item/CurrentUser": "@items('Each_pharmacist')?['User']",
+                  "item/CompareKey": "@outputs('CompareKey')",
+                  "item/Status": "@if(outputs('IsOver'),'Over','OK')",
+                  "item/Load": "@outputs('Load')",
+                  "item/Capacity": "@outputs('Capacity')",
+                  "item/LastChangedAt": "@if(outputs('Changed'), utcNow(), outputs('Prev')?['LastChangedAt'])",
+                  "item/FlaggedSince": "@if(outputs('IsOver'), coalesce(outputs('Prev')?['FlaggedSince'], utcNow()), null)",
+                  "item/LastAlertedAt": "@if(or(outputs('SendAlert'), outputs('Escalate')), utcNow(), outputs('Prev')?['LastAlertedAt'])",
+                  "item/LastNudgedAt": "@if(outputs('SendNudge'), utcNow(), outputs('Prev')?['LastNudgedAt'])",
+                  "item/LastCheckedAt": "@utcNow()"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "PatchItem",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "Conditions": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Users": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_pharmacists": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "groups/7952607e-44c6-491e-9217-08001364ccd6",
+              "drive": "b!5LMYOZnd2UWJhbaSa_bvnjeMLl-v2CxJhJWsW3GQAOcIX29p9BWhSIbEk749GBmU",
+              "file": "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF",
+              "table": "{518FD463-3CE2-4C61-A49A-C9EDF2B0A229}"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "GetItems",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "Get_wards": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 5000
+            }
+          },
+          "metadata": {
+            "01KYIDJHQL73URHY6SPFFYKTC77DX4Z7JR": "/Surgery Workload Tracker DEMO.xlsx",
+            "tableId": "{518FD463-3CE2-4C61-A49A-C9EDF2B0A229}",
+            "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF": "/Admin/Apps/Workload Tracker/Workload Tracker.xlsx"
+          }
+        },
+        "varActiveGroups": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varActiveGroups",
+                "type": "array"
+              }
+            ]
+          },
+          "runAfter": {
+            "varTimeNum": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_flagged": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+              "table": "9fc36c4f-d020-4d4a-b9c6-3869fd793e01",
+              "$filter": "Status eq 'Over'",
+              "$top": 500
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {
+            "Each_pharmacist": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Orphaned": {
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Get_flagged')?['body/value']",
+            "where": "@not(contains(variables('varActiveGroups'), item()?['Title']))"
+          },
+          "runAfter": {
+            "Get_flagged": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Each_orphaned": {
+          "type": "Foreach",
+          "foreach": "@body('Orphaned')",
+          "actions": {
+            "Message_the_coordinator": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "poster": "Flow bot",
+                  "location": "Channel",
+                  "body/recipient/groupId": "7952607e-44c6-491e-9217-08001364ccd6",
+                  "body/recipient/channelId": "19:a3482980fd6240e081d7f4678afe57b2@thread.tacv2",
+                  "body/messageBody": "<p class=\"editor-paragraph\">@{items('Each_orphaned')?['Title']} was over capacity but is no longer covered as a group. The wards have been regrouped, so check the new groups.<br><br><a href=\"https://nhs.sharepoint.com/:x:/r/sites/msteams_6fb023/Shared%20Documents/Admin/Apps/Workload%20Tracker/Workload%20Tracker.xlsx?d=wf4050130047e43a6870616b57d97d865&amp;csf=1&amp;web=1&amp;e=pWrTAb&amp;nav=MTVfezk2RkJDOTcwLUQ1RTgtNEFCRS05REY4LTgzRDcxNkE2QjlCN30\" class=\"editor-link\"><b><strong class=\"editor-text-bold\">Click here to access tracker</strong></b></a><br><br><i><em class=\"editor-text-italic\">[This is an automated message]</em></i></p>"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                  "operationId": "PostMessageToConversation",
+                  "connectionName": "shared_teams"
+                }
+              }
+            },
+            "Update_item": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "9fc36c4f-d020-4d4a-b9c6-3869fd793e01",
+                  "id": "@items('Each_orphaned')?['ID']",
+                  "item/CompareKey": "reset",
+                  "item/Status": "OK",
+                  "item/FlaggedSince": "@null"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "PatchItem",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "Message_the_coordinator": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Orphaned": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "greaterOrEquals": [
+                  "@formatDateTime(utcNow(), 'HH:mm')",
+                  "09:00"
+                ]
+              },
+              {
+                "lessOrEquals": [
+                  "@formatDateTime(utcNow(), 'HH:mm')",
+                  "17:00"
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "runAfter": {}
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

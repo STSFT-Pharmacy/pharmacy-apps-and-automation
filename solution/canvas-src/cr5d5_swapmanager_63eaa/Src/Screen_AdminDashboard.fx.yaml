@@ -1,0 +1,1481 @@
+"Screen_AdminDashboard As screen.'autoLayout_HeaderFooter_ver1.0'":
+    OnVisible: |-
+        =UpdateContext({
+            varStart: Date(Year(Today()), 1, 1),
+            varEnd: Date(Year(Today()), 12, 31)
+        });
+
+    ScreenContainer5 As groupContainer.verticalAutoLayoutContainer:
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =16
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        Width: =Parent.Width
+        ZIndex: =1
+
+        HeaderContainer5 As groupContainer.horizontalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =75
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            ZIndex: =2
+
+            Label11 As Label:
+                Alignment: =Align.Center
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FillPortions: =1
+                FontSize: =If(App.Width < 400, 20, 25)
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                Text: ="Admin Dashboard"
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =1
+
+            Button11_2 As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Alignment: ="center"
+                BorderColor: =
+                BorderRadius: =10
+                BorderStyle: =""
+                BorderThickness: =0
+                ButtonType: ="Primary"
+                ContentLanguage: =""
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: =DisplayMode.Edit
+                FillColor: =RGBA(122, 138, 143, 1)
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =10.5
+                FontWeight: ="600"
+                Height: =32
+                HideFromAssistiveTechnologies: =false
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(79, 90, 94, 1)
+                HoverTextColor: =
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: =Navigate(Screen_ShiftSwapHome)
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(53, 61, 63, 1)
+                PressedTextColor: =
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="Back"
+                TextColor: =
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: =true
+                Width: =96
+                X: =0
+                Y: =0
+                ZIndex: =2
+
+        MainContainer5 As groupContainer.verticalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            Visible: =If(App.Width < 500, false, true)
+            ZIndex: =3
+
+            Container6_2 As groupContainer.horizontalAutoLayoutContainer:
+                BorderColor: =RGBA(128, 128, 128, 1)
+                DropShadow: =DropShadow.None
+                FillPortions: =0
+                Height: =If(Screen_AdminDashboard.Size = ScreenSize.Small, 120, 48)
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =2
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                LayoutMode: =LayoutMode.Auto
+                LayoutWrap: =true
+                PaddingBottom: =8
+                PaddingLeft: =4
+                PaddingRight: =4
+                PaddingTop: =8
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                ZIndex: =1
+
+                "txtSearchID_1 As 'Text box'":
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    ColorBackground: =
+                    ColorText: =
+                    ContentLanguage: =""
+                    DelayOutput: =false
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: ="normal"
+                    Height: =32
+                    Italic: =false
+                    Label: =""
+                    LabelFontSize: =10.5
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    MaxLength: =-1
+                    Mode: ="SingleLine"
+                    OnChange: =false
+                    OnSelect: =false
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    Placeholder: ="Search Request ID"
+                    Required: =false
+                    SpellCheck: =false
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Tooltip: =""
+                    Underline: =false
+                    Underlined: =false
+                    Value: =""
+                    Visible: =true
+                    Width: =If(Screen_MyRequests.Size = ScreenSize.Small, Parent.Width, 200)
+                    X: =0
+                    Y: =0
+                    ZIndex: =1
+
+                "cmbPharmacist_1 As 'Combo box'.pcfdataset":
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    AlignInContainer: =AlignInContainer.Start
+                    AllowMultiSelect: =true
+                    AllowSearching: =true
+                    CheckedOptionBackgroundFill: =RGBA(0, 235, 199, 1)
+                    ChevronColor: =
+                    ChevronSize: =12
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =14
+                    Height: =32
+                    Items: =pharmacistDB
+                    Label: =""
+                    LabelFontSize: =10.5
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    MultiSelectDelimiter: =", "
+                    OnChange: =false
+                    OnSelect: =false
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    TabIndex: =0
+                    Text: =""
+                    Tooltip: =""
+                    Visible: =false
+                    Width: =200
+                    X: =0
+                    Y: =0
+                    ZIndex: =2
+
+                    Title2_1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                        FieldDisplayName: ="Title"
+                        FieldName: ="Title"
+                        FieldType: ="s"
+                        Order: =1
+                        Type: ="s"
+                        ZIndex: =1
+
+                    status1_1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                        FieldDisplayName: ="status"
+                        FieldName: ="field_7"
+                        FieldType: ="E"
+                        Order: =6
+                        Type: ="s"
+                        ZIndex: =2
+
+                    user1_1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                        FieldDisplayName: ="user"
+                        FieldName: ="user"
+                        FieldType: ="E"
+                        Order: =10
+                        Type: ="s"
+                        ZIndex: =3
+
+                datesSortToggle_2 As Button:
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    Alignment: ="center"
+                    BorderColor: =
+                    BorderRadius: =10
+                    BorderStyle: =""
+                    BorderThickness: =0
+                    ButtonType: ="Primary"
+                    ContentLanguage: =""
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(122, 138, 143, 1)
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =10.5
+                    FontWeight: ="600"
+                    Height: =32
+                    HideFromAssistiveTechnologies: =false
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(79, 90, 94, 1)
+                    HoverTextColor: =
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: |-
+                        =Set(
+                            varSortMode,
+                            Switch(
+                                varSortMode,
+                                "NewestFirst", "OldestFirst",
+                                "OldestFirst", "EarliestShift",
+                                "NewestFirst"
+                            )
+                        )
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(79, 90, 94, 1)
+                    PressedTextColor: =
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: |-
+                        =Switch(
+                            varSortMode,
+                            "NewestFirst",   "Newest",
+                            "OldestFirst",   "Oldest",
+                            "EarliestShift", "Earliest"
+                        )
+                    TextColor: =
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =false
+                    Width: =120
+                    X: =0
+                    Y: =0
+                    ZIndex: =3
+
+                filterToggle_2 As Button:
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    Alignment: ="center"
+                    BorderColor: =
+                    BorderRadius: =10
+                    BorderStyle: =""
+                    BorderThickness: =0
+                    ButtonType: ="Primary"
+                    ContentLanguage: =""
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(122, 138, 143, 1)
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =10
+                    FontWeight: ="600"
+                    Height: =32
+                    HideFromAssistiveTechnologies: =false
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(79, 90, 94, 1)
+                    HoverTextColor: =
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: |-
+                        =Set(
+                            varAdminFilter,
+                            Switch(varAdminFilter, "All", "Rota", "Rota", "Admin", "All")
+                        )
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(79, 90, 94, 1)
+                    PressedTextColor: =
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: |-
+                        =Switch(
+                            varAdminFilter,
+                            "All", "All Requests",
+                            "Rota", "Rota Admin Only",
+                            "Admin", "GROUP 3 Only"
+                        )
+                    TextColor: =
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =false
+                    Width: =140
+                    X: =0
+                    Y: =0
+                    ZIndex: =4
+
+                "yearInput1 As 'Text box'":
+                    ColorBackground: =
+                    ColorText: =
+                    DisplayMode: =DisplayMode.Edit
+                    FontSize: =12
+                    Height: =32
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    MaxLength: =4
+                    OnChange: |-
+                        =UpdateContext({
+                            varStart: Date(Self.Value, 1, 1),
+                            varEnd: Date(Self.Value, 12, 31)
+                        })
+                    Placeholder: ="Year"
+                    Underlined: =false
+                    Visible: =false
+                    Width: =60
+                    X: =0
+                    Y: =0
+                    ZIndex: =5
+
+                cmbPharmacist As modernCombobox:
+                    AccessibleLabel: =
+                    Appearance: =Appearance.FilledDarker
+                    InputTextPlaceholder: ="Select Staff"
+                    ItemDisplayText: =ThisItem.Title
+                    Items: =Sort(pharmacistDB, Title, SortOrder.Ascending)
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    SelectMultiple: =false
+                    ValidationState: =ValidationState.None
+                    Width: =200
+                    ZIndex: =7
+
+                Cmb_AdminFilter As modernCombobox:
+                    Appearance: =Appearance.FilledDarker
+                    DefaultSelectedItems: |-
+                        =Filter(
+                            ["All", "Rota Admin Only", "GROUP 3 Only"],
+                            Value = Switch(
+                                varUserRole,
+                                "Admin", "GROUP 3 Only",
+                                "RotaAdmin", "Rota Admin Only",
+                                "All"
+                            )
+                        )
+                    ItemDisplayText: =ThisItem.Value
+                    Items: |-
+                        =[
+                            "All",
+                            "Swap Approved",
+                            "Waiting for Colleague",
+                            "Rota Admin Only",
+                            "GROUP 3 Only",
+                            "All Rejected",
+                            "Declined by Colleague",
+                            "Rejected by Rota Admin",
+                            "Rejected by GROUP 3",
+                            "Expired",
+                            "Cancelled by User"
+                        ]
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    SelectMultiple: =false
+                    ValidationState: =ValidationState.None
+                    Width: =150
+                    ZIndex: =8
+
+                Cmb_SortMode As modernCombobox:
+                    Appearance: =Appearance.FilledDarker
+                    DefaultSelectedItems: =Filter(["Newest First", "Oldest First", "Earliest Shift"], Value = "Earliest Shift")
+                    ItemDisplayText: =ThisItem.Value
+                    Items: =["Newest First", "Oldest First", "Earliest Shift"]
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    SelectMultiple: =false
+                    ValidationState: =ValidationState.None
+                    Width: =140
+                    ZIndex: =9
+
+                Dp_From As modernDatePicker:
+                    Appearance: =Appearance.FilledDarker
+                    DefaultDate: =Today()
+                    Format: =DatePickerFormat.Short
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    Placeholder: ="From Date"
+                    ValidationState: =ValidationState.None
+                    Width: =140
+                    ZIndex: =10
+
+                Dp_To As modernDatePicker:
+                    Appearance: =Appearance.FilledDarker
+                    DefaultDate: =DateAdd(Today(), 365, TimeUnit.Days)
+                    Format: =DatePickerFormat.Short
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    Placeholder: ="To Date"
+                    ValidationState: =ValidationState.None
+                    Width: =140
+                    ZIndex: =11
+
+                reset_filters As Button:
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    Alignment: ="center"
+                    BorderColor: =
+                    BorderRadius: =10
+                    BorderStyle: =""
+                    BorderThickness: =0
+                    ButtonType: ="Primary"
+                    ContentLanguage: =""
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(79, 90, 94, 1)
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =10
+                    FontWeight: ="600"
+                    Height: =32
+                    HideFromAssistiveTechnologies: =false
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(53, 61, 63, 1)
+                    HoverTextColor: =
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: |-
+                        =Reset(Cmb_AdminFilter);
+                        Reset(Cmb_SortMode);
+                        Reset(Dp_From);
+                        Reset(Dp_To);
+                        Reset(txtSearchID_1);
+                        Reset(cmbPharmacist);
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(0, 0, 0, 1)
+                    PressedTextColor: =
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Reset Filters"
+                    TextColor: =
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =96
+                    X: =0
+                    Y: =0
+                    ZIndex: =12
+
+                refresh1_3 As Button:
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    Alignment: ="center"
+                    BorderColor: =
+                    BorderRadius: =10
+                    BorderStyle: =""
+                    BorderThickness: =0
+                    ButtonType: ="Primary"
+                    ContentLanguage: =""
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(122, 138, 143, 1)
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =10
+                    FontWeight: ="600"
+                    Height: =32
+                    HideFromAssistiveTechnologies: =false
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(79, 90, 94, 1)
+                    HoverTextColor: =
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: |-
+                        =Refresh(SS_Requests);
+                        Refresh(SS_RBAC);
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(53, 61, 63, 1)
+                    PressedTextColor: =
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Refresh"
+                    TextColor: =
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =96
+                    X: =0
+                    Y: =0
+                    ZIndex: =13
+
+            Container3 As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.None
+                Fill: =RGBA(224, 237, 255, 1)
+                FillPortions: =0
+                Height: =48
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =2
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                LayoutMode: =LayoutMode.Auto
+                PaddingBottom: =8
+                PaddingLeft: =8
+                PaddingRight: =8
+                PaddingTop: =8
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Visible: |
+                    =If(Screen_AdminDashboard.Size = ScreenSize.Small, false, true)
+                Width: =Parent.Width
+                X: =40
+                Y: =40
+                ZIndex: =2
+
+                Label7 As Label:
+                    Alignment: =Align.Center
+                    Color: =RGBA(0, 0, 0, 1)
+                    DisplayMode: =DisplayMode.Edit
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    Text: ="Request ID"
+                    Width: =151
+                    X: =0
+                    Y: =0
+                    ZIndex: =2
+
+                Label7_1 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Submission Time"
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =130
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =3
+
+                Label7_2 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Type"
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =80
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =4
+
+                Label7_3 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Shift"
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =80
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =5
+
+                Label7_4 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Requester"
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =160
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =6
+
+                Label7_5 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Recipient"
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =160
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =7
+
+                Label7_6 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Earliest Shift Date"
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =90
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =8
+
+                Label7_7 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: =FontWeight.Bold
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="Status"
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =250
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =9
+
+                Label7_8 As Label:
+                    AcceptsFocus: =false
+                    Alignment: =Align.Center
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =12
+                    FontWeight: ="normal"
+                    Height: =Parent.Height
+                    Italic: =false
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: =false
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: =
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =80
+                    Wrap: =true
+                    X: =0
+                    Y: =0
+                    ZIndex: =10
+
+            Gallery1 As gallery.BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore:
+                DelayItemLoading: =true
+                FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                FocusedBorderThickness: =2
+                Items: |-
+                    =If(
+                        Cmb_SortMode.Selected.Value = "Earliest Shift",
+                        Sort(
+                            Filter(
+                                SS_Requests,
+                                (IsBlank(txtSearchID_1.Value) || StartsWith(RequestID, txtSearchID_1.Value)) &&
+                                (IsBlank(cmbPharmacist.Selected.UserEmailText) || RequesterEmailText = cmbPharmacist.Selected.UserEmailText || RecipientEmailText = cmbPharmacist.Selected.UserEmailText ) &&
+                                (
+                                    Cmb_AdminFilter.Selected.Value = "All" || 
+                                    (Cmb_AdminFilter.Selected.Value = "Rota Admin Only" && Status.Value = "With_RotaAdmin") ||
+                                    (Cmb_AdminFilter.Selected.Value = "GROUP 3 Only" && Status.Value = "With_Admin") || 
+                                    (Cmb_AdminFilter.Selected.Value = "Swap Approved" && Status.Value = "Approved") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Waiting for Colleague" && Status.Value = "With_Recipient") ||
+                                    (Cmb_AdminFilter.Selected.Value = "All Rejected" && (Status.Value = "Rejected_by_Admin" || Status.Value = "Rejected_by_RotaAdmin" || Status.Value = "Declined_by_Recipient")) ||
+                                    (Cmb_AdminFilter.Selected.Value = "Rejected by Rota Admin" && Status.Value = "Rejected_by_RotaAdmin") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Rejected by GROUP 3" && Status.Value = "Rejected_by_Admin") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Expired" && Status.Value = "Expired") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Cancelled by User" && Status.Value = "Cancelled_by_User") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Declined by Colleague" && Status.Value = "Declined_by_Recipient")
+                                ) &&
+                                EarliestShiftDate >= Dp_From.SelectedDate && 
+                                EarliestShiftDate <= Dp_To.SelectedDate
+                            ),
+                            EarliestShiftDate,
+                            SortOrder.Ascending
+                        ),
+                        Sort(
+                            Filter(
+                                SS_Requests,
+                                (IsBlank(txtSearchID_1.Value) || StartsWith(RequestID, txtSearchID_1.Value)) &&
+                                (IsBlank(cmbPharmacist.Selected.UserEmailText) || RequesterEmailText = cmbPharmacist.Selected.UserEmailText || RecipientEmailText = cmbPharmacist.Selected.UserEmailText) &&
+                                (
+                                    Cmb_AdminFilter.Selected.Value = "All" || 
+                                    (Cmb_AdminFilter.Selected.Value = "Rota Admin Only" && Status.Value = "With_RotaAdmin") ||
+                                    (Cmb_AdminFilter.Selected.Value = "GROUP 3 Only" && Status.Value = "With_Admin") || 
+                                    (Cmb_AdminFilter.Selected.Value = "Swap Approved" && Status.Value = "Approved") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Waiting for Colleague" && Status.Value = "With_Recipient") ||
+                                    (Cmb_AdminFilter.Selected.Value = "All Rejected" && (Status.Value = "Rejected_by_Admin" || Status.Value = "Rejected_by_RotaAdmin" || Status.Value = "Declined_by_Recipient")) ||
+                                    (Cmb_AdminFilter.Selected.Value = "Rejected by Rota Admin" && Status.Value = "Rejected_by_RotaAdmin") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Rejected by GROUP 3" && Status.Value = "Rejected_by_Admin") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Expired" && Status.Value = "Expired") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Cancelled by User" && Status.Value = "Cancelled_by_User") ||
+                                    (Cmb_AdminFilter.Selected.Value = "Declined by Colleague" && Status.Value = "Declined_by_Recipient")
+                                ) &&
+                                EarliestShiftDate >= Dp_From.SelectedDate && 
+                                EarliestShiftDate <= Dp_To.SelectedDate
+                            ),
+                            Created,
+                            If(Cmb_SortMode.Selected.Value = "Oldest First", SortOrder.Ascending, SortOrder.Descending)
+                        )
+                    )
+                Layout: =Layout.Vertical
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                LoadingSpinner: =LoadingSpinner.Data
+                ShowNavigation: =true
+                ShowScrollbar: =false
+                TemplatePadding: =0
+                TemplateSize: |
+                    =If(Screen_MyRequests.Size = ScreenSize.Small, 200, 48)
+                Width: =
+                ZIndex: =3
+
+                Container1_2 As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    Height: =If(Screen_MyRequests.Size = ScreenSize.Small, 200, 48)
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =2
+                    LayoutGridColumnMinWidth: =0
+                    LayoutGridColumns: =6
+                    LayoutGridRowMinHeight: =0
+                    LayoutGridRows: =6
+                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                    LayoutMode: =LayoutMode.Auto
+                    LayoutWrap: =true
+                    PaddingBottom: =8
+                    PaddingLeft: =8
+                    PaddingRight: =8
+                    PaddingTop: =8
+                    RadiusBottomLeft: =0
+                    RadiusBottomRight: =0
+                    RadiusTopLeft: =0
+                    RadiusTopRight: =0
+                    Width: =Parent.Width
+                    ZIndex: =3
+
+                    RequestID_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: =Align.Center
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.Lato
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =320
+                        OnChange: =false
+                        OnSelect: |-
+                            =Copy(ThisItem.RequestID);
+                            Notify("Copied to clipboard", NotificationType.Success)
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =-1
+                        Text: =ThisItem.RequestID
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Middle
+                        Visible: =true
+                        Width: =151
+                        Wrap: =true
+                        X: =
+                        Y: =40
+                        ZIndex: =2
+
+                    CreatedAt_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: =Align.Center
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Normal
+                        Height: =48
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =320
+                        OnChange: =false
+                        OnSelect: =
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =-1
+                        Text: |-
+                            =Text(ThisItem.Created,"dd/mm/yyyy HH:mm")
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Middle
+                        Visible: =true
+                        Width: =130
+                        Wrap: =true
+                        X: =40
+                        Y: =40
+                        ZIndex: =3
+
+                    RequestType_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: =Align.Center
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Normal
+                        Height: =48
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =320
+                        OnChange: =false
+                        OnSelect: =
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =-1
+                        Text: =ThisItem.RequestType.Value
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Middle
+                        Visible: =true
+                        Width: =80
+                        Wrap: =true
+                        X: =40
+                        Y: =40
+                        ZIndex: =4
+
+                    ShiftType_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: =Align.Center
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Normal
+                        Height: =48
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =320
+                        OnChange: =false
+                        OnSelect: =
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =-1
+                        Text: =ThisItem.ShiftType.Value
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Middle
+                        Visible: =true
+                        Width: =80
+                        Wrap: =true
+                        X: =40
+                        Y: =40
+                        ZIndex: =5
+
+                    Requester_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: =Align.Center
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =320
+                        OnChange: =false
+                        OnSelect: =
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =-1
+                        Text: |-
+                            =Trim(
+                                Left(
+                                    ThisItem.Requester.DisplayName,
+                                    Find("(", ThisItem.Requester.DisplayName) - 1
+                                )
+                            )
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Middle
+                        Visible: =true
+                        Width: =160
+                        Wrap: =true
+                        X: =40
+                        Y: =40
+                        ZIndex: =6
+
+                    Recipent_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: =Align.Center
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =320
+                        OnChange: =false
+                        OnSelect: =
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PCFTeamsTheme: ="default"
+                        Strikethrough: =false
+                        TabIndex: =-1
+                        Text: |-
+                            =Trim(
+                                Left(
+                                    ThisItem.Recipient.DisplayName,
+                                    Find("(", ThisItem.Recipient.DisplayName) - 1
+                                )
+                            )
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Middle
+                        Visible: =true
+                        Width: =160
+                        Wrap: =true
+                        X: =40
+                        Y: =40
+                        ZIndex: =7
+
+                    EarliestShiftDate_2 As Label:
+                        AcceptsFocus: =false
+                        Alignment: =Align.Center
+                        AutoHeight: =false
+                        Color: =
+                        ContentLanguage: =""
+                        DisplayMode: =DisplayMode.Edit
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =12
+                        FontWeight: =FontWeight.Normal
+                        Height: =48
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =320
+                        OnChange: =false
+                        OnSelect: =
+                        Overflow: ="Hidden"
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        Strikethrough: =false
+                        TabIndex: =-1
+                        Text: =Text(ThisItem.EarliestShiftDate, "dd/mm/yyyy")
+                        TextRole: ="Default"
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: =VerticalAlign.Middle
+                        Visible: =true
+                        Width: =90
+                        Wrap: =true
+                        X: =40
+                        Y: =40
+                        ZIndex: =8
+
+                    HtmlText3 As htmlViewer:
+                        HtmlText: |-
+                            =Switch(
+                                ThisItem.Status.Value,
+                                "With_Recipient",
+                                "<span style='background-color:#FF69B4;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Waiting for Colleague</span>",
+                                "With_RotaAdmin",
+                                "<span style='background-color:#FFA500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Short-Notice (Rota Admin)</span>",
+                                "With_Admin",
+                                "<span style='background-color:#00BFFF;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Pending GROUP 3 Admin</span>",
+                                "Approved",
+                                "<span style='background-color:#32CD32;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Swap Approved</span>",
+                                "Declined_by_Recipient",
+                                "<span style='background-color:#FF4500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Declined by Colleague</span>",
+                                "Rejected_by_Admin",
+                                "<span style='background-color:#cc0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by G3 Admin</span>",
+                                "Rejected_by_RotaAdmin",
+                                "<span style='background-color:#DC143C;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by Rota Admin</span>",
+                                "Cancelled_by_User",
+                                "<span style='background-color:#808080;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Cancelled by User</span>",
+                                "<span style='background-color:#444444;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Unknown Status</span>",
+                                "Expired",
+                                "<span style='background-color:#8B0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Expired</span>"
+                            )
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Width: =If(Screen_MyRequests.Size = ScreenSize.Small, 250, 250)
+                        ZIndex: =9
+
+                    Button8_2 As Button:
+                        AcceptsFocus: =true
+                        AccessibleLabel: =""
+                        Alignment: ="center"
+                        BorderColor: =
+                        BorderRadius: |
+                            =10
+                        BorderStyle: =""
+                        BorderThickness: =0
+                        ButtonType: ="Primary"
+                        ContentLanguage: =""
+                        DisabledBorderColor: =
+                        DisabledFillColor: =
+                        DisabledTextColor: =
+                        DisplayMode: =DisplayMode.Edit
+                        FillColor: =RGBA(50, 115, 220, 1)
+                        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                        FontSize: =10.5
+                        FontWeight: ="600"
+                        Height: =30
+                        HideFromAssistiveTechnologies: =false
+                        HoverBorderColor: =
+                        HoverFillColor: =RGBA(41, 97, 186, 1)
+                        HoverTextColor: =
+                        Italic: =false
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =32
+                        LayoutMinWidth: =96
+                        OnChange: =false
+                        OnSelect: |-
+                            =// 1. Store the clicked row into a global variable called 'varCurrentRequest'
+                            Set(varCurrentRequest, ThisItem);
+                            
+                            // 2. Move to the Details screen
+                            Navigate(Screen_AdminRequestView, ScreenTransition.Fade)
+                        PaddingBottom: =0
+                        PaddingEnd: =0
+                        PaddingStart: =0
+                        PaddingTop: =0
+                        PressedBorderColor: =
+                        PressedFillColor: =RGBA(36, 86, 166, 1)
+                        PressedTextColor: =
+                        Strikethrough: =false
+                        TabIndex: =0
+                        Text: ="View"
+                        TextColor: =
+                        Tooltip: =""
+                        Underline: =false
+                        VerticalAlignment: ="middle"
+                        Visible: =true
+                        Width: =80
+                        X: =40
+                        Y: =40
+                        ZIndex: =10
+
+    No_items_lable_3 As Label:
+        AcceptsFocus: =false
+        Alignment: =Align.Center
+        AutoHeight: =true
+        Color: =
+        ContentLanguage: =""
+        DisplayMode: =DisplayMode.Edit
+        Font: =Font.Arial
+        FontSize: =20
+        FontWeight: =FontWeight.Semibold
+        Height: =32
+        Italic: =false
+        OnChange: =false
+        OnSelect: =false
+        Overflow: ="Hidden"
+        PaddingBottom: =0
+        PaddingEnd: =0
+        PaddingStart: =0
+        PaddingTop: =0
+        Strikethrough: =false
+        TabIndex: =0
+        Text: ="No requests found"
+        TextRole: ="Default"
+        Tooltip: =""
+        Underline: =false
+        VerticalAlignment: =VerticalAlign.Middle
+        Visible: =CountRows(Gallery1.AllItems) = 0
+        Width: =320
+        Wrap: =true
+        X: =Parent.Width / 2 - No_items_lable_3.Width /2
+        Y: =Parent.Height / 3 - No_items_lable_3.Height /2
+        ZIndex: =2
+
+    ScreenSmallText As modernText:
+        Align: =Align.Center
+        BorderStyle: =""
+        Color: =RGBA(255, 0, 0, 1)
+        Fill: =RGBA(255, 184, 174, 1)
+        Font: =""
+        FontWeight: =FontWeight.Bold
+        Height: =336
+        RadiusBottomLeft: =10
+        RadiusBottomRight: =10
+        RadiusTopLeft: =10
+        RadiusTopRight: =10
+        Size: =25
+        Text: ="The Screen on this device is too small. Please use a larger screen, such as a computer with a 1920x1080p screen. Tablets are not recommended."
+        Visible: =If(App.Width < 500, true, false)
+        Width: =288
+        X: =App.Width / 2 - ScreenSmallText.Width /2
+        Y: =App.Height / 2 - ScreenSmallText.Height /2
+        ZIndex: =3
+

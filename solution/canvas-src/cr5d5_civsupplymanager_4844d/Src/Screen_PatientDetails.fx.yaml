@@ -1,0 +1,886 @@
+Screen_PatientDetails As screen:
+    LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    OnVisible: =
+
+    Label2 As Label:
+        AutoHeight: =false
+        Color: =
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =20
+        FontWeight: =FontWeight.Semibold
+        Height: =43
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: =Gallery1.Selected.PatientName
+        Width: =320
+        X: =28
+        Y: =24
+        ZIndex: =1
+
+    Label3 As Label:
+        AutoHeight: =false
+        Color: =
+        DisplayMode: =DisplayMode.Edit
+        FontSize: =14
+        Height: =40
+        OnChange: =false
+        PCFTeamsTheme: ="default"
+        Text: =Gallery1.Selected.PhoneNumber
+        Width: =320
+        X: =28
+        Y: =83
+        ZIndex: =2
+
+    Gallery2 As gallery.BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore:
+        BorderColor: =RGBA(153, 153, 153, 1)
+        DelayItemLoading: =true
+        Fill: =RGBA(255, 255, 255, 1)
+        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+        FocusedBorderThickness: =2
+        Items: =Sort(Filter(CIV_MedCourses, PatientLookup.Value = Gallery1.Selected.Title && (varShowAll = true || CourseStatus.Value = "Ongoing")), CourseStatus.Value ,SortOrder.Descending)
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        TemplatePadding: =0
+        TemplateSize: =77
+        Width: =1267
+        X: =28
+        Y: =123
+        ZIndex: =3
+
+        Rectangle2 As rectangle:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            DisabledFill: =RGBA(0,0,0,0)
+            Fill: =RGBA(0,0,0,0)
+            FocusedBorderColor: =RGBA(98, 100, 167, 1)
+            Height: =46
+            HoverFill: =RGBA(0,0,0,0)
+            OnSelect: =Select(Parent)
+            PressedFill: =RGBA(0,0,0,0)
+            TabIndex: =0
+            Width: =538
+            Y: =2
+            ZIndex: =2
+
+        Image2 As image:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            Height: =28
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Select(Parent)
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            RadiusBottomLeft: =3
+            RadiusBottomRight: =3
+            RadiusTopLeft: =3
+            RadiusTopRight: =3
+            Visible: =false
+            Width: =28
+            X: =12
+            Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+            ZIndex: =3
+
+        Title2 As Label:
+            AutoHeight: =false
+            Color: =
+            DisplayMode: =DisplayMode.Edit
+            FontSize: =20
+            FontWeight: =FontWeight.Semibold
+            Height: =46
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            PCFTeamsTheme: ="default"
+            TabIndex: =-1
+            Text: =ThisItem.MedicationName
+            VerticalAlignment: =VerticalAlign.Top
+            Width: =302
+            X: =60
+            Y: =2
+            ZIndex: =4
+
+        Subtitle2 As Label:
+            AutoHeight: =false
+            Color: =
+            DisplayMode: =DisplayMode.Edit
+            FontSize: =15
+            FontWeight: =FontWeight.Normal
+            Height: =35
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            PCFTeamsTheme: ="default"
+            TabIndex: =-1
+            Text: =ThisItem.Indication
+            VerticalAlignment: =VerticalAlign.Top
+            Width: =227
+            X: =62
+            Y: =29
+            ZIndex: =5
+
+        Circle1 As circle:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(98, 100, 167, 1)
+            Fill: |-
+                =If(ThisItem.CourseStatus.Value = "Completed", Color.Blue,
+                
+                If(DateAdd(ThisItem.LastSupplyDate, 14, TimeUnit.Days) <= Today(), Color.Red, Color.Green)
+                )
+            Height: =40
+            HoverFill: =
+            OnSelect: =Select(Parent)
+            PressedFill: =RGBA(98, 100, 167, 1)
+            Width: =40
+            X: =12
+            Y: =14
+            ZIndex: =6
+
+        Label4 As Label:
+            AutoHeight: =false
+            Color: =
+            DisplayMode: =DisplayMode.Edit
+            FontSize: =12
+            FontWeight: =FontWeight.Semibold
+            Height: =37
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            PCFTeamsTheme: ="default"
+            Text: ="Ward"
+            Width: =61
+            X: =281
+            Y: =0
+            ZIndex: =7
+
+        Label5 As Label:
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            DisplayMode: =DisplayMode.Edit
+            FontSize: =12
+            Height: =35
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            PCFTeamsTheme: ="default"
+            Text: =ThisItem.Ward
+            Width: =73
+            X: =262
+            Y: =30
+            ZIndex: =8
+
+        Label4_1 As Label:
+            AcceptsFocus: =false
+            Alignment: ="left"
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: ="Consultant"
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: =VerticalAlign.Middle
+            Visible: =true
+            Width: =134
+            Wrap: =true
+            X: =367
+            Y: =0
+            ZIndex: =9
+
+        Label5_1 As Label:
+            AcceptsFocus: =false
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: ="normal"
+            Height: =34
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: =ThisItem.Consultant
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =159
+            Wrap: =true
+            X: =322
+            Y: =30
+            ZIndex: =10
+
+        Label4_2 As Label:
+            AcceptsFocus: =false
+            Alignment: ="left"
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: ="Start Date"
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =134
+            Wrap: =true
+            X: =489
+            Y: =0
+            ZIndex: =11
+
+        Label5_2 As Label:
+            AcceptsFocus: =false
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: ="normal"
+            Height: =37
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: =Text(ThisItem.StartDate, "dd/mm/yyyy")
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =134
+            Wrap: =true
+            X: =460
+            Y: =27
+            ZIndex: =12
+
+        Label4_3 As Label:
+            AcceptsFocus: =false
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: =FontWeight.Semibold
+            Height: =32
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: ="Planned End Date"
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =162
+            Wrap: =true
+            X: =579
+            Y: =0
+            ZIndex: =13
+
+        Label5_3 As Label:
+            AcceptsFocus: =false
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: ="normal"
+            Height: =27
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: =Text(ThisItem.PlannedStopDate, "dd/mm/yyyy")
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =134
+            Wrap: =true
+            X: =593
+            Y: =28
+            ZIndex: =14
+
+        Button1 As Button:
+            BorderColor: =
+            DisabledBorderColor: =
+            DisabledFillColor: =
+            DisabledTextColor: =
+            DisplayMode: =DisplayMode.Edit
+            FillColor: =RGBA(39, 113, 194, 1)
+            FontSize: =14
+            FontWeight: =FontWeight.Bold
+            Height: =29
+            HoverBorderColor: =
+            HoverFillColor: =
+            HoverTextColor: =
+            OnChange: =false
+            OnSelect: |-
+                =Set(varSelectedCourse, ThisItem);
+                Navigate(Screen_LogAction)
+            PCFTeamsTheme: ="default"
+            PressedBorderColor: =
+            PressedFillColor: =
+            PressedTextColor: =
+            Text: ="SUPPLY"
+            TextColor: =
+            Visible: =ThisItem.CourseStatus.Value = "Ongoing"
+            Width: =83
+            X: =1184
+            Y: =0
+            ZIndex: =15
+
+        Label4_4 As Label:
+            AcceptsFocus: =false
+            Alignment: ="left"
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: ="Last Supply Date"
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =185
+            Wrap: =true
+            X: =756
+            Y: =0
+            ZIndex: =16
+
+        Label5_4 As Label:
+            AcceptsFocus: =false
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: ="normal"
+            Height: =29
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            Strikethrough: =false
+            TabIndex: =0
+            Text: =Text(ThisItem.LastSupplyDate, "dd/mm/yyyy")
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =134
+            Wrap: =true
+            X: =756
+            Y: =27
+            ZIndex: =17
+
+        Button1_1 As Button:
+            AcceptsFocus: =true
+            AccessibleLabel: =""
+            Alignment: ="center"
+            BorderColor: =
+            BorderRadius: =0
+            BorderStyle: =""
+            BorderThickness: =0
+            ButtonType: ="Primary"
+            ContentLanguage: =""
+            DisabledBorderColor: =
+            DisabledFillColor: =
+            DisabledTextColor: =
+            DisplayMode: =DisplayMode.Edit
+            FillColor: =RGBA(221, 79, 14, 1)
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =14
+            FontWeight: =FontWeight.Bold
+            Height: =If(Button1.Visible = false, Button1.Height * 2 + 5, Button1.Height)
+            HideFromAssistiveTechnologies: =false
+            HoverBorderColor: =
+            HoverFillColor: =
+            HoverTextColor: =
+            Italic: =false
+            OnChange: =false
+            OnSelect: |-
+                =Set(varSelectedCourse, ThisItem);
+                Navigate(Screen_SupplyHistory)
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            PressedBorderColor: =
+            PressedFillColor: =
+            PressedTextColor: =
+            Strikethrough: =false
+            TabIndex: =0
+            Text: ="View"
+            TextColor: =
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =83
+            X: =1184
+            Y: =If(Button1.Visible = false, 0, 37)
+            ZIndex: =18
+
+        Button1_2 As Button:
+            AcceptsFocus: =true
+            AccessibleLabel: =""
+            Alignment: ="center"
+            BorderColor: =
+            BorderRadius: =0
+            BorderStyle: =""
+            BorderThickness: =0
+            ButtonType: ="Primary"
+            ContentLanguage: =""
+            DisabledBorderColor: =
+            DisabledFillColor: =
+            DisabledTextColor: =
+            DisplayMode: =DisplayMode.Edit
+            FillColor: =RGBA(99, 139, 44, 1)
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =14
+            FontWeight: =FontWeight.Bold
+            Height: =56
+            HideFromAssistiveTechnologies: =false
+            HoverBorderColor: =
+            HoverFillColor: =
+            HoverTextColor: =
+            Italic: =false
+            OnChange: =false
+            OnSelect: |-
+                =If(
+                    Confirm("Are you sure you want to mark this course as COMPLETED?"),
+                
+                    // ACTION 1: Update the Course Status in CIV_MedCourses
+                    Patch(
+                        CIV_MedCourses,
+                        ThisItem,
+                        { CourseStatus: { Value: "Completed" } }
+                    );
+                
+                    // ACTION 2: Create an automatic entry in the CIV_SupplyLog (Audit Trail)
+                    Patch(
+                        CIV_SupplyLog,
+                        Defaults(CIV_SupplyLog),
+                        {
+                            Title: "Course Completion",
+                            SupplyNotes: "Treatment course marked as COMPLETED.",
+                            SuppliedDate: Now(),
+                            
+                            // Link it to the current medication course
+                            CourseLookup: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                                Id: ThisItem.ID,
+                                Value: ThisItem.Title
+                            },
+                
+                            // Capture the current user's details
+                            SuppliedBy: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                Claims: "i:0#.f|membership|" & User().Email,
+                                Department: "",
+                                DisplayName: User().FullName,
+                                Email: User().Email,
+                                JobTitle: "",
+                                Picture: ""
+                            }
+                        }
+                    );
+                
+                    Notify("Course completed and audit log created.", NotificationType.Success)
+                )
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            PCFTeamsTheme: ="default"
+            PressedBorderColor: =
+            PressedFillColor: =
+            PressedTextColor: =
+            Strikethrough: =false
+            TabIndex: =0
+            Text: ="Mark As Complete"
+            TextColor: =
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =ThisItem.CourseStatus.Value = "Ongoing"
+            Width: =97
+            X: =1074
+            Y: =8
+            ZIndex: =19
+
+        Label4_5 As Label:
+            AcceptsFocus: =false
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            Strikethrough: =false
+            TabIndex: =0
+            Text: ="Next Due"
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =true
+            Width: =134
+            Wrap: =true
+            X: =920
+            Y: =0
+            ZIndex: =20
+
+        Label5_5 As Label:
+            AcceptsFocus: =false
+            Alignment: =Align.Center
+            AutoHeight: =false
+            Color: =
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: ="'Segoe UI', 'Open Sans', sans-serif"
+            FontSize: =12
+            FontWeight: ="normal"
+            Height: =48
+            Italic: =false
+            OnChange: =false
+            OnSelect: =Select(Parent)
+            Overflow: ="Hidden"
+            PaddingBottom: =0
+            PaddingEnd: =0
+            PaddingStart: =0
+            PaddingTop: =0
+            Strikethrough: =false
+            TabIndex: =0
+            Text: |-
+                =If(ThisItem.CourseStatus.Value = "Completed", "Completed",
+                Text(DateTimeValue(ThisItem.NextSupplyDue), "dd/mm/yyyy") & 
+                " (" & DateDiff(Today(), DateTimeValue(ThisItem.NextSupplyDue), TimeUnit.Days) & " days left)"
+                )
+            TextRole: ="Default"
+            Tooltip: =""
+            Underline: =false
+            VerticalAlignment: ="middle"
+            Visible: =If(Text(ThisItem.LastSupplyDate) = "", false, true)
+            Width: =98
+            Wrap: =true
+            X: =941
+            Y: =24
+            ZIndex: =21
+
+    Label3_1 As Label:
+        AcceptsFocus: =false
+        Alignment: ="left"
+        AutoHeight: =false
+        Color: =
+        ContentLanguage: =""
+        DisplayMode: =DisplayMode.Edit
+        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+        FontSize: =16
+        FontWeight: =FontWeight.Semibold
+        Height: =32
+        Italic: =false
+        OnChange: =false
+        OnSelect: =false
+        Overflow: ="Hidden"
+        PaddingBottom: =0
+        PaddingEnd: =0
+        PaddingStart: =0
+        PaddingTop: =0
+        Strikethrough: =false
+        TabIndex: =0
+        Text: =Gallery1.Selected.Title
+        TextRole: ="Default"
+        Tooltip: =""
+        Underline: =false
+        VerticalAlignment: ="middle"
+        Visible: =true
+        Width: =320
+        Wrap: =true
+        X: =28
+        Y: =59
+        ZIndex: =4
+
+    Button7 As Button:
+        BorderColor: =
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =
+        Height: =32
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        OnChange: =false
+        OnSelect: |-
+            =NewForm(frmNewMed);
+            Set(varSelectedPatient, Gallery1.Selected);
+            Navigate(Screen_NewMedCourse)
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Text: ="New Course"
+        TextColor: =
+        Width: =96
+        X: =1181
+        Y: =59
+        ZIndex: =5
+
+    Button7_1 As Button:
+        AcceptsFocus: =true
+        AccessibleLabel: =""
+        Alignment: ="center"
+        BorderColor: =
+        BorderRadius: =0
+        BorderStyle: =""
+        BorderThickness: =0
+        ButtonType: ="Primary"
+        ContentLanguage: =""
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =
+        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+        FontSize: =10.5
+        FontWeight: ="600"
+        Height: =32
+        HideFromAssistiveTechnologies: =false
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        Italic: =false
+        OnChange: =false
+        OnSelect: |-
+            =Refresh(CIV_Patients);
+            Refresh(CIV_MedCourses);
+            Refresh(CIV_SupplyLog);
+        PaddingBottom: =0
+        PaddingEnd: =0
+        PaddingStart: =0
+        PaddingTop: =0
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Strikethrough: =false
+        TabIndex: =0
+        Text: ="Refresh"
+        TextColor: =
+        Tooltip: =""
+        Underline: =false
+        VerticalAlignment: ="middle"
+        Visible: =true
+        Width: =96
+        X: =348
+        Y: =35
+        ZIndex: =6
+
+    Button9 As Button:
+        BorderColor: =
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =RGBA(179, 179, 179, 1)
+        Height: =32
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        OnChange: =false
+        OnSelect: =Navigate(Screen_PatientSearch)
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Text: ="Go Back"
+        TextColor: =
+        Width: =96
+        X: =486
+        Y: =35
+        ZIndex: =7
+
+    Button2_2 As Button:
+        AcceptsFocus: =true
+        AccessibleLabel: =""
+        Alignment: ="center"
+        BorderColor: =
+        BorderRadius: =0
+        BorderStyle: =""
+        BorderThickness: =0
+        ButtonType: ='Button.ButtonType'.Primary
+        ContentLanguage: =""
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =RGBA(39, 113, 194, 1)
+        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+        FontSize: =10.5
+        FontWeight: ="600"
+        Height: =18
+        HideFromAssistiveTechnologies: =false
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        Italic: =false
+        OnChange: =false
+        OnSelect: =Navigate(Screen_EditPatient)
+        PaddingBottom: =0
+        PaddingEnd: =0
+        PaddingStart: =0
+        PaddingTop: =0
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Strikethrough: =false
+        TabIndex: =0
+        Text: ="Edit Patient"
+        TextColor: =
+        Tooltip: =""
+        Underline: =false
+        VerticalAlignment: ="middle"
+        Visible: =true
+        Width: =96
+        X: =1181
+        Y: =35
+        ZIndex: =8
+
+    Button10 As Button:
+        BorderColor: =
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =
+        Height: =32
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        OnChange: =false
+        OnSelect: |-
+            =UpdateContext({varShowAll: !varShowAll})
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Text: =If(varShowAll, "Showing All", "Ongoing Only")
+        TextColor: =
+        Width: =126
+        X: =994
+        Y: =59
+        ZIndex: =9
+

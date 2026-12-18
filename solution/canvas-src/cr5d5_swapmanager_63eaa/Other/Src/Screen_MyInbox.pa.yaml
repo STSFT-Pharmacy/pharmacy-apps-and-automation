@@ -1,0 +1,334 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_MyInbox:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =UpdateContext({varShowHistory: false, varSortNewest: true})
+    Children:
+      - ScreenContainer4_1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer3_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - Label6_1:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Alignment: =Align.Center
+                        AutoHeight: =true
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontSize: =25
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="MY INBOX"
+                  - Button11_1:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: =10
+                        FillColor: =RGBA(122, 138, 143, 1)
+                        HoverFillColor: =RGBA(79, 90, 94, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Navigate(Screen_ShiftSwapHome)
+                        PressedFillColor: =RGBA(53, 61, 63, 1)
+                        Text: ="Back"
+            - MainContainer3_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                Children:
+                  - Container6_1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =If(Screen_MyInbox.Size = ScreenSize.Small, 70, 48)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        LayoutWrap: =true
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txtInboxSearch:
+                            Control: FluentV8/TextBox@1.7.2
+                            Properties:
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Placeholder: ="Search Request ID"
+                              Width: =If(Screen_MyInbox.Size = ScreenSize.Small, Parent.Width, 200)
+                        - Container8:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =20
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =32
+                              LayoutMinWidth: =32
+                              PaddingLeft: =2
+                              PaddingRight: =2
+                            Children:
+                              - sortToggle_1:
+                                  Control: FluentV8/Button@1.5.13
+                                  Properties:
+                                    BorderRadius: =10
+                                    FillColor: =RGBA(122, 138, 143, 1)
+                                    HoverFillColor: =RGBA(79, 90, 94, 1)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: |-
+                                      =UpdateContext({varSortNewest: !varSortNewest})
+                                    PressedFillColor: =RGBA(53, 61, 63, 1)
+                                    Text: =If(varSortNewest, "Newest First", "Oldest First")
+                                    X: =40
+                                    Y: =40
+                              - refresh1_1:
+                                  Control: FluentV8/Button@1.5.13
+                                  Properties:
+                                    BorderRadius: =10
+                                    FillColor: =RGBA(122, 138, 143, 1)
+                                    FontSize: =10
+                                    HoverFillColor: =RGBA(79, 90, 94, 1)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: =Refresh(SS_Requests);
+                                    PressedFillColor: =RGBA(53, 61, 63, 1)
+                                    Text: ="Refresh"
+                                    Width: =If(App.Width < 400, 80, 96)
+                                    X: =40
+                                    Y: =40
+                  - Gallery3:
+                      Control: Gallery@2.15.0
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore
+                      Properties:
+                        BorderColor: =RGBA(0, 18, 107, 1)
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        FocusedBorderThickness: =2
+                        Items: |-
+                          =Sort(
+                              Filter(
+                                  SS_Requests,
+                                  Recipient.Email = User().Email &&
+                                  (IsBlank(txtInboxSearch.Value) || StartsWith(RequestID, txtInboxSearch.Value)) &&
+                                  (
+                                          Status.Value = "With_Recipient"
+                                  )
+                              ),
+                              Created,
+                              If(varSortNewest, SortOrder.Descending, SortOrder.Ascending)
+                          )
+                        ShowNavigation: =true
+                        ShowScrollbar: =false
+                        TemplateSize: =If(Screen_MyRequests.Size = ScreenSize.Small, 160, 48)
+                        X: =40
+                        Y: =40
+                      Children:
+                        - Container1_1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =RGBA(214, 221, 224, 1)
+                              BorderThickness: =2
+                              DropShadow: =DropShadow.None
+                              Height: =If(Screen_MyRequests.Size = ScreenSize.Small, 160, 48)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =2
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              LayoutWrap: =true
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =Parent.Width
+                            Children:
+                              - RequestID_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Font: =Font.Lato
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    OnSelect: |-
+                                      =Copy(ThisItem.RequestID);
+                                      Notify("Copied to clipboard", NotificationType.Success)
+                                    TabIndex: =-1
+                                    Text: =ThisItem.RequestID
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =151
+                                    X: =
+                                    Y: =40
+                              - CreatedAt_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Normal
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: =Text(ThisItem.Created,"dd/mm/yyyy HH:mm")
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =132
+                                    X: =40
+                                    Y: =40
+                              - RequestType_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Normal
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: =ThisItem.RequestType.Value
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Width: =112
+                                    X: =40
+                                    Y: =40
+                              - ShiftType_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Normal
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: =ThisItem.ShiftType.Value
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Visible: =If(App.Width < 400, false, true)
+                                    Width: =112
+                                    X: =40
+                                    Y: =40
+                              - Recipent_1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    OnSelect: =
+                                    TabIndex: =-1
+                                    Text: |-
+                                      =Trim(
+                                          Left(
+                                              ThisItem.Requester.DisplayName,
+                                              Find("(", ThisItem.Requester.DisplayName) - 1
+                                          )
+                                      )
+                                    VerticalAlignment: =VerticalAlign.Middle
+                                    Visible: =If(App.Width < 400, false, true)
+                                    Width: =180
+                                    X: =40
+                                    Y: =40
+                              - HtmlText4:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    Font: =Font.'Open Sans'
+                                    Height: =35
+                                    HtmlText: |-
+                                      =Switch(
+                                          ThisItem.Status.Value,
+                                          "With_Recipient",
+                                          "<span style='background-color:#FF69B4;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Waiting for your Response</span>",
+                                          "With_RotaAdmin",
+                                          "<span style='background-color:#FFA500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Short-Notice (Rota Admin)</span>",
+                                          "With_Admin",
+                                          "<span style='background-color:#00BFFF;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Pending GROUP 3 Admin</span>",
+                                          "Approved",
+                                          "<span style='background-color:#32CD32;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Swap Approved</span>",
+                                          "Declined_by_Recipient",
+                                          "<span style='background-color:#FF4500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Declined by You</span>",
+                                          "Rejected_by_Admin",
+                                          "<span style='background-color:#cc0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by G3 Admin</span>",
+                                          "Rejected_by_RotaAdmin",
+                                          "<span style='background-color:#DC143C;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by Rota Admin</span>",
+                                          "Cancelled_by_User",
+                                          "<span style='background-color:#808080;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Cancelled by Requester</span>",
+                                          "<span style='background-color:#444444;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Unknown Status</span>",
+                                          "Expired",
+                                          "<span style='background-color:#8B0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Expired</span>"
+                                      )
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Width: =If(Screen_MyRequests.Size = ScreenSize.Small, 250, 250)
+                              - Button8_1:
+                                  Control: FluentV8/Button@1.5.13
+                                  Properties:
+                                    BorderRadius: =10
+                                    FillColor: =RGBA(50, 115, 220, 1)
+                                    HoverFillColor: =RGBA(42, 96, 184, 1)
+                                    OnSelect: |-
+                                      =// 1. Store the clicked row into a global variable called 'varCurrentRequest'
+                                      Set(varCurrentRequest, ThisItem);
+
+                                      // 2. Move to the Details screen
+                                      Navigate(Screen_RequestDetails, ScreenTransition.Fade)
+                                    PressedFillColor: =RGBA(39, 85, 161, 1)
+                                    Text: ="View"
+                                    Width: =80
+                                    X: =40
+                                    Y: =40
+      - Label9:
+          Control: FluentV8/Label@1.8.6
+          Properties:
+            Alignment: =Align.Center
+            AutoHeight: =true
+            Font: =Font.Arial
+            FontSize: =20
+            FontWeight: =FontWeight.Semibold
+            Text: |-
+              =If(
+                  varShowHistory,
+                  "No previous requests found.",
+                  "No new requests in your inbox."
+              )
+            VerticalAlignment: =VerticalAlign.Middle
+            Visible: =CountRows(Gallery3.AllItems) = 0
+            X: |+
+              =Parent.Width / 2 - 160
+            Y: =214

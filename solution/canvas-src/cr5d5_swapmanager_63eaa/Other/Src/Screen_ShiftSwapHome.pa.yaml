@@ -1,0 +1,207 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_ShiftSwapHome:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =Concurrent(
+            Refresh(SS_Requests),
+            Refresh(pharmacistDB),
+            Refresh(SS_RBAC)
+        );
+
+    Children:
+      - ScreenContainer3:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Visible: =varIsAuthorised
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer2:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - ButtonCanvas2:
+                      Control: Button@0.0.45
+                      Properties:
+                        AccessibleLabel: ="Feedback"
+                        Align: =Align.Center
+                        BasePaletteColor: =RGBA(5, 102, 178, 1)
+                        BorderRadius: |+
+                          =60
+                        FontSize: =35
+                        Height: =50
+                        Icon: ="Mail"
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Navigate(Screen_Feedback)
+                        Text: =
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =50
+                        X: =23
+                        Y: =16
+                  - Label5:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Alignment: =Align.Center
+                        AutoHeight: =true
+                        FillPortions: =1
+                        FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 35)
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="SHIFT SWAP APP"
+                  - ButtonCanvas1:
+                      Control: Button@0.0.45
+                      Properties:
+                        AccessibleLabel: ="App User Guide"
+                        Align: =Align.Center
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =RGBA(5, 102, 178, 1)
+                        BorderRadius: |+
+                          =72
+                        FontSize: =45
+                        Height: =50
+                        Icon: ="ErrorCircle"
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Navigate(Screen_Guide)
+                        Text: =
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =50
+                        X: =1275
+                        Y: =13
+            - MainContainer2:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - Container5:
+                      Control: GroupContainer@1.5.0
+                      Variant: GridLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutGridColumnMinWidth: =5
+                        LayoutGridColumns: =2
+                        LayoutGridRowMinHeight: =5
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                      Children:
+                        - btnNewRequest:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =20
+                              FillColor: =RGBA(0, 209, 178, 1)
+                              FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                              FontWeight: =FontWeight.Bold
+                              HoverFillColor: =RGBA(0, 179, 152, 1)
+                              OnSelect: =Navigate(Screen_NewRequest_Pharmacist)
+                              PressedBorderColor: =RGBA(0, 148, 126, 1)
+                              PressedFillColor: =RGBA(0, 145, 124, 1)
+                              Text: ="NEW"
+                              X: =40
+                              Y: =40
+                        - btnMyRequests:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =20
+                              FillColor: =RGBA(32, 156, 238, 1)
+                              FontSize: |
+                                =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                              FontWeight: =FontWeight.Bold
+                              HoverFillColor: =RGBA(28, 138, 212, 1)
+                              OnSelect: =Navigate(Screen_MyRequests)
+                              PressedFillColor: =RGBA(25, 115, 176, 1)
+                              Text: ="REQUESTS"
+                              X: =28
+                              Y: =28
+                        - btnMyInbox:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =20
+                              FillColor: =RGBA(250, 216, 80, 1)
+                              FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                              FontWeight: =FontWeight.Bold
+                              HoverFillColor: =RGBA(230, 199, 76, 1)
+                              OnSelect: =Navigate(Screen_MyInbox)
+                              PressedFillColor: =RGBA(189, 162, 55, 1)
+                              Text: ="INBOX"
+                              X: =671
+                              Y: =28
+                        - btnAdminPage:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =20
+                              DisabledBorderColor: =RGBA(117, 7, 7, 1)
+                              DisabledFillColor: =RGBA(120, 104, 107, 1)
+                              DisplayMode: |-
+                                =If(
+                                    varUserRole = "Admin" || varUserRole = "RotaAdmin" || varUserRole = "SuperUser" || varUserRole = "Member", 
+                                    DisplayMode.Edit, 
+                                    DisplayMode.Disabled
+                                )
+                              FillColor: =RGBA(255, 56, 96, 1)
+                              FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                              FontWeight: =FontWeight.Bold
+                              HoverFillColor: =RGBA(224, 49, 84, 1)
+                              OnSelect: =Navigate(Screen_AdminDashboard)
+                              PressedFillColor: =RGBA(171, 41, 67, 1)
+                              Text: ="ADMIN"
+                              X: =28
+                              Y: =326
+      - UnAuthorizedText1:
+          Control: ModernText@1.0.2
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(255, 0, 0, 1)
+            Fill: =RGBA(255, 184, 174, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =336
+            Size: =30
+            Text: ="You are not Authorized to Access this app. Please contact Rota Team if this an error."
+            Visible: =!varIsAuthorised
+            Width: =401
+            X: =Screen_ShiftSwapHome.Width / 2 - UnAuthorizedText1.Width /2
+            Y: =Screen_ShiftSwapHome.Height / 2 - UnAuthorizedText1.Height /2

@@ -1,0 +1,364 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_Guide:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - ScreenContainer6:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer6:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - Text1:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        Align: =Align.Center
+                        AutoHeight: =true
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =35
+                        Text: ="USER GUIDE"
+                        Width: =Parent.Width
+                  - Button11_3:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: =10
+                        FillColor: =RGBA(153, 153, 153, 1)
+                        HoverFillColor: =RGBA(79, 90, 94, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Navigate(Screen_ShiftSwapHome)
+                        PressedFillColor: =RGBA(79, 90, 94, 1)
+                        Text: ="Back"
+            - MainContainer6:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - HtmlText1:
+                      Control: HtmlViewer@2.1.0
+                      Properties:
+                        DisplayMode: =DisplayMode.View
+                        FillPortions: =1
+                        Font: =Font.'Open Sans'
+                        HtmlText: |-
+                          ="<div
+                            style=""
+                              font-family:
+                                Segoe UI,
+                                sans-serif;
+                              font-size: 14px;
+                              color: #1a1a1a;
+                              padding: 12px;
+                            ""
+                          >
+                            <h2
+                              style=""
+                                font-size: 20px;
+                                color: #005eb8;
+                                border-bottom: 2px solid #005eb8;
+                                padding-bottom: 6px;
+                                margin-bottom: 12px;
+                              ""
+                            >
+                              Shift Swap App: User Guide
+                            </h2>
+
+                            <!-- Section 1 -->
+                            <div style=""margin-bottom: 14px"">
+                              <p style=""margin: 0 0 6px 0"">
+                                <b style=""color: #005eb8"">1. INTRODUCTION</b>
+                              </p>
+                              <p style=""margin: 0; line-height: 1.6"">
+                                This portal is used to request Shift Swaps, ""Give Away"" or ""Take Away"" shifts. All
+                                requests require approval from the senior admin team. This application is
+                                supported with email notifications ensuring you are up to date with the
+                                progress of your request at all times. All notifications will be sent to
+                                your NHS mail.
+                              </p>
+                            </div>
+
+                            <!-- Important Note -->
+                            <div
+                              style=""
+                                background-color: #fff4f4;
+                                border-left: 4px solid #cc0000;
+                                padding: 10px 14px;
+                                margin-bottom: 14px;
+                                border-radius: 4px;
+                              ""
+                            >
+                              <p style=""margin: 0 0 4px 0; font-weight: bold; color: #cc0000"">
+                                ⚠ Important Note
+                              </p>
+                              <p style=""margin: 0; line-height: 1.6"">
+                                Submitting a request does <b>not</b> mean automatic approval. You must
+                                wait for the admin team to review and process the request. Until a final
+                                approval is received, do not make arrangements in the event the request is
+                                rejected.
+                              </p>
+                            </div>
+
+                            <hr style=""border: none; border-top: 1px solid #ddd; margin-bottom: 14px"" />
+
+                            <!-- Section 2 -->
+                            <div style=""margin-bottom: 14px"">
+                              <p style=""margin: 0 0 8px 0"">
+                                <b style=""color: #005eb8"">2. CREATING A REQUEST</b>
+                              </p>
+                              <p style=""margin: 0 0 8px 0"">
+                                Navigate to <b>NEW</b> and follow these steps:
+                              </p>
+                              <ul style=""margin: 0; padding-left: 18px; line-height: 1.8"">
+                                <li>
+                                  <b>Select Type:</b> Choose 'Swap' (trading shifts), 'Give Away'
+                                  (vacating a shift) or 'Take Away'
+                                  (taking a shift from another person ).
+                                </li>
+                                <li>
+                                  <b>Shift Type:</b> Choose between Late, Weekend &amp; Bank Holiday.
+                                  Ensure all dates selected match this type.
+                                </li>
+                                <li>
+                                  <b>Add Dates:</b> Select a date on the calendar and click the
+                                  <b>Add</b> button. You can add multiple dates. Use the <b>Trash</b> icon to
+                                  remove a mistake.
+                                </li>
+                                <li>
+                                  <b>Recipient:</b> Search for the colleague you are swapping with. You
+                                  cannot select yourself.
+                                </li>
+                                <li>
+                                  <b>Rest Days:</b> Use the text area to explain how the associated rest days are transfering to the other person. If left blank, it will be assumed the rest days will be swapped in their current place, without any alterations.
+                                </li>
+                                <li>
+                                  <b>Short Notice Rule:</b> If any date is within <b>6 weeks</b> of the
+                                  rota block that it falls within, the request is flagged for 'Rota Admin' for
+                                  additional review, which will require additional time.
+                                </li>
+                              </ul>
+                            </div>
+
+                            <!-- Section 3 -->
+                            <div style=""margin-bottom: 14px"">
+                              <p style=""margin: 0 0 8px 0"">
+                                <b style=""color: #005eb8"">3. TRACKING STATUS (REQUESTS)</b>
+                              </p>
+                              <p style=""margin: 0 0 8px 0"">
+                                Check the <b>REQUESTS</b> screen to see where your application is
+                                sitting:
+                              </p>
+                              <ul style=""list-style: none; padding-left: 0; margin: 0"">
+                                <li style=""margin-bottom: 8px"">
+                                  <span
+                                    style=""
+                                      background-color: #ff69b4;
+                                      color: white;
+                                      padding: 2px 10px;
+                                      border-radius: 12px;
+                                      font-weight: bold;
+                                    ""
+                                    >With Recipient</span
+                                  >
+                                  &nbsp;Waiting for your colleague to respond.
+                                </li>
+                                <li style=""margin-bottom: 8px"">
+                                  <span
+                                    style=""
+                                      background-color: #ffa500;
+                                      color: white;
+                                      padding: 2px 10px;
+                                      border-radius: 12px;
+                                      font-weight: bold;
+                                    ""
+                                    >With Rota Admin</span
+                                  >
+                                  &nbsp;Pending safety check for short-notice shifts.
+                                </li>
+                                <li style=""margin-bottom: 8px"">
+                                  <span
+                                    style=""
+                                      background-color: #00bfff;
+                                      color: white;
+                                      padding: 2px 10px;
+                                      border-radius: 12px;
+                                      font-weight: bold;
+                                    ""
+                                    >With GROUP 3</span
+                                  >
+                                  &nbsp;Pending final approval from GROUP 3 Admin Team.
+                                </li>
+                                <li style=""margin-bottom: 8px"">
+                                  <span
+                                    style=""
+                                      background-color: #32cd32;
+                                      color: white;
+                                      padding: 2px 10px;
+                                      border-radius: 12px;
+                                      font-weight: bold;
+                                    ""
+                                    >Approved</span
+                                  >
+                                  &nbsp;Request is complete. The rota will be updated.
+                                </li>
+                                <li style=""margin-bottom: 8px"">
+                                  <span
+                                    style=""
+                                      background-color: #ff2d2d;
+                                      color: white;
+                                      padding: 2px 10px;
+                                      border-radius: 12px;
+                                      font-weight: bold;
+                                    ""
+                                    >Rejected</span
+                                  >
+                                  &nbsp;The request is closed. Check 'Admin Notes' for details.
+                                </li>
+                                <li style=""margin-bottom: 8px"">
+                                  <span
+                                    style=""
+                                      background-color: #808080;
+                                      color: white;
+                                      padding: 2px 10px;
+                                      border-radius: 12px;
+                                      font-weight: bold;
+                                    ""
+                                    >Cancelled</span
+                                  >
+                                  &nbsp;The request was cancelled by the requesting user.
+                                </li>
+                                <li style=""margin-bottom: 8px"">
+                                  <span
+                                    style=""
+                                      background-color: #8B0000;
+                                      color: white;
+                                      padding: 2px 10px;
+                                      border-radius: 12px;
+                                      font-weight: bold;
+                                    ""
+                                    >Expired</span
+                                  >
+                                  &nbsp;The request has not been responded to by recipient/colleage and date of affected shift has elapsed.
+                                </li>
+                              </ul>
+                              <p>
+                                  You can view all your current and past requests that you have initiated in this screen. Toggle the filter to view current ongoing or previous requests.
+                                  <br><br>
+                                  If the request is created by YOU, then it will appear in a white color with your name tagged on. If the request was created by your COLLEAGUE, then it will appear with a yellow backgroud and your colleagues name tagged on the front to easily disntiguish between the two.
+                                  <br><br>
+                                  Click the VIEW button to view the full request details.
+                              </p>
+                            </div>
+
+                            <!-- Section 4 -->
+                            <div style=""margin-bottom: 14px"">
+                              <p style=""margin: 0 0 8px 0"">
+                                <b style=""color: #005eb8"">4. RESPONDING TO A REQUEST (INBOX)</b>
+                              </p>
+                              <p style=""margin: 0 0 8px 0"">
+                                If a colleague sends you a request, it will appear in <b>INBOX</b>:
+                              </p>
+                              <ul style=""margin: 0; padding-left: 18px; line-height: 1.8"">
+                                <li>Open the request to see the dates being offered and requested.</li>
+                                <li>Click <b>'Accept'</b> to send it to management for approval.</li>
+                                <li>Click <b>'Decline'</b> to reject the swap immediately.</li>
+                              </ul>
+
+                              <p>
+                                  You can track the progress of this request in the REQUESTS screen.
+                              </p>
+
+                            </div>
+
+                            <!-- Section 5 -->
+                            <div style=""margin-bottom: 14px"">
+                              <p style=""margin: 0 0 8px 0"">
+                                <b style=""color: #005eb8"">5. CANCELLATION</b>
+                              </p>
+                              <p style=""margin: 0; line-height: 1.6"">
+                                You can cancel a request from the <b>'Request Details'</b> page only if
+                                the status is still 'With Recipient', 'With Rota Admin', or 'With Admin'.
+                                Once it is Approved or Rejected, it cannot be changed.
+                              </p>
+                            </div>
+
+                              <!-- Section 6 -->
+                            <div style=""margin-bottom: 14px"">
+                              <p style=""margin: 0 0 8px 0"">
+                                <b style=""color: #005eb8"">6. SUPPORT</b>
+                              </p>
+                              <p style=""margin: 0; line-height: 1.6"">
+                                For any issues please contact the Rota Team on the following email: <br>
+
+                                <b>stsft.PharmacyRotaTeamSRH@nhs.net</b>
+
+                              <br>
+                              <br>
+                              Avoid emailing any particular indivudual. Always email the team email.
+                              <br>
+                              <br>
+                              If you need assistance with a particular submitted request, ensure to reference the associated Request ID - <b>SW[numbers]</b>
+                              <br>
+                              <i>Hint: If you click on a Request ID in the app, it will copy to your clipboard.</i>
+
+
+                              </p>
+                            </div>
+
+                          </div>
+                          "
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Width: =Parent.Width

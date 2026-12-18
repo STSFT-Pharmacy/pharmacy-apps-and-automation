@@ -1,0 +1,212 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "cr5d5_sharedsharepointonline_0dd66"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "a6055850-647f-441d-837f-b9c937c51282"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          },
+          "conditions": []
+        }
+      },
+      "actions": {
+        "Get_report_IDs": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e5daa9c1-956a-400c-9413-8f9921c957b0"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023-RotaDevelopmentTeam",
+              "parameters/method": "GET",
+              "parameters/uri": "_api/web/lists/getbytitle('WorkloadReports')/items?$select=Id&$top=5000",
+              "parameters/headers": {
+                "ACCEPT": "application/json;odata=nometadata"
+              }
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "HttpRequest",
+              "connectionName": "shared_sharepointonline"
+            }
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@body('Get_report_IDs')?['value']",
+          "actions": {
+            "Send_an_HTTP_request_to_SharePoint_2": {
+              "metadata": {
+                "operationMetadataId": "faf45568-79bc-4e97-b85a-5811dfa468f8"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023-RotaDevelopmentTeam",
+                  "parameters/method": "DELETE",
+                  "parameters/uri": "_api/web/lists/getbytitle('WorkloadReports')/items(@{items('Apply_to_each')?['Id']})",
+                  "parameters/headers": {
+                    "IF-MATCH": "*"
+                  }
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "connectionName": "shared_sharepointonline"
+                }
+              }
+            },
+            "Condition": {
+              "actions": {
+                "Append_to_array_variable": {
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Failures",
+                    "value": "@outputs('Send_an_HTTP_request_to_SharePoint_2')['statusCode']"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_an_HTTP_request_to_SharePoint_2": [
+                  "Failed"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Send_an_HTTP_request_to_SharePoint_2')['statusCode']",
+                        404
+                      ]
+                    }
+                  }
+                ]
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_report_IDs": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "13a9d0ab-89da-4141-b2f5-dd57396ac98c"
+          },
+          "type": "Foreach",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 20
+            }
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Condition_1": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8d76a23c-57ea-421b-ae5c-a7e2ab5f581c"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "deleted": {
+                  "title": "DELETED",
+                  "x-ms-dynamically-added": true,
+                  "type": "number"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "deleted": "@{length(body('Get_report_IDs')?['value'])}"
+            }
+          }
+        },
+        "Initialize_variable": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Failures",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Condition_1": {
+          "actions": {},
+          "runAfter": {
+            "Apply_to_each": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {}
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(variables('Failures'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

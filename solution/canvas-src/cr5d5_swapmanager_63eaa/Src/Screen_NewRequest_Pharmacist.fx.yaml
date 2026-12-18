@@ -1,0 +1,950 @@
+"Screen_NewRequest_Pharmacist As screen.'autoLayout_HeaderFooter_ver1.0'":
+
+    ScreenContainer1 As groupContainer.verticalAutoLayoutContainer:
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =16
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        Width: =Parent.Width
+        ZIndex: =1
+
+        HeaderContainer1 As groupContainer.horizontalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =75
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            ZIndex: =2
+
+            Label4 As Label:
+                Alignment: =Align.Center
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FillPortions: =1
+                FontSize: =25
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                Text: ="NEW REQUEST"
+                VerticalAlignment: =VerticalAlign.Middle
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =1
+
+        MainContainer1 As groupContainer.verticalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: |
+                =galP1.AllItemsCount * ShiftDate1.Height + galP2.AllItemsCount * ShiftDate2.Height + 2000
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =4
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            ZIndex: =3
+
+            Label1 As Label:
+                AlignInContainer: =AlignInContainer.Start
+                AutoHeight: =false
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =14
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: ="Request Type"
+                Width: =320
+                X: =40
+                Y: =40
+                ZIndex: =1
+
+            "requestType As 'Combo box'.pcfdataset":
+                AlignInContainer: =AlignInContainer.Start
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =14
+                Height: =32
+                Items: =["Swap", "Give Away", "Take Away"]
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: |-
+                    =// 1. Clear the date collections
+                    Clear(colP1Dates);
+                    Clear(colP2Dates);
+                    
+                    // 2. Reset the input controls (Dropdown and Combo Box)
+                    Reset(RestDays);
+                    
+                    // 3. Reset the Date Pickers (dpP1 and dpP2)
+                    Reset(dpP1);
+                    Reset(dpP2);
+                OnSelect: =false
+                Width: =320
+                X: =40
+                Y: =40
+                ZIndex: =2
+
+                Value1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                    FieldDisplayName: ="Value"
+                    FieldName: ="Value"
+                    FieldType: ="s"
+                    FieldVariantName: ="textualColumn"
+                    Order: =1
+                    ZIndex: =1
+
+            Label1_1 As Label:
+                AcceptsFocus: =false
+                AlignInContainer: =AlignInContainer.Start
+                Alignment: ="left"
+                AutoHeight: =false
+                Color: =
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =14
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: =false
+                Overflow: ="Hidden"
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="Shift Type"
+                TextRole: ="Default"
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: =true
+                Width: =320
+                Wrap: =true
+                X: =40
+                Y: =40
+                ZIndex: =3
+
+            "shiftType As 'Combo box'.pcfdataset":
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                AlignInContainer: =AlignInContainer.Start
+                AllowMultiSelect: =false
+                AllowSearching: =false
+                ChevronSize: =12
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =14
+                Height: =32
+                Items: =["Late", "Weekend", "Bank Holiday"]
+                Label: =""
+                LabelFontSize: =10.5
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                MultiSelectDelimiter: =", "
+                OnChange: =false
+                OnSelect: =false
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                TabIndex: =0
+                Text: =""
+                Tooltip: =""
+                Visible: =true
+                Width: =320
+                X: =40
+                Y: =40
+                ZIndex: =4
+
+                Value1_1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                    FieldDisplayName: ="Value"
+                    FieldName: ="Value"
+                    FieldType: ="s"
+                    Order: =1
+                    Type: ="s"
+                    ZIndex: =1
+
+            Label2 As Label:
+                AlignInContainer: =AlignInContainer.Start
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =14
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                Text: ="My Shift Date(s)"
+                Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Give Away", true, false)
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =5
+
+            Container4 As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.None
+                FillPortions: =0
+                Height: =dpP1_old.Height + 15
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =4
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                LayoutMode: =LayoutMode.Auto
+                Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Give Away", true, false)
+                X: =40
+                Y: =40
+                ZIndex: =6
+
+                "dpP1_old As 'Date picker'":
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =
+                    FontSize: =14
+                    Height: =32
+                    IconFill: =
+                    IconSize: =18
+                    InitialPickerDate: =Today()
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    PCFTeamsTheme: ="default"
+                    ShowGoToToday: =true
+                    ShowWeekNumbers: =true
+                    TextColor: =
+                    Value: =
+                    Visible: =false
+                    Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                    X: =40
+                    Y: =40
+                    ZIndex: =1
+
+                dpP1 As modernDatePicker:
+                    Appearance: =Appearance.FilledDarker
+                    FontWeight: =FontWeight.Normal
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    Placeholder: ="Select your Shift(s)"
+                    StartOfWeek: =StartOfWeek.Monday
+                    ValidationState: =ValidationState.None
+                    Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                    ZIndex: =2
+
+                Button1 As Button:
+                    BorderColor: =
+                    BorderRadius: |
+                        =10
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(0, 209, 178, 1)
+                    Height: =32
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(0, 173, 147, 1)
+                    HoverTextColor: =
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: |
+                        =If(
+                            IsBlank(dpP1.SelectedDate) || dpP1.SelectedDate in colP1Dates,
+                            false,
+                            Collect(colP1Dates, {ShiftDate: dpP1.SelectedDate})
+                        )
+                    PCFTeamsTheme: ="default"
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(0, 143, 140, 1)
+                    PressedTextColor: =
+                    Text: ="Add"
+                    TextColor: =
+                    Width: =96
+                    X: =40
+                    Y: =40
+                    ZIndex: =3
+
+            galP1 As gallery.BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore:
+                DelayItemLoading: =true
+                FillPortions: =0
+                FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                FocusedBorderThickness: =2
+                Height: =ShiftDate1.Height * galP1.AllItemsCount 
+                Items: =colP1Dates
+                Layout: =Layout.Vertical
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =12
+                LayoutMinWidth: =16
+                LoadingSpinner: =LoadingSpinner.Data
+                TemplatePadding: =0
+                TemplateSize: =ShiftDate1.Height
+                ZIndex: =7
+
+                ShiftDate1 As Label:
+                    AutoHeight: =false
+                    Color: =
+                    DisplayMode: =DisplayMode.Edit
+                    FontSize: =16
+                    FontWeight: =FontWeight.Semibold
+                    Height: =46
+                    OnChange: =false
+                    OnSelect: =Select(Parent)
+                    PCFTeamsTheme: ="default"
+                    TabIndex: =-1
+                    Text: = Text(ThisItem.ShiftDate, "dd/mm/yyyy")
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Width: =Parent.Width * 0.9
+                    X: =131
+                    Y: =((Parent.TemplateHeight - 36) / 2) - 4
+                    ZIndex: =1
+
+                Icon2 As icon.Trash:
+                    Color: =RGBA(255, 56, 96, 1)
+                    Height: =36
+                    Icon: =Icon.Trash
+                    OnSelect: =Remove(colP1Dates, ThisItem)
+                    PaddingBottom: =3
+                    PaddingLeft: =3
+                    PaddingRight: =3
+                    PaddingTop: =3
+                    Width: =132
+                    Y: =6
+                    ZIndex: =2
+
+            Label3 As Label:
+                AlignInContainer: =AlignInContainer.Start
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =14
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                Text: ="Select Person To Swap With"
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =8
+
+            "cmbRecipient As 'Combo box'.pcfdataset":
+                AlignInContainer: =AlignInContainer.Start
+                AllowSearching: =true
+                CheckedOptionBackgroundFill: =RGBA(0, 232, 197, 1)
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FillColor: =If(cmbRecipient.Selected.UserEmailText = User().Email, Color.Red, Color.White)
+                FontSize: =14
+                Height: =32
+                Items: =pharmacistDB
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =9
+
+                Title1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                    FieldDisplayName: ="Title"
+                    FieldName: ="Title"
+                    FieldType: ="s"
+                    FieldVariantName: ="textualColumn"
+                    Order: =4
+                    ZIndex: =4
+
+                status1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                    FieldDisplayName: ="status"
+                    FieldName: ="field_7"
+                    FieldType: ="E"
+                    FieldVariantName: ="textualColumn"
+                    Order: =6
+                    ZIndex: =6
+
+                user1 As Microsoft_CoreControls_ComboBoxTemplate_dataField.textualColumn:
+                    FieldDisplayName: ="user"
+                    FieldName: ="user"
+                    FieldType: ="E"
+                    FieldVariantName: ="textualColumn"
+                    Order: =10
+                    ZIndex: =10
+
+            Label2_1 As Label:
+                AcceptsFocus: =false
+                AlignInContainer: =AlignInContainer.Start
+                Alignment: ="left"
+                AutoHeight: =false
+                Color: =
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =14
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: =false
+                Overflow: ="Hidden"
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="Recipient Date(s)"
+                TextRole: ="Default"
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Take Away", true, false)
+                Width: =320
+                Wrap: =true
+                X: =40
+                Y: =40
+                ZIndex: =10
+
+            Container2 As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.None
+                FillPortions: =0
+                Height: |
+                    =dpP1_old.Height + 15
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =4
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                LayoutMode: =LayoutMode.Auto
+                RadiusBottomLeft: =0
+                RadiusBottomRight: =0
+                RadiusTopLeft: =0
+                RadiusTopRight: =0
+                Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Take Away", true, false)
+                ZIndex: =11
+
+                "dpP2_old As 'Date picker'":
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =
+                    FontSize: =14
+                    Height: =32
+                    IconFill: =
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    ShowGoToToday: =true
+                    ShowWeekNumbers: =true
+                    TextColor: =
+                    Visible: =false
+                    Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                    X: =0
+                    Y: =0
+                    ZIndex: =1
+
+                dpP2 As modernDatePicker:
+                    Appearance: =Appearance.FilledDarker
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    Placeholder: ="Select Recipient Date(s)"
+                    StartOfWeek: =StartOfWeek.Monday
+                    ValidationState: =ValidationState.None
+                    Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                    ZIndex: =2
+
+                Button2 As Button:
+                    BorderColor: =
+                    BorderRadius: =10
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(0, 209, 178, 1)
+                    Height: =32
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(0, 179, 152, 1)
+                    HoverTextColor: =
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    OnChange: =false
+                    OnSelect: |-
+                        =If(
+                            IsBlank(dpP2.SelectedDate) || dpP2.SelectedDate in colP2Dates,
+                            false,
+                            Collect(colP2Dates, {ShiftDate: dpP2.SelectedDate})
+                        )
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(0, 143, 140, 1)
+                    PressedTextColor: =
+                    Text: ="Add"
+                    TextColor: =
+                    Width: =96
+                    X: =0
+                    Y: =0
+                    ZIndex: =3
+
+            galP2 As gallery.BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore:
+                '#CopilotOverlayLabel': ="Filtered"
+                DelayItemLoading: =true
+                FillPortions: =0
+                FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                FocusedBorderThickness: =2
+                Height: =ShiftDate2.Height * galP2.AllItemsCount 
+                Items: =colP2Dates
+                Layout: =Layout.Vertical
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =12
+                LayoutMinWidth: =16
+                LoadingSpinner: =LoadingSpinner.Data
+                TemplatePadding: =0
+                TemplateSize: =ShiftDate2.Height
+                ZIndex: =12
+
+                ShiftDate2 As Label:
+                    AcceptsFocus: =false
+                    Alignment: ="left"
+                    AutoHeight: =false
+                    Color: =
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =16
+                    FontWeight: =FontWeight.Semibold
+                    Height: =46
+                    Italic: =false
+                    OnChange: =false
+                    OnSelect: =Select(Parent)
+                    Overflow: ="Hidden"
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    Strikethrough: =false
+                    TabIndex: =-1
+                    Text: = Text(ThisItem.ShiftDate, "dd/mm/yyyy")
+                    TextRole: ="Default"
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =true
+                    Width: =Parent.Width * 0.9
+                    Wrap: =true
+                    X: =131
+                    Y: =1
+                    ZIndex: =1
+
+                Icon2_1 As icon:
+                    Color: =RGBA(255, 56, 96, 1)
+                    Height: =36
+                    Icon: =Icon.Trash
+                    OnSelect: =Remove(colP2Dates, ThisItem)
+                    PaddingBottom: =3
+                    PaddingLeft: =3
+                    PaddingRight: =3
+                    PaddingTop: =3
+                    Width: =132
+                    Y: =6
+                    ZIndex: =2
+
+            Label3_1 As Label:
+                AcceptsFocus: =false
+                AlignInContainer: =AlignInContainer.Start
+                Alignment: ="left"
+                AutoHeight: =false
+                Color: =
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =14
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                Italic: =false
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: =false
+                Overflow: ="Hidden"
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                Strikethrough: =false
+                TabIndex: =0
+                Text: ="Rest Days / Notes"
+                TextRole: ="Default"
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: =true
+                Width: =320
+                Wrap: =true
+                X: =0
+                Y: =0
+                ZIndex: =13
+
+            "RestDays As 'Text box'":
+                AlignInContainer: =AlignInContainer.Stretch
+                ColorBackground: =
+                ColorText: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =12
+                Height: =150
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =200
+                Mode: ='TextBox.Mode'.Multiline
+                PCFTeamsTheme: ="default"
+                Visible: =true
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =14
+
+        FooterContainer1 As groupContainer.horizontalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =75
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =20
+            PaddingRight: =20
+            PaddingTop: =8
+            ZIndex: =4
+
+            Button3 As Button:
+                Alignment: =Align.Center
+                BorderColor: =
+                BorderRadius: |
+                    =10
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: |-
+                    =If(
+                        //CountRows(colP1Dates) > 0 && 
+                        !IsBlank(cmbRecipient.Selected) && 
+                        !IsBlank(requestType.Selected.Value) && 
+                        !IsBlank(shiftType.Selected.Value) &&
+                        cmbRecipient.Selected.UserEmailText <> User().Email &&
+                        If(requestType.Selected.Value = "Give Away", CountRows(colP1Dates) > 0, true) &&
+                        If(requestType.Selected.Value = "Take Away", CountRows(colP2Dates) > 0, true) &&
+                        If(requestType.Selected.Value = "Swap", CountRows(colP2Dates) > 0 && CountRows(colP1Dates) > 0, true),
+                        DisplayMode.Edit,
+                        DisplayMode.Disabled
+                    )
+                FillColor: =RGBA(35, 209, 96, 1)
+                FontSize: =16
+                FontWeight: =FontWeight.Bold
+                Height: =40
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(29, 173, 80, 1)
+                HoverTextColor: =
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: |-
+                    =// 1. Generate ID
+                    UpdateContext({
+                        varNewID: "SW" & Text(Now(), "mmddHHmm") & Text(RandBetween(1000, 9999))
+                    });
+                    
+                    // 2. Earliest shift date
+                    UpdateContext({
+                        varEarliestShiftDate:
+                            Switch(
+                                requestType.Selected.Value,
+                                "Swap", Min(
+                                            Min(colP1Dates, ShiftDate),
+                                            Min(colP2Dates, ShiftDate)
+                                        ),
+                                "Give Away", Min(colP1Dates, ShiftDate),
+                                "Take Away", Min(colP2Dates, ShiftDate)
+                            )
+                    });
+                    
+                    // 3. Past deadline check
+                    UpdateContext({
+                        varIsPastDeadline:
+                            CountIf(colP1Dates,
+                                Today() > 
+                                With({ancY: DateAdd(Date(Year(ShiftDate),1,4) - (Weekday(Date(Year(ShiftDate),1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)},
+                                With({
+                                    anc: If(ShiftDate < ancY,
+                                        DateAdd(Date(Year(ShiftDate)-1,1,4) - (Weekday(Date(Year(ShiftDate)-1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days),
+                                        ancY
+                                    ),
+                                    nxt: If(ShiftDate < ancY,
+                                        ancY,
+                                        DateAdd(Date(Year(ShiftDate)+1,1,4) - (Weekday(Date(Year(ShiftDate)+1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)
+                                    )
+                                },
+                                With({
+                                    blockIdx: RoundDown(DateDiff(anc, ShiftDate, TimeUnit.Days) / 28, 0),
+                                    completeBlocks: RoundDown(DateDiff(anc, nxt, TimeUnit.Days) / 28, 0)
+                                },
+                                With({
+                                    effectiveBlockStart: DateAdd(anc,
+                                        If(blockIdx >= completeBlocks, completeBlocks - 1, blockIdx) * 28,
+                                        TimeUnit.Days)
+                                },
+                                DateAdd(effectiveBlockStart, -42, TimeUnit.Days)
+                                ))))
+                            ) > 0
+                            ||
+                            CountIf(colP2Dates,
+                                Today() > 
+                                With({ancY: DateAdd(Date(Year(ShiftDate),1,4) - (Weekday(Date(Year(ShiftDate),1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)},
+                                With({
+                                    anc: If(ShiftDate < ancY,
+                                        DateAdd(Date(Year(ShiftDate)-1,1,4) - (Weekday(Date(Year(ShiftDate)-1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days),
+                                        ancY
+                                    ),
+                                    nxt: If(ShiftDate < ancY,
+                                        ancY,
+                                        DateAdd(Date(Year(ShiftDate)+1,1,4) - (Weekday(Date(Year(ShiftDate)+1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)
+                                    )
+                                },
+                                With({
+                                    blockIdx: RoundDown(DateDiff(anc, ShiftDate, TimeUnit.Days) / 28, 0),
+                                    completeBlocks: RoundDown(DateDiff(anc, nxt, TimeUnit.Days) / 28, 0)
+                                },
+                                With({
+                                    effectiveBlockStart: DateAdd(anc,
+                                        If(blockIdx >= completeBlocks, completeBlocks - 1, blockIdx) * 28,
+                                        TimeUnit.Days)
+                                },
+                                DateAdd(effectiveBlockStart, -42, TimeUnit.Days)
+                                ))))
+                            ) > 0
+                    });
+                    
+                    // 4. Patch
+                    Patch(
+                        SS_Requests,
+                        Defaults(SS_Requests),
+                        {
+                            Group: "Pharmacist",
+                            RequestID: varNewID,
+                            Requester: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                Claims: "i:0#.f|membership|" & User().Email,
+                                Email: User().Email, 
+                                DisplayName: User().FullName, 
+                                Department: "",
+                                JobTitle: "",
+                                Picture: User().Image      
+                            }, 
+                            RequestType: {Value: Text(requestType.Selected.Value)},
+                            ShiftType: {Value: Text(shiftType.Selected.Value)},
+                            RequesterDates: If(
+                                requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Give Away", 
+                                Concat(colP1Dates, Text(ShiftDate, "dd/mm/yyyy"), Char(10)), 
+                                "N/A"
+                            ),
+                            RecipientDates: If(
+                                requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Take Away", 
+                                Concat(colP2Dates, Text(ShiftDate, "dd/mm/yyyy"), Char(10)), 
+                                "N/A"
+                            ),
+                            Recipient: {
+                                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                Claims: cmbRecipient.Selected.user.Claims,
+                                Email: cmbRecipient.Selected.user.Email,
+                                DisplayName: cmbRecipient.Selected.user.DisplayName,
+                                Department: cmbRecipient.Selected.user.Department,
+                                JobTitle: cmbRecipient.Selected.user.JobTitle,
+                                Picture: cmbRecipient.Selected.user.Picture
+                            }, 
+                            RotaAdminNotes: "",
+                            RecipientResponse: {Value: "Pending"},
+                            RotaAdminRequired: {Value: If(varIsPastDeadline, "Yes", "No")},
+                            Status: {Value: "With_Recipient"},
+                            RestDays: RestDays.Value,
+                            RequesterEmailText: User().Email,
+                            RecipientEmailText: cmbRecipient.Selected.user.Email,
+                            EarliestShiftDate: varEarliestShiftDate
+                        }
+                    );
+                    
+                    Notify("Success", NotificationType.Success);
+                    
+                    Clear(colP1Dates);
+                    Clear(colP2Dates);
+                    Reset(requestType);
+                    Reset(shiftType);
+                    Reset(cmbRecipient);
+                    Reset(RestDays);
+                    Reset(dpP1_old);
+                    Reset(dpP2_old);
+                    
+                    Navigate(Screen_ShiftSwapHome)
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(27, 150, 70, 1)
+                PressedTextColor: =
+                Text: ="Submit"
+                TextColor: =
+                Width: =120
+                X: =0
+                Y: =0
+                ZIndex: =1
+
+            Button4 As Button:
+                BorderColor: =
+                BorderRadius: |
+                    =10
+                DisabledBorderColor: =
+                DisabledFillColor: =
+                DisabledTextColor: =
+                DisplayMode: =DisplayMode.Edit
+                FillColor: =RGBA(255, 56, 96, 1)
+                FontSize: =16
+                Height: =40
+                HoverBorderColor: =
+                HoverFillColor: =RGBA(230, 50, 86, 1)
+                HoverTextColor: =
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                OnSelect: |-
+                    =// 1. Clear the date collections
+                    Clear(colP1Dates);
+                    Clear(colP2Dates);
+                    
+                    // 2. Reset the input controls (Dropdown and Combo Box)
+                    Reset(requestType);
+                    Reset(cmbRecipient);
+                    Reset(shiftType);
+                    Reset(RestDays);
+                    
+                    // 3. Reset the Date Pickers (dpP1 and dpP2)
+                    Reset(dpP1_old);
+                    Reset(dpP2_old);
+                    
+                    Navigate(Screen_ShiftSwapHome)
+                PaddingEnd: =
+                PressedBorderColor: =
+                PressedFillColor: =RGBA(199, 46, 76, 1)
+                PressedTextColor: =
+                Text: ="Cancel"
+                TextColor: =
+                Width: =120
+                X: =0
+                Y: =0
+                ZIndex: =2
+
+    UnAuthorizedText2 As modernText:
+        Align: =Align.Center
+        BorderStyle: =""
+        Color: =RGBA(255, 0, 0, 1)
+        Fill: =RGBA(255, 184, 174, 1)
+        Font: =""
+        FontWeight: =FontWeight.Bold
+        Height: =336
+        Size: =30
+        Text: ="You are not Authorized to Access this app. Please contact Rota Team if this an error."
+        Visible: =!varIsAuthorised
+        Width: =401
+        X: =Screen_ShiftSwapHome.Width / 2 - UnAuthorizedText2.Width /2
+        Y: =Screen_ShiftSwapHome.Height / 2 - UnAuthorizedText2.Height /2
+        ZIndex: =2
+

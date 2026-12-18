@@ -1,0 +1,655 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_NewRequest_Pharmacist:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - ScreenContainer1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - Label4:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Alignment: =Align.Center
+                        AutoHeight: =true
+                        FillPortions: =1
+                        FontSize: =25
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="NEW REQUEST"
+                        VerticalAlignment: =VerticalAlign.Middle
+            - MainContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: |+
+                    =galP1.AllItemsCount * ShiftDate1.Height + galP2.AllItemsCount * ShiftDate2.Height + 2000
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =4
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - Label1:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="Request Type"
+                        X: =40
+                        Y: =40
+                  - requestType:
+                      Control: FluentV8/ComboBox@1.5.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        Items: =["Swap", "Give Away", "Take Away"]
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnChange: |-
+                          =// 1. Clear the date collections
+                          Clear(colP1Dates);
+                          Clear(colP2Dates);
+
+                          // 2. Reset the input controls (Dropdown and Combo Box)
+                          Reset(RestDays);
+
+                          // 3. Reset the Date Pickers (dpP1 and dpP2)
+                          Reset(dpP1);
+                          Reset(dpP2);
+                        X: =40
+                        Y: =40
+                      Children:
+                        - Value1:
+                            Control: FluentV8/ComboBoxDataField@1.5.0
+                            Variant: textualColumn
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Value"
+                              FieldName: ="Value"
+                              FieldType: ="s"
+                              Order: =1
+                  - Label1_1:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="Shift Type"
+                        X: =40
+                        Y: =40
+                  - shiftType:
+                      Control: FluentV8/ComboBox@1.5.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        Items: =["Late", "Weekend", "Bank Holiday"]
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        X: =40
+                        Y: =40
+                      Children:
+                        - Value1_1:
+                            Control: FluentV8/ComboBoxDataField@1.5.0
+                            Variant: textualColumn
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Value"
+                              FieldName: ="Value"
+                              FieldType: ="s"
+                              Order: =1
+                  - Label2:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="My Shift Date(s)"
+                        Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Give Away", true, false)
+                  - Container4:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =dpP1_old.Height + 15
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Give Away", true, false)
+                        X: =40
+                        Y: =40
+                      Children:
+                        - dpP1_old:
+                            Control: FluentV8/DatePicker@1.5.9
+                            Properties:
+                              FontSize: =14
+                              IconSize: =18
+                              InitialPickerDate: =Today()
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              ShowGoToToday: =true
+                              ShowWeekNumbers: =true
+                              Visible: =false
+                              Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                              X: =40
+                              Y: =40
+                        - dpP1:
+                            Control: ModernDatePicker@1.0.2
+                            Properties:
+                              FontWeight: =FontWeight.Normal
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Placeholder: ="Select your Shift(s)"
+                              StartOfWeek: =StartOfWeek.Monday
+                              Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                        - Button1:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: |+
+                                =10
+                              FillColor: =RGBA(0, 209, 178, 1)
+                              HoverFillColor: =RGBA(0, 173, 147, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |
+                                =If(
+                                    IsBlank(dpP1.SelectedDate) || dpP1.SelectedDate in colP1Dates,
+                                    false,
+                                    Collect(colP1Dates, {ShiftDate: dpP1.SelectedDate})
+                                )
+                              PressedFillColor: =RGBA(0, 143, 140, 1)
+                              Text: ="Add"
+                              X: =40
+                              Y: =40
+                  - galP1:
+                      Control: Gallery@2.15.0
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore
+                      Properties:
+                        BorderColor: =RGBA(0, 18, 107, 1)
+                        FillPortions: =0
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        FocusedBorderThickness: =2
+                        Height: '=ShiftDate1.Height * galP1.AllItemsCount '
+                        Items: =colP1Dates
+                        LayoutMinHeight: =12
+                        LayoutMinWidth: =16
+                        TemplateSize: =ShiftDate1.Height
+                      Children:
+                        - ShiftDate1:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              FontSize: =16
+                              FontWeight: =FontWeight.Semibold
+                              Height: =46
+                              OnSelect: =Select(Parent)
+                              TabIndex: =-1
+                              Text: = Text(ThisItem.ShiftDate, "dd/mm/yyyy")
+                              VerticalAlignment: =VerticalAlign.Middle
+                              Width: =Parent.Width * 0.9
+                              X: =131
+                              Y: =((Parent.TemplateHeight - 36) / 2) - 4
+                        - Icon2:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              Color: =RGBA(255, 56, 96, 1)
+                              Height: =36
+                              Icon: =Icon.Trash
+                              OnSelect: =Remove(colP1Dates, ThisItem)
+                              PaddingBottom: =3
+                              PaddingLeft: =3
+                              PaddingRight: =3
+                              PaddingTop: =3
+                              Width: =132
+                              Y: =6
+                  - Label3:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="Select Person To Swap With"
+                  - cmbRecipient:
+                      Control: FluentV8/ComboBox@1.5.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        AllowSearching: =true
+                        CheckedOptionBackgroundFill: =RGBA(0, 232, 197, 1)
+                        FillColor: =If(cmbRecipient.Selected.UserEmailText = User().Email, Color.Red, Color.White)
+                        FontSize: =14
+                        Items: =pharmacistDB
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+                        - Title1:
+                            Control: FluentV8/ComboBoxDataField@1.5.0
+                            Variant: textualColumn
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Title"
+                              FieldName: ="Title"
+                              FieldType: ="s"
+                              Order: =4
+                        - status1:
+                            Control: FluentV8/ComboBoxDataField@1.5.0
+                            Variant: textualColumn
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="status"
+                              FieldName: ="field_7"
+                              FieldType: ="E"
+                              Order: =6
+                        - user1:
+                            Control: FluentV8/ComboBoxDataField@1.5.0
+                            Variant: textualColumn
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="user"
+                              FieldName: ="user"
+                              FieldType: ="E"
+                              Order: =10
+                  - Label2_1:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="Recipient Date(s)"
+                        Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Take Away", true, false)
+                        X: =40
+                        Y: =40
+                  - Container2:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: |
+                          =dpP1_old.Height + 15
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =If(requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Take Away", true, false)
+                      Children:
+                        - dpP2_old:
+                            Control: FluentV8/DatePicker@1.5.9
+                            Properties:
+                              FontSize: =14
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              ShowGoToToday: =true
+                              ShowWeekNumbers: =true
+                              Visible: =false
+                              Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                        - dpP2:
+                            Control: ModernDatePicker@1.0.2
+                            Properties:
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Placeholder: ="Select Recipient Date(s)"
+                              StartOfWeek: =StartOfWeek.Monday
+                              Width: =If(Screen_NewRequest_Pharmacist.Size = ScreenSize.Small, 200, 300)
+                        - Button2:
+                            Control: FluentV8/Button@1.5.13
+                            Properties:
+                              BorderRadius: =10
+                              FillColor: =RGBA(0, 209, 178, 1)
+                              HoverFillColor: =RGBA(0, 179, 152, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =If(
+                                    IsBlank(dpP2.SelectedDate) || dpP2.SelectedDate in colP2Dates,
+                                    false,
+                                    Collect(colP2Dates, {ShiftDate: dpP2.SelectedDate})
+                                )
+                              PressedFillColor: =RGBA(0, 143, 140, 1)
+                              Text: ="Add"
+                  - galP2:
+                      Control: Gallery@2.15.0
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore
+                      Properties:
+                        BorderColor: =RGBA(0, 18, 107, 1)
+                        FillPortions: =0
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        FocusedBorderThickness: =2
+                        Height: '=ShiftDate2.Height * galP2.AllItemsCount '
+                        Items: =colP2Dates
+                        LayoutMinHeight: =12
+                        LayoutMinWidth: =16
+                        TemplateSize: =ShiftDate2.Height
+                      Children:
+                        - ShiftDate2:
+                            Control: FluentV8/Label@1.8.6
+                            Properties:
+                              FontSize: =16
+                              FontWeight: =FontWeight.Semibold
+                              Height: =46
+                              OnSelect: =Select(Parent)
+                              TabIndex: =-1
+                              Text: = Text(ThisItem.ShiftDate, "dd/mm/yyyy")
+                              VerticalAlignment: =VerticalAlign.Middle
+                              Width: =Parent.Width * 0.9
+                              X: =131
+                              Y: =1
+                        - Icon2_1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              Color: =RGBA(255, 56, 96, 1)
+                              Height: =36
+                              Icon: =Icon.Trash
+                              OnSelect: =Remove(colP2Dates, ThisItem)
+                              PaddingBottom: =3
+                              PaddingLeft: =3
+                              PaddingRight: =3
+                              PaddingTop: =3
+                              Width: =132
+                              Y: =6
+                  - Label3_1:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Start
+                        FontSize: =14
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: ="Rest Days / Notes"
+                  - RestDays:
+                      Control: FluentV8/TextBox@1.7.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FontSize: =12
+                        Height: =150
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =200
+                        Mode: ='TextBox.Mode'.Multiline
+            - FooterContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =20
+                  PaddingRight: =20
+                  PaddingTop: =8
+                Children:
+                  - Button3:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        Alignment: =Align.Center
+                        BorderRadius: |+
+                          =10
+                        DisplayMode: |-
+                          =If(
+                              //CountRows(colP1Dates) > 0 && 
+                              !IsBlank(cmbRecipient.Selected) && 
+                              !IsBlank(requestType.Selected.Value) && 
+                              !IsBlank(shiftType.Selected.Value) &&
+                              cmbRecipient.Selected.UserEmailText <> User().Email &&
+                              If(requestType.Selected.Value = "Give Away", CountRows(colP1Dates) > 0, true) &&
+                              If(requestType.Selected.Value = "Take Away", CountRows(colP2Dates) > 0, true) &&
+                              If(requestType.Selected.Value = "Swap", CountRows(colP2Dates) > 0 && CountRows(colP1Dates) > 0, true),
+                              DisplayMode.Edit,
+                              DisplayMode.Disabled
+                          )
+                        FillColor: =RGBA(35, 209, 96, 1)
+                        FontSize: =16
+                        FontWeight: =FontWeight.Bold
+                        Height: =40
+                        HoverFillColor: =RGBA(29, 173, 80, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// 1. Generate ID
+                          UpdateContext({
+                              varNewID: "SW" & Text(Now(), "mmddHHmm") & Text(RandBetween(1000, 9999))
+                          });
+
+                          // 2. Earliest shift date
+                          UpdateContext({
+                              varEarliestShiftDate:
+                                  Switch(
+                                      requestType.Selected.Value,
+                                      "Swap", Min(
+                                                  Min(colP1Dates, ShiftDate),
+                                                  Min(colP2Dates, ShiftDate)
+                                              ),
+                                      "Give Away", Min(colP1Dates, ShiftDate),
+                                      "Take Away", Min(colP2Dates, ShiftDate)
+                                  )
+                          });
+
+                          // 3. Past deadline check
+                          UpdateContext({
+                              varIsPastDeadline:
+                                  CountIf(colP1Dates,
+                                      Today() > 
+                                      With({ancY: DateAdd(Date(Year(ShiftDate),1,4) - (Weekday(Date(Year(ShiftDate),1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)},
+                                      With({
+                                          anc: If(ShiftDate < ancY,
+                                              DateAdd(Date(Year(ShiftDate)-1,1,4) - (Weekday(Date(Year(ShiftDate)-1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days),
+                                              ancY
+                                          ),
+                                          nxt: If(ShiftDate < ancY,
+                                              ancY,
+                                              DateAdd(Date(Year(ShiftDate)+1,1,4) - (Weekday(Date(Year(ShiftDate)+1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)
+                                          )
+                                      },
+                                      With({
+                                          blockIdx: RoundDown(DateDiff(anc, ShiftDate, TimeUnit.Days) / 28, 0),
+                                          completeBlocks: RoundDown(DateDiff(anc, nxt, TimeUnit.Days) / 28, 0)
+                                      },
+                                      With({
+                                          effectiveBlockStart: DateAdd(anc,
+                                              If(blockIdx >= completeBlocks, completeBlocks - 1, blockIdx) * 28,
+                                              TimeUnit.Days)
+                                      },
+                                      DateAdd(effectiveBlockStart, -42, TimeUnit.Days)
+                                      ))))
+                                  ) > 0
+                                  ||
+                                  CountIf(colP2Dates,
+                                      Today() > 
+                                      With({ancY: DateAdd(Date(Year(ShiftDate),1,4) - (Weekday(Date(Year(ShiftDate),1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)},
+                                      With({
+                                          anc: If(ShiftDate < ancY,
+                                              DateAdd(Date(Year(ShiftDate)-1,1,4) - (Weekday(Date(Year(ShiftDate)-1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days),
+                                              ancY
+                                          ),
+                                          nxt: If(ShiftDate < ancY,
+                                              ancY,
+                                              DateAdd(Date(Year(ShiftDate)+1,1,4) - (Weekday(Date(Year(ShiftDate)+1,1,4), StartOfWeek.Monday) - 1), 21, TimeUnit.Days)
+                                          )
+                                      },
+                                      With({
+                                          blockIdx: RoundDown(DateDiff(anc, ShiftDate, TimeUnit.Days) / 28, 0),
+                                          completeBlocks: RoundDown(DateDiff(anc, nxt, TimeUnit.Days) / 28, 0)
+                                      },
+                                      With({
+                                          effectiveBlockStart: DateAdd(anc,
+                                              If(blockIdx >= completeBlocks, completeBlocks - 1, blockIdx) * 28,
+                                              TimeUnit.Days)
+                                      },
+                                      DateAdd(effectiveBlockStart, -42, TimeUnit.Days)
+                                      ))))
+                                  ) > 0
+                          });
+
+                          // 4. Patch
+                          Patch(
+                              SS_Requests,
+                              Defaults(SS_Requests),
+                              {
+                                  Group: "Pharmacist",
+                                  RequestID: varNewID,
+                                  Requester: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                      Claims: "i:0#.f|membership|" & User().Email,
+                                      Email: User().Email, 
+                                      DisplayName: User().FullName, 
+                                      Department: "",
+                                      JobTitle: "",
+                                      Picture: User().Image      
+                                  }, 
+                                  RequestType: {Value: Text(requestType.Selected.Value)},
+                                  ShiftType: {Value: Text(shiftType.Selected.Value)},
+                                  RequesterDates: If(
+                                      requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Give Away", 
+                                      Concat(colP1Dates, Text(ShiftDate, "dd/mm/yyyy"), Char(10)), 
+                                      "N/A"
+                                  ),
+                                  RecipientDates: If(
+                                      requestType.Selected.Value = "Swap" || requestType.Selected.Value = "Take Away", 
+                                      Concat(colP2Dates, Text(ShiftDate, "dd/mm/yyyy"), Char(10)), 
+                                      "N/A"
+                                  ),
+                                  Recipient: {
+                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                      Claims: cmbRecipient.Selected.user.Claims,
+                                      Email: cmbRecipient.Selected.user.Email,
+                                      DisplayName: cmbRecipient.Selected.user.DisplayName,
+                                      Department: cmbRecipient.Selected.user.Department,
+                                      JobTitle: cmbRecipient.Selected.user.JobTitle,
+                                      Picture: cmbRecipient.Selected.user.Picture
+                                  }, 
+                                  RotaAdminNotes: "",
+                                  RecipientResponse: {Value: "Pending"},
+                                  RotaAdminRequired: {Value: If(varIsPastDeadline, "Yes", "No")},
+                                  Status: {Value: "With_Recipient"},
+                                  RestDays: RestDays.Value,
+                                  RequesterEmailText: User().Email,
+                                  RecipientEmailText: cmbRecipient.Selected.user.Email,
+                                  EarliestShiftDate: varEarliestShiftDate
+                              }
+                          );
+
+                          Notify("Success", NotificationType.Success);
+
+                          Clear(colP1Dates);
+                          Clear(colP2Dates);
+                          Reset(requestType);
+                          Reset(shiftType);
+                          Reset(cmbRecipient);
+                          Reset(RestDays);
+                          Reset(dpP1_old);
+                          Reset(dpP2_old);
+
+                          Navigate(Screen_ShiftSwapHome)
+                        PressedFillColor: =RGBA(27, 150, 70, 1)
+                        Text: ="Submit"
+                        Width: =120
+                  - Button4:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: |+
+                          =10
+                        FillColor: =RGBA(255, 56, 96, 1)
+                        FontSize: =16
+                        Height: =40
+                        HoverFillColor: =RGBA(230, 50, 86, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =// 1. Clear the date collections
+                          Clear(colP1Dates);
+                          Clear(colP2Dates);
+
+                          // 2. Reset the input controls (Dropdown and Combo Box)
+                          Reset(requestType);
+                          Reset(cmbRecipient);
+                          Reset(shiftType);
+                          Reset(RestDays);
+
+                          // 3. Reset the Date Pickers (dpP1 and dpP2)
+                          Reset(dpP1_old);
+                          Reset(dpP2_old);
+
+                          Navigate(Screen_ShiftSwapHome)
+                        PaddingEnd: =
+                        PressedFillColor: =RGBA(199, 46, 76, 1)
+                        Text: ="Cancel"
+                        Width: =120
+      - UnAuthorizedText2:
+          Control: ModernText@1.0.2
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(255, 0, 0, 1)
+            Fill: =RGBA(255, 184, 174, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =336
+            Size: =30
+            Text: ="You are not Authorized to Access this app. Please contact Rota Team if this an error."
+            Visible: =!varIsAuthorised
+            Width: =401
+            X: =Screen_ShiftSwapHome.Width / 2 - UnAuthorizedText2.Width /2
+            Y: =Screen_ShiftSwapHome.Height / 2 - UnAuthorizedText2.Height /2

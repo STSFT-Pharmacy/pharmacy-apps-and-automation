@@ -1,0 +1,52 @@
+App As appinfo:
+    BackEnabled: =true
+    OnStart: |-
+        =Set(varIsAuthorised, true);
+        
+        Clear(colP1Dates);
+        Clear(colP2Dates);
+        
+        //RBAC
+        Set(varUserEmail, User().Email);
+        
+        Set(
+            varUserRole,
+            LookUp(SS_RBAC, User.Email = varUserEmail).Role.Value
+        );
+        
+        Set(varSortNewest, true);
+        Set(varOngoingOnly, true);
+        Set(varSortMode, "EarliestShift");
+        
+        Set(
+            varAdminFilter,
+            Switch(
+                varUserRole,
+                "Admin", "Admin",
+                "RotaAdmin", "Rota",
+                "SuperUser", "All",
+                "All"
+            )
+        );
+        
+        Set(
+            varIsAuthorised,
+            !IsBlank(LookUp(pharmacistDB, UserEmailText = varUserEmail))
+        );
+    StartScreen: =Screen_ShiftSwapHome
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+
+    Teams As hostControl.TeamsHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

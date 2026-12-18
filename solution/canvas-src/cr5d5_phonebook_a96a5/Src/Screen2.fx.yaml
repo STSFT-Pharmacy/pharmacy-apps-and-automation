@@ -1,0 +1,1238 @@
+"Screen2 As screen.'tableAndForm_ver1.0'":
+    LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    OnVisible: =
+
+    ScreenContainer1_1 As groupContainer.verticalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =10
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Width: =Parent.Width
+        ZIndex: =1
+
+        HeaderContainer1_1 As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =App.Theme.Colors.Primary
+            FillPortions: =0
+            Height: =68
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =5
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =6
+            PaddingTop: =8
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            ZIndex: =1
+
+            ButtonCanvas3_3 As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Align: =""
+                AlignInContainer: =AlignInContainer.Stretch
+                Appearance: ='ButtonCanvas.Appearance'.Secondary
+                BasePaletteColor: =
+                BorderColor: =
+                BorderStyle: =""
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                FillPortions: =1
+                Font: =""
+                FontColor: =
+                FontItalic: =false
+                FontSize: =20
+                FontStrikethrough: =false
+                FontUnderline: =false
+                FontWeight: =""
+                Height: =32
+                Icon: ="Airplane"
+                IconRotation: =0
+                IconStyle: ="Outline"
+                Layout: ='ButtonCanvas.Layout'.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =30
+                OnSelect: =Navigate(Screen1, ScreenTransition.None)
+                PCFTeamsTheme: ="default"
+                TabIndex: =0
+                Text: ="Pharmacists"
+                Tooltip: =""
+                VerticalAlign: =""
+                Visible: =true
+                Width: =96
+                X: =0
+                Y: =0
+                ZIndex: =1
+
+            ButtonCanvas3_4 As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Align: =""
+                AlignInContainer: =AlignInContainer.Stretch
+                Appearance: =
+                BasePaletteColor: =
+                BorderColor: =
+                BorderStyle: =""
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                FillPortions: =1
+                Font: =""
+                FontColor: =
+                FontItalic: =false
+                FontSize: =20
+                FontStrikethrough: =false
+                FontUnderline: =false
+                FontWeight: =""
+                Height: =32
+                Icon: ="Airplane"
+                IconRotation: =0
+                IconStyle: ="Outline"
+                Layout: ='ButtonCanvas.Layout'.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =30
+                OnSelect: =Navigate(Screen2, ScreenTransition.None)
+                PCFTeamsTheme: ="default"
+                TabIndex: =0
+                Text: ="Technicians"
+                Tooltip: =""
+                VerticalAlign: =""
+                Visible: =true
+                Width: =96
+                X: =0
+                Y: =0
+                ZIndex: =2
+
+            ButtonCanvas3_5 As Button:
+                AcceptsFocus: =true
+                AccessibleLabel: =""
+                Align: =""
+                AlignInContainer: =AlignInContainer.Stretch
+                Appearance: ='ButtonCanvas.Appearance'.Secondary
+                BasePaletteColor: =
+                BorderColor: =
+                BorderStyle: =""
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                FillPortions: =1
+                Font: =""
+                FontColor: =
+                FontItalic: =false
+                FontSize: =20
+                FontStrikethrough: =false
+                FontUnderline: =false
+                FontWeight: =""
+                Height: =32
+                Icon: ="Airplane"
+                IconRotation: =0
+                IconStyle: ="Outline"
+                Layout: ='ButtonCanvas.Layout'.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =30
+                OnSelect: =Navigate(Screen3, ScreenTransition.None)
+                PCFTeamsTheme: ="default"
+                TabIndex: =0
+                Text: ="Phone Book"
+                Tooltip: =""
+                VerticalAlign: =""
+                Visible: =true
+                Width: =96
+                X: =0
+                Y: =0
+                ZIndex: =3
+
+        BodyContainer1_1 As groupContainer.horizontalAutoLayoutContainer:
+            LayoutGap: =16
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =2
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =4
+            ZIndex: =2
+
+            SidebarContainer1_1 As groupContainer.verticalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(255, 255, 255, 1)
+                FillPortions: =If(Screen2.Size = ScreenSize.Small,true, false)
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGap: =10
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                PaddingBottom: =10
+                PaddingLeft: =10
+                PaddingRight: =10
+                PaddingTop: =10
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                Visible: =If(Screen2.Size = ScreenSize.Small, !varShowDetail, true)
+                ZIndex: =12
+
+                "SearchInput1_1 As 'Text box'":
+                    AlignInContainer: =AlignInContainer.Stretch
+                    ColorBackground: =RGBA(0, 0, 0, 0)
+                    ColorText: =
+                    DisplayMode: =DisplayMode.Edit
+                    FontSize: =14
+                    Height: =32
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =16
+                    PCFTeamsTheme: ="default"
+                    Placeholder: ="Seach name, bleep or speciality"
+                    Strikethrough: =false
+                    Width: =300
+                    X: =40
+                    Y: =40
+                    ZIndex: =13
+
+                Gallery1_1 As gallery.BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore:
+                    BorderColor: =RGBA(54, 176, 75, 1)
+                    DelayItemLoading: =true
+                    FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                    FocusedBorderThickness: =2
+                    Items: |-
+                        =Filter(
+                            [@technicianDB],
+                            status.Value = "ACTIVE" &&
+                            (
+                                SearchInput1_1.Value in Title ||
+                                SearchInput1_1.Value in first_name ||
+                                SearchInput1_1.Value in last_name ||
+                                SearchInput1_1.Value in bleep ||
+                                !IsEmpty(Filter(ThisRecord.speciality, SearchInput1_1.Value in Value))
+                            )
+                        )
+                    Layout: =Layout.Vertical
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =25
+                    LayoutMinWidth: =16
+                    LoadingSpinner: =LoadingSpinner.Data
+                    OnSelect: |-
+                        =Set(varSelectedItgem, ThisItem);
+                        Set(varShowDetail, true)
+                    TemplatePadding: =2
+                    TemplateSize: =50
+                    ZIndex: =14
+
+                    Title1_1 As Label:
+                        AutoHeight: =false
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =14
+                        FontWeight: =FontWeight.Semibold
+                        Height: =34
+                        OnChange: =false
+                        OnSelect: =Select(Parent)
+                        PCFTeamsTheme: ="default"
+                        TabIndex: =-1
+                        Text: =ThisItem.Title
+                        VerticalAlignment: =VerticalAlign.Top
+                        Width: =Parent.TemplateWidth - Self.X - 8
+                        X: =
+                        Y: =((Parent.TemplateHeight - 36) / 2) - 4
+                        ZIndex: =15
+
+                    ButtonCanvas1_1 As Button:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =
+                        BorderColor: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontColor: =
+                        Height: =47
+                        OnSelect: =Select(Parent);
+                        PCFTeamsTheme: ="default"
+                        Text: =
+                        Width: =Parent.Width
+                        X: =0
+                        Y: =3
+                        ZIndex: =16
+
+                    Icon3_1 As icon.ArrowRight:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(98, 100, 167, 1)
+                        DisabledBorderColor: =RGBA(243, 242, 241, 1)
+                        DisabledColor: =RGBA(220, 220, 220, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        Height: =50
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =ColorFade(RGBA(98, 100, 167, 1), -30%)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.ChevronRight
+                        OnSelect: =Select(Parent)
+                        PaddingBottom: =3
+                        PaddingLeft: =3
+                        PaddingRight: =3
+                        PaddingTop: =3
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =ColorFade(RGBA(98, 100, 167, 1), -30%)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =47
+                        X: =Parent.Width - Self.Width - 10
+                        ZIndex: =17
+
+                    Subtitle1_1 As Label:
+                        AutoHeight: =false
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontSize: =11
+                        FontWeight: =FontWeight.Normal
+                        Height: =24
+                        OnChange: =false
+                        OnSelect: =Select(Parent)
+                        PCFTeamsTheme: ="default"
+                        TabIndex: =-1
+                        Text: =ThisItem.bleep
+                        VerticalAlignment: =VerticalAlign.Top
+                        Width: =Title1_1.Width
+                        X: =Title1_1.X
+                        Y: =24
+                        ZIndex: =18
+
+            RightContainer1_1 As groupContainer.verticalAutoLayoutContainer:
+                FillPortions: =7
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGap: =16
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                PaddingBottom: =2
+                PaddingLeft: =2
+                PaddingRight: =2
+                PaddingTop: =8
+                Visible: =If(Screen2.Size = ScreenSize.Small, varShowDetail, true)
+                Width: =0
+                ZIndex: =19
+
+                Container1_1 As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.Light
+                    Fill: =RGBA(255, 255, 255, 1)
+                    FillPortions: =0
+                    Height: =60
+                    LayoutGridColumnMinWidth: =0
+                    LayoutGridColumns: =6
+                    LayoutGridRowMinHeight: =0
+                    LayoutGridRows: =6
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =40
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingBottom: =8
+                    PaddingLeft: =8
+                    PaddingRight: =8
+                    PaddingTop: =8
+                    RadiusBottomLeft: =4
+                    RadiusBottomRight: =4
+                    RadiusTopLeft: =4
+                    RadiusTopRight: =4
+                    ZIndex: =20
+
+                    ButtonCanvas2_1 As Button:
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =
+                        BorderColor: =
+                        DisplayMode: =DisplayMode.Edit
+                        FontColor: =
+                        FontSize: =30
+                        Height: =40
+                        Icon: ="ChevronLeft"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Set(varShowDetail, false)
+                        Text: =
+                        Visible: =Screen2.Size = ScreenSize.Small
+                        Width: =40
+                        X: =0
+                        Y: =0
+                        ZIndex: =21
+
+                    Label1_1 As Label:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =
+                        DisplayMode: =DisplayMode.Edit
+                        FillPortions: =1
+                        FontSize: =16
+                        FontWeight: =FontWeight.Semibold
+                        Height: =32
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnChange: =false
+                        PCFTeamsTheme: ="default"
+                        Text: =Gallery1_1.Selected.Title
+                        Width: =320
+                        X: =0
+                        Y: =0
+                        ZIndex: =22
+
+                MainContainer1_1 As groupContainer.verticalAutoLayoutContainer:
+                    DropShadow: =DropShadow.Light
+                    Fill: =RGBA(255, 255, 255, 1)
+                    LayoutDirection: =LayoutDirection.Vertical
+                    LayoutGap: =16
+                    LayoutGridColumnMinWidth: =0
+                    LayoutGridColumns: =6
+                    LayoutGridRowMinHeight: =0
+                    LayoutGridRows: =6
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =150
+                    LayoutMinWidth: =300
+                    LayoutMode: =LayoutMode.Auto
+                    LayoutOverflowY: =LayoutOverflow.Scroll
+                    PaddingBottom: =8
+                    PaddingLeft: =8
+                    PaddingRight: =8
+                    PaddingTop: =8
+                    RadiusBottomLeft: =4
+                    RadiusBottomRight: =4
+                    RadiusTopLeft: =4
+                    RadiusTopRight: =4
+                    ZIndex: =23
+
+                    Form1_1 As form.PowerApps_CoreControls_Form:
+                        BorderColor: =RGBA(243, 242, 241, 1)
+                        DataSource: =technicianDB
+                        Item: =Gallery1_1.Selected
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        UseFluentV9Cards: =true
+                        ZIndex: =24
+
+                        first_name_DataCard2_1 As typedDataCard.fluentV9TextualEditCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="field_2"
+                            Default: =ThisItem.first_name
+                            DisplayMode: =Parent.DisplayMode
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,first_name)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            MaxLength: =DataSourceInfo([@pharmacistDB], DataSourceInfo.MaxLength, first_name)
+                            Required: =false
+                            Update: =
+                            Width: =258
+                            X: =0
+                            Y: =0
+                            ZIndex: =25
+
+                            StarVisible15_1 As Text:
+                                Align: ='TextCanvas.Align'.Center
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: ="*"
+                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =30
+                                X: =0
+                                Y: =DataCardKey15_1.Y
+                                ZIndex: =26
+
+                            DataCardKey15_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="First Name"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =27
+
+                            ErrorMessage15_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: =Parent.Error
+                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =Parent.Width - 48
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =28
+
+                            TextCanvas2_10 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =Parent.Default
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =230
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =29
+
+                        last_name_DataCard2_1 As typedDataCard.fluentV9TextualEditCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="field_3"
+                            Default: =ThisItem.last_name
+                            DisplayMode: =Parent.DisplayMode
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,last_name)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            MaxLength: =DataSourceInfo([@pharmacistDB], DataSourceInfo.MaxLength, last_name)
+                            Required: =false
+                            Update: =
+                            Width: =258
+                            X: =1
+                            Y: =0
+                            ZIndex: =30
+
+                            StarVisible16_1 As Text:
+                                Align: ='TextCanvas.Align'.Center
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: ="*"
+                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =30
+                                X: =0
+                                Y: =DataCardKey16_1.Y
+                                ZIndex: =31
+
+                            DataCardKey16_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Last Name"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =32
+
+                            ErrorMessage16_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: =Parent.Error
+                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =Parent.Width - 48
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =33
+
+                            TextCanvas2_11 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =Parent.Default
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =234
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =34
+
+                        user_DataCard1_1 As typedDataCard.fluentV9ComboBoxEditCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="user"
+                            Default: =ThisItem.user
+                            DisplayMode: =Parent.DisplayMode
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,user)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            Required: =true
+                            Update: =
+                            Width: =297
+                            X: =2
+                            Y: =0
+                            ZIndex: =35
+
+                            ErrorMessage1_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: =Parent.Error
+                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =Parent.Width - 48
+                                Wrap: =true
+                                X: =24
+                                Y: =
+                                ZIndex: =36
+
+                            DataCardKey1_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Job Title"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =37
+
+                            TextCanvas2_19 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =ThisItem.user.JobTitle
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =232
+                                Wrap: =true
+                                X: =24
+                                Y: =32
+                                ZIndex: =38
+
+                        band_DataCard3_1 As typedDataCard.fluentV9ComboBoxViewCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="field_5"
+                            Default: =ThisItem.band
+                            DisplayMode: =DisplayMode.View
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,band)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            Required: =true
+                            Width: =258
+                            X: =0
+                            Y: =1
+                            ZIndex: =39
+
+                            DataCardKey28_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Band"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =40
+
+                            TextCanvas2_12 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =Text(ThisItem.band.Value)
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =210
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =41
+
+                        team_DataCard3_1 As typedDataCard.fluentV9ComboBoxMultiSelectViewCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="field_6"
+                            Default: =ThisItem.team
+                            DisplayMode: =DisplayMode.View
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,team)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            Required: =false
+                            Width: =258
+                            X: =1
+                            Y: =1
+                            ZIndex: =42
+
+                            DataCardKey29_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Team"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =43
+
+                            TextCanvas2_13 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =Concat(ThisItem.team, Value, ", ")
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =232
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =44
+
+                        bleep_DataCard2_1 As typedDataCard.fluentV9NumberEditCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="field_8"
+                            Default: =ThisItem.bleep
+                            DisplayMode: =Parent.DisplayMode
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,bleep)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            Required: =false
+                            Update: =
+                            Width: =258
+                            X: =2
+                            Y: =1
+                            ZIndex: =45
+
+                            StarVisible20_1 As Text:
+                                Align: ='TextCanvas.Align'.Center
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: ="*"
+                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =30
+                                X: =0
+                                Y: =DataCardKey20_1.Y
+                                ZIndex: =46
+
+                            DataCardKey20_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Bleep"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =47
+
+                            ErrorMessage20_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: =Parent.Error
+                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =Parent.Width - 48
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =48
+
+                            TextCanvas2_14 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                Text: =Parent.Default
+                                Width: =210
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =49
+
+                        speciality_DataCard2_1 As typedDataCard.fluentV9ComboBoxMultiSelectEditCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="field_11"
+                            Default: =ThisItem.speciality
+                            DisplayMode: =Parent.DisplayMode
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,speciality)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            Required: =false
+                            Update: =
+                            Width: =258
+                            X: =0
+                            Y: =2
+                            ZIndex: =50
+
+                            StarVisible22_1 As Text:
+                                Align: ='TextCanvas.Align'.Center
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =20
+                                PCFTeamsTheme: ="default"
+                                Text: ="*"
+                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =30
+                                X: =0
+                                Y: =DataCardKey22_1.Y
+                                ZIndex: =51
+
+                            DataCardKey22_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Speciality"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =52
+
+                            ErrorMessage22_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: =Parent.Error
+                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =Parent.Width - 48
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =53
+
+                            TextCanvas2_15 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =Concat(ThisItem.speciality, Value, ", ")
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =232
+                                Wrap: =true
+                                X: =26
+                                Y: =40
+                                ZIndex: =54
+
+                        user_DataCard3_1 As typedDataCard.fluentV9ComboBoxViewCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="user"
+                            Default: =ThisItem.user
+                            DisplayMode: =DisplayMode.View
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,user)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            Required: =true
+                            Width: =258
+                            X: =1
+                            Y: =2
+                            ZIndex: =55
+
+                            DataCardKey27_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Email"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =4
+                                ZIndex: =56
+
+                            TextCanvas2_16 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =ThisItem.user.Email
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =232
+                                Wrap: =true
+                                X: =26
+                                Y: =40
+                                ZIndex: =57
+
+                        work_pattern_DataCard2_1 As typedDataCard.fluentV9TextualEditCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="work_pattern"
+                            Default: =ThisItem.work_pattern
+                            DisplayMode: =Parent.DisplayMode
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,work_pattern)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            MaxLength: =DataSourceInfo([@pharmacistDB], DataSourceInfo.MaxLength, work_pattern)
+                            Required: =false
+                            Update: =
+                            Width: =258
+                            X: =2
+                            Y: =2
+                            ZIndex: =58
+
+                            StarVisible24_1 As Text:
+                                Align: ='TextCanvas.Align'.Center
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: ="*"
+                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =30
+                                X: =0
+                                Y: =DataCardKey24_1.Y
+                                ZIndex: =59
+
+                            DataCardKey24_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Work Pattern"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =60
+
+                            ErrorMessage24_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: =Parent.Error
+                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =Parent.Width - 48
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =61
+
+                            TextCanvas2_17 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =Parent.Default
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =230
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =62
+
+                        line_manager_DataCard2_1 As typedDataCard.fluentV9ComboBoxEditCard:
+                            BorderColor: =RGBA(243, 242, 241, 1)
+                            BorderStyle: =BorderStyle.Solid
+                            DataField: ="line_manager"
+                            Default: =ThisItem.line_manager
+                            DisplayMode: =Parent.DisplayMode
+                            DisplayName: =DataSourceInfo([@pharmacistDB],DataSourceInfo.DisplayName,line_manager)
+                            Fill: =RGBA(0, 0, 0, 0)
+                            Height: =70
+                            Required: =false
+                            Update: =
+                            Width: =774
+                            X: =0
+                            Y: =3
+                            ZIndex: =63
+
+                            StarVisible25_1 As Text:
+                                Align: ='TextCanvas.Align'.Center
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =20
+                                PCFTeamsTheme: ="default"
+                                Text: ="*"
+                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =30
+                                X: =0
+                                Y: =DataCardKey25_1.Y
+                                ZIndex: =64
+
+                            DataCardKey25_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =22
+                                PCFTeamsTheme: ="default"
+                                Text: ="Line Manager"
+                                Weight: ='TextCanvas.Weight'.Semibold
+                                Width: =Parent.Width - 48
+                                Wrap: =false
+                                X: =24
+                                Y: =10
+                                ZIndex: =65
+
+                            ErrorMessage25_1 As Text:
+                                BorderColor: =
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                FontColor: =
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Text: =Parent.Error
+                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                Width: =Parent.Width - 48
+                                Wrap: =true
+                                X: =24
+                                Y: =40
+                                ZIndex: =66
+
+                            TextCanvas2_18 As Text:
+                                Align: ='TextCanvas.Align'.Justify
+                                AutoHeight: =false
+                                BorderColor: =
+                                BorderStyle: =""
+                                ContentLanguage: =""
+                                DisplayMode: =DisplayMode.Edit
+                                Fill: =
+                                Font: =""
+                                FontColor: =
+                                FontItalic: =false
+                                FontStrikethrough: =false
+                                FontUnderline: =false
+                                Height: =30
+                                PCFTeamsTheme: ="default"
+                                Size: =16
+                                TabIndex: =0
+                                Text: =ThisItem.line_manager.DisplayName
+                                Tooltip: =""
+                                VerticalAlign: =""
+                                Visible: =true
+                                Weight: ="Regular"
+                                Width: =748
+                                Wrap: =true
+                                X: =26
+                                Y: =40
+                                ZIndex: =67
+

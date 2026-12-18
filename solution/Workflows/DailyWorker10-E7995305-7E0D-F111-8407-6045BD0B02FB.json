@@ -1,0 +1,409 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedoffice365_29e1b"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_7ff8f"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "schedule": {
+              "hours": [
+                "8"
+              ],
+              "minutes": [
+                30
+              ]
+            },
+            "timeZone": "GMT Standard Time",
+            "startTime": "2026-04-02T09:59:26Z"
+          },
+          "metadata": {
+            "operationMetadataId": "06c201c6-7aed-4498-89e0-faca313051b0"
+          }
+        }
+      },
+      "actions": {
+        "Daily_Reports_Generator": {
+          "type": "Scope",
+          "actions": {
+            "Send_Email": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/MailboxAddress": "stsft.pharmacyautomations@nhs.net",
+                  "emailMessage/To": "michael.hardy1@nhs.net;kaif.ahmed@nhs.net;michael.schuster@nhs.net;sandra.kennon@nhs.net;lynne.byers1@nhs.net;s.peacock4@nhs.net;lindes.callejas-diaz@nhs.net;r.bruce1@nhs.net;linda.leech@nhs.net;ramyar.abdullah@nhs.net",
+                  "emailMessage/Subject": "Daily Summary - Shift Swap App - @{formatDateTime(utcNow(), 'dd/MM/yyyy')}",
+                  "emailMessage/Body": "<p>Hello Team,</p>\n<p>Here is the daily summary for shift swap requests:</p>\n\n<table style=\"border-collapse:collapse; font-family:sans-serif; width:100%; margin-bottom:25px;\">\n  <thead>\n    <tr style=\"background:#f2f2f2;\">\n      <th style=\"padding:8px 16px; border:1px solid #ccc; text-align:left; font-size:13px;\"></th>\n      <th style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px; width:100px;\">≤ 7 days</th>\n      <th style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px; width:100px;\">8-21 days</th>\n      <th style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px; width:100px;\">&gt; 21 days</th>\n      <th style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px; width:100px; font-weight:bold;\">Total</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; font-size:13px; font-weight:bold;\">Group 3</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px;\">@{length(body('Get_WithAdmin_7DAYS')?['value'])}</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px;\">@{length(body('Get_WithAdmin_21DAYS')?['value'])}</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px;\">@{length(body('Get_WithAdmin_Standard')?['value'])}</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px; font-weight:bold;\">\n        @{add(add(length(body('Get_WithAdmin_7DAYS')?['value']), length(body('Get_WithAdmin_21DAYS')?['value'])), length(body('Get_WithAdmin_Standard')?['value']))}\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; font-size:13px; font-weight:bold;\">Rota Admin</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px;\">@{length(body('Get_WithRotaAdmin_7DAYS')?['value'])}</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px;\">@{length(body('Get_WithRotaAdmin_21DAYS')?['value'])}</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px;\">@{length(body('Get_WithRotaAdmin_Standard')?['value'])}</td>\n      <td style=\"padding:8px 16px; border:1px solid #ccc; text-align:center; font-size:13px; font-weight:bold;\">\n        @{add(add(length(body('Get_WithRotaAdmin_7DAYS')?['value']), length(body('Get_WithRotaAdmin_21DAYS')?['value'])), length(body('Get_WithRotaAdmin_Standard')?['value']))}\n      </td>\n    </tr>\n  </tbody>\n</table>\n\n<p style=\"font-size:11px; color:#666; margin-top:30px;\">This is an automated summary.</p>\n",
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "operationId": "SharedMailboxSendEmailV2",
+                  "connectionName": "shared_office365"
+                }
+              },
+              "runAfter": {
+                "Get_WithRotaAdmin_Standard": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Get_WithAdmin_7DAYS": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                  "$filter": "Status eq 'With_Admin' and EarliestShiftDate le '@{addDays(utcNow(), 7, 'yyyy-MM-ddT23:59:59Z')}'",
+                  "$top": 5000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "100d1e8d-6d92-4545-bdf5-ce99e57d87b7"
+              }
+            },
+            "Get_WithAdmin_21DAYS": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                  "$filter": "Status eq 'With_Admin' and EarliestShiftDate gt '@{addDays(utcNow(), 7, 'yyyy-MM-dd')}' and EarliestShiftDate le '@{addDays(utcNow(), 21, 'yyyy-MM-ddT23:59:59Z')}'",
+                  "$top": 5000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "Get_WithAdmin_7DAYS": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "100d1e8d-6d92-4545-bdf5-ce99e57d87b7"
+              }
+            },
+            "Get_WithAdmin_Standard": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                  "$filter": "Status eq 'With_Admin' and EarliestShiftDate gt '@{addDays(utcNow(), 21, 'yyyy-MM-ddT23:59:59Z')}'",
+                  "$top": 5000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "Get_WithAdmin_21DAYS": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "100d1e8d-6d92-4545-bdf5-ce99e57d87b7"
+              }
+            },
+            "Get_WithRotaAdmin_7DAYS": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                  "$filter": "Status eq 'With_RotaAdmin' and EarliestShiftDate le '@{addDays(utcNow(), 7, 'yyyy-MM-ddT23:59:59Z')}'",
+                  "$top": 5000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "Get_WithAdmin_Standard": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "100d1e8d-6d92-4545-bdf5-ce99e57d87b7"
+              }
+            },
+            "Get_WithRotaAdmin_21DAYS": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                  "$filter": "Status eq 'With_RotaAdmin' and EarliestShiftDate gt '@{addDays(utcNow(), 7, 'yyyy-MM-dd')}' and EarliestShiftDate le '@{addDays(utcNow(), 21, 'yyyy-MM-ddT23:59:59Z')}'",
+                  "$top": 5000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "Get_WithRotaAdmin_7DAYS": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "100d1e8d-6d92-4545-bdf5-ce99e57d87b7"
+              }
+            },
+            "Get_WithRotaAdmin_Standard": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                  "$filter": "Status eq 'With_RotaAdmin' and EarliestShiftDate gt '@{addDays(utcNow(), 21, 'yyyy-MM-ddT23:59:59Z')}'",
+                  "$top": 5000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {
+                "Get_WithRotaAdmin_21DAYS": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "100d1e8d-6d92-4545-bdf5-ce99e57d87b7"
+              }
+            }
+          },
+          "runAfter": {
+            "Weekend_Skip": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d8957132-cd3a-4c4e-ac9d-dd0779131890"
+          }
+        },
+        "Weekend_Skip": {
+          "type": "If",
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@dayOfWeek(utcNow())",
+                  0
+                ]
+              },
+              {
+                "equals": [
+                  "@dayOfWeek(utcNow())",
+                  6
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Terminate": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Cancelled"
+              },
+              "metadata": {
+                "operationMetadataId": "f6869a97-383e-4150-a2d3-bb8a4b45c2c2"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "0d974c73-9c52-409e-bc3b-d306e47afe14"
+          }
+        },
+        "UserEmailToTextColumn": {
+          "type": "Scope",
+          "actions": {
+            "Get_items": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b6088821-bc16-4825-ba80-dfa8bfa47620",
+                  "$top": 10000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "87fc361a-a831-4ea8-8a1c-f0a03599b47c"
+              }
+            },
+            "Apply_to_each": {
+              "type": "Foreach",
+              "foreach": "@outputs('Get_items')?['body/value']",
+              "actions": {
+                "Update_item": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                      "table": "b6088821-bc16-4825-ba80-dfa8bfa47620",
+                      "id": "@items('Apply_to_each')?['ID']",
+                      "item/UserEmailText": "@items('Apply_to_each')?['user/Email']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "PatchItem",
+                      "connectionName": "shared_sharepointonline"
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "0119ef1f-902d-4d25-a83e-a463f0bfa9e4"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_items": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4831a0b1-ee7f-465c-b317-f0c6342f8c5d"
+              }
+            }
+          },
+          "runAfter": {
+            "Weekend_Skip": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b7ab84a8-3df5-4143-8339-f6187c0a7456"
+          }
+        },
+        "Expired_Requests": {
+          "type": "Scope",
+          "actions": {
+            "Get_WithRecipient": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                  "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                  "$filter": "Status eq 'With_Recipient'",
+                  "$top": 5000
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "100d1e8d-6d92-4545-bdf5-ce99e57d87b7"
+              }
+            },
+            "Filter_array": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_WithRecipient')?['body/value']",
+                "where": "@and(\r\n  not(equals(item()?['EarliestShiftDate'], null)),\r\n  less(\r\n    formatDateTime(item()?['EarliestShiftDate'], 'yyyy-MM-dd'),\r\n    formatDateTime(utcNow(), 'yyyy-MM-dd')\r\n  )\r\n)"
+              },
+              "runAfter": {
+                "Get_WithRecipient": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Apply_to_each_1": {
+              "type": "Foreach",
+              "foreach": "@body('Filter_array')",
+              "actions": {
+                "Update_item_1": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                      "table": "b878dae3-259a-425a-b9bd-8f2ca01e2f51",
+                      "id": "@items('Apply_to_each_1')?['ID']",
+                      "item/RotaAdminNotes": "AUTOMATED EXPIRY - shift date has passed without recipient response.",
+                      "item/Status/Value": "Expired"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "PatchItem",
+                      "connectionName": "shared_sharepointonline"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Filter_array": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Weekend_Skip": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

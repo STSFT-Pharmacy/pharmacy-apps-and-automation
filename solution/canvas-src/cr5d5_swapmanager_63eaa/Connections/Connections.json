@@ -1,0 +1,43 @@
+{
+  "697ceb38-ab32-47bd-8f46-04597cee3091": {
+    "appActions": [
+      "providers/PowerPlatform.Governance/Operations/Read",
+      "providers/PowerPlatform.Governance/Operations/Write"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://nhs.sharepoint.com/sites/msteams_6fb023": {
+        "dataSources": {
+          "pharmacistDB": {
+            "tableName": "b6088821-bc16-4825-ba80-dfa8bfa47620"
+          },
+          "SS_Feedback": {
+            "tableName": "ee98325c-7261-4ad5-99ff-0d0f8cafb2da"
+          },
+          "SS_RBAC": {
+            "tableName": "2f2f6aa8-695f-46c5-add3-b41e80c5e2d8"
+          },
+          "SS_Requests": {
+            "tableName": "b878dae3-259a-425a-b9bd-8f2ca01e2f51"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "SS_Requests",
+      "pharmacistDB",
+      "SS_RBAC",
+      "SS_Feedback"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "697ceb38-ab32-47bd-8f46-04597cee3091"
+  }
+}

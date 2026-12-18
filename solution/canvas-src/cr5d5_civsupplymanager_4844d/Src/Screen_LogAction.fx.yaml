@@ -1,0 +1,480 @@
+Screen_LogAction As screen:
+    LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+
+    Form2 As form:
+        BorderColor: =RGBA(243, 242, 241, 1)
+        DataSource: =CIV_SupplyLog
+        DefaultMode: =FormMode.New
+        Height: =675
+        Width: =1306
+        X: =40
+        Y: =40
+        ZIndex: =1
+
+        CourseLookup_DataCard2 As typedDataCard.pcfCoreComboBoxEditCard:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="CourseLookup"
+            Default: =varSelectedCourse
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'CourseLookup')
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =70
+            Required: =false
+            Update: |-
+                ={
+                    '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                    Id: varSelectedCourse.ID,
+                    Value: varSelectedCourse.MedicationName 
+                }
+            Width: =870
+            WidthFit: =true
+            X: =0
+            Y: =0
+            ZIndex: =2
+
+            DataCardKey8 As Label:
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =16
+                FontWeight: =FontWeight.Bold
+                Height: =22
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =varSelectedCourse.MedicationName
+                Tooltip: =Parent.DisplayName
+                VerticalAlignment: =VerticalAlign.Bottom
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =10
+                ZIndex: =1
+
+            ErrorMessage8 As Label:
+                AutoHeight: =true
+                Color: =Color.Red
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =9
+                Height: =30
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =Parent.Error
+                Tooltip: =Parent.Error
+                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =
+                ZIndex: =3
+
+            StarVisible8 As Label:
+                Alignment: =Align.Center
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                Height: =20
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: ="*"
+                VerticalAlignment: =VerticalAlign.Bottom
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                X: =0
+                Y: =DataCardKey8.Y
+                ZIndex: =4
+
+        SuppliedBy_DataCard2 As typedDataCard.pcfCoreComboBoxEditCard:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="SuppliedBy"
+            Default: =ThisItem.SuppliedBy
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'SuppliedBy')
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =70
+            Required: =false
+            Update: |-
+                ={
+                    Claims: "i:0#.f|membership|" & User().Email,
+                    Department: "",
+                    DisplayName: User().FullName,
+                    Email: User().Email,
+                    JobTitle: "",
+                    Picture: ""
+                }
+            Visible: =true
+            Width: =870
+            WidthFit: =true
+            X: =0
+            Y: =1
+            ZIndex: =3
+
+            DataCardKey9 As Label:
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =9
+                FontWeight: =FontWeight.Bold
+                Height: =22
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =Parent.DisplayName
+                Tooltip: =Parent.DisplayName
+                VerticalAlignment: =VerticalAlign.Bottom
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =10
+                ZIndex: =1
+
+            ErrorMessage9 As Label:
+                AutoHeight: =true
+                Color: =Color.Red
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =9
+                Height: =30
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =Parent.Error
+                Tooltip: =Parent.Error
+                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =
+                ZIndex: =3
+
+            StarVisible9 As Label:
+                Alignment: =Align.Center
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                Height: =20
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: ="*"
+                VerticalAlignment: =VerticalAlign.Bottom
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                X: =0
+                Y: =DataCardKey9.Y
+                ZIndex: =4
+
+            Label8 As Label:
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                Height: =32
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =User().FullName
+                Width: =320
+                X: =63
+                Y: =34
+                ZIndex: =5
+
+            Image3 As image:
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =BorderStyle.None
+                BorderThickness: =2
+                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                DisabledFill: =RGBA(0, 0, 0, 0)
+                Height: =28
+                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                HoverFill: =RGBA(0, 0, 0, 0)
+                Image: =User().Image
+                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                PressedFill: =RGBA(0, 0, 0, 0)
+                RadiusBottomLeft: =3
+                RadiusBottomRight: =3
+                RadiusTopLeft: =3
+                RadiusTopRight: =3
+                Width: =35
+                X: =24
+                Y: =34
+                ZIndex: =6
+
+            Label8_1 As Label:
+                AcceptsFocus: =false
+                Alignment: ="left"
+                AutoHeight: =false
+                Color: =
+                ContentLanguage: =""
+                DisplayMode: =DisplayMode.Edit
+                Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                FontSize: =10.5
+                FontWeight: ="normal"
+                Height: =32
+                Italic: =false
+                OnChange: =false
+                OnSelect: =false
+                Overflow: ="Hidden"
+                PaddingBottom: =0
+                PaddingEnd: =0
+                PaddingStart: =0
+                PaddingTop: =0
+                PCFTeamsTheme: ="default"
+                Strikethrough: =false
+                TabIndex: =0
+                Text: =User().Email
+                TextRole: ="Default"
+                Tooltip: =""
+                Underline: =false
+                VerticalAlignment: ="middle"
+                Visible: =true
+                Width: =320
+                Wrap: =true
+                X: =383
+                Y: =30
+                ZIndex: =7
+
+        SuppliedDate_DataCard2 As typedDataCard.pcfCoreDateTimeEditCard:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="SuppliedDate"
+            Default: =ThisItem.SuppliedDate
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'SuppliedDate')
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =70
+            Required: =false
+            Update: =Now()
+            Visible: =true
+            Width: =870
+            WidthFit: =true
+            X: =0
+            Y: =2
+            ZIndex: =4
+
+            DataCardKey10 As Label:
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =9
+                FontWeight: =FontWeight.Bold
+                Height: =22
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =Parent.DisplayName
+                Tooltip: =Parent.DisplayName
+                VerticalAlignment: =VerticalAlign.Bottom
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =10
+                ZIndex: =1
+
+            ErrorMessage10 As Label:
+                AutoHeight: =true
+                Color: =Color.Red
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =9
+                Height: =30
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =Parent.Error
+                Tooltip: =Parent.Error
+                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =
+                ZIndex: =6
+
+            StarVisible10 As Label:
+                Alignment: =Align.Center
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                Height: =20
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: ="*"
+                VerticalAlignment: =VerticalAlign.Bottom
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                X: =0
+                Y: =DataCardKey10.Y
+                ZIndex: =7
+
+            Label6 As Label:
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                Height: =32
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: |-
+                    =Text(Now(), "dd/mm/yyyy - hh:mm AM/PM")
+                Width: =320
+                X: =24
+                Y: =36
+                ZIndex: =8
+
+        SupplyNotes_DataCard2 As typedDataCard.pcfCoreTextualEditCard:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            BorderStyle: =BorderStyle.Solid
+            DataField: ="SupplyNotes"
+            Default: =ThisItem.SupplyNotes
+            DisplayMode: =Parent.DisplayMode
+            DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'SupplyNotes')
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =187
+            MaxLength: =DataSourceInfo([@CIV_SupplyLog], DataSourceInfo.MaxLength, 'SupplyNotes')
+            Required: =false
+            Update: =DataCardValue9.Value
+            Width: =1305
+            WidthFit: =true
+            X: =0
+            Y: =3
+            ZIndex: =5
+
+            DataCardKey11 As Label:
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =9
+                FontWeight: =FontWeight.Bold
+                Height: =22
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =Parent.DisplayName
+                Tooltip: =Parent.DisplayName
+                VerticalAlignment: =VerticalAlign.Bottom
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =10
+                ZIndex: =1
+
+            "DataCardValue9 As 'Text box'":
+                AccessibleLabel: =Parent.DisplayName
+                ColorBackground: =
+                ColorText: =
+                DisplayMode: =Parent.DisplayMode
+                FontSize: =10.5
+                Height: =147
+                Mode: ='TextBox.Mode'.Multiline
+                PCFTeamsTheme: ="default"
+                Required: =Parent.Required
+                Tooltip: =Parent.DisplayName
+                Value: =Parent.Default
+                Width: =Parent.Width - 48
+                X: =24
+                Y: =DataCardKey11.Y + DataCardKey11.Height + 4
+                ZIndex: =2
+
+            ErrorMessage11 As Label:
+                AutoHeight: =true
+                Color: =Color.Red
+                DisplayMode: =DisplayMode.Edit
+                FontSize: =9
+                Height: =30
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: =Parent.Error
+                Tooltip: =Parent.Error
+                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                Width: =Parent.Width - 48
+                Wrap: =true
+                X: =24
+                Y: =DataCardValue9.Y + DataCardValue9.Height
+                ZIndex: =3
+
+            StarVisible11 As Label:
+                Alignment: =Align.Center
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                Height: =30
+                OnChange: =false
+                PCFTeamsTheme: ="default"
+                Text: ="*"
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Width: =30
+                X: =0
+                Y: =DataCardKey11.Y
+                ZIndex: =4
+
+    Button3 As Button:
+        BorderColor: =
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =RGBA(54, 176, 75, 1)
+        Height: =49
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        OnChange: =false
+        OnSelect: |-
+            =// This sends the Form data (Notes, hidden User, hidden Date, hidden Lookup) to List C
+            SubmitForm(Form2);
+            
+            // This updates the 'Last Supply Date' in List B so the traffic light turns green
+            Patch(
+                CIV_MedCourses,
+                varSelectedCourse,
+                { LastSupplyDate: Today() }
+            );
+            
+            Notify("Success", NotificationType.Success);
+            Navigate(Screen_PatientDetails);
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Text: ="Submit & Save"
+        TextColor: =
+        Width: =152
+        X: =1164
+        Y: =652
+        ZIndex: =2
+
+    Button3_1 As Button:
+        AcceptsFocus: =true
+        AccessibleLabel: =""
+        Alignment: ="center"
+        BorderColor: =
+        BorderRadius: =0
+        BorderStyle: =""
+        BorderThickness: =0
+        ButtonType: ="Primary"
+        ContentLanguage: =""
+        DisabledBorderColor: =
+        DisabledFillColor: =
+        DisabledTextColor: =
+        DisplayMode: =DisplayMode.Edit
+        FillColor: =RGBA(255, 0, 0, 1)
+        Font: ="'Segoe UI', 'Open Sans', sans-serif"
+        FontSize: =10.5
+        FontWeight: ="600"
+        Height: =49
+        HideFromAssistiveTechnologies: =false
+        HoverBorderColor: =
+        HoverFillColor: =
+        HoverTextColor: =
+        Italic: =false
+        OnChange: =false
+        OnSelect: |-
+            =// This sends the Form data (Notes, hidden User, hidden Date, hidden Lookup) to List C
+            ResetForm(Form2);
+            
+            Navigate(Screen_PatientDetails);
+        PaddingBottom: =0
+        PaddingEnd: =0
+        PaddingStart: =0
+        PaddingTop: =0
+        PCFTeamsTheme: ="default"
+        PressedBorderColor: =
+        PressedFillColor: =
+        PressedTextColor: =
+        Strikethrough: =false
+        TabIndex: =0
+        Text: ="Cancel"
+        TextColor: =
+        Tooltip: =""
+        Underline: =false
+        VerticalAlignment: ="middle"
+        Visible: =true
+        Width: =152
+        X: =944
+        Y: =652
+        ZIndex: =3
+

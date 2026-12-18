@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="WardList" constructor="WardDashboard" version="1.3.0" display-name-key="PharmBoard v1.3.0" description-key="Dashboard for Pharmacy Ward List reports" control-type="standard">
+    <external-service-usage enabled="false">
+    </external-service-usage>
+    <property name="patientCount" display-name-key="Patient_Count_Display_Key" description-key="Patient_Count_Desc_Key" of-type="Whole.None" usage="output" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/app.css" order="1" />
+    </resources>
+  </control>
+</manifest>

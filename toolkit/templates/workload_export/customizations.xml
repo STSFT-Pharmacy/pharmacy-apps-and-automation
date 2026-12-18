@@ -1,0 +1,87 @@
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26104.146" OrganizationSchemaType="Core" CRMServerServiceabilityVersion="9.2.26104.00146">
+  <Entities></Entities>
+  <Roles></Roles>
+  <Workflows>
+    <Workflow WorkflowId="{ce4a7fcf-50e0-f111-84e8-002248c80134}" Name="WPDeleteReports">
+      <JsonFileName>/Workflows/WPDeleteReports-CE4A7FCF-50E0-F111-84E8-002248C80134.json</JsonFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>5</Category>
+      <Mode>0</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>1</StateCode>
+      <StatusCode>2</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <ModernFlowType>0</ModernFlowType>
+      <PrimaryEntity>none</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1033" description="WPDeleteReports" />
+      </LocalizedNames>
+    </Workflow>
+  </Workflows>
+  <FieldSecurityProfiles></FieldSecurityProfiles>
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <CustomControls />
+  <EntityDataProviders />
+  <CanvasApps>
+    <CanvasApp>
+      <Name>cr5d5_workloadfigures_5d310</Name>
+      <AppVersion>2026-11-14T23:29:15Z</AppVersion>
+      <Status>Ready</Status>
+      <CreatedByClientVersion>3.26103.34.0</CreatedByClientVersion>
+      <MinClientVersion>3.26103.34.0</MinClientVersion>
+      <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26103.34","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","m365CopilotSettingValue":"0"}</Tags>
+      <IsCdsUpgraded>0</IsCdsUpgraded>
+      <GalleryItemId xsi:nil="true"></GalleryItemId>
+      <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+      <DisplayName>Workload Figures</DisplayName>
+      <Description>Create workload tables from reports available in Meditech</Description>
+      <CommitMessage>Save app with description provided in publish dialog.</CommitMessage>
+      <Publisher xsi:nil="true"></Publisher>
+      <AuthorizationReferences>[]</AuthorizationReferences>
+      <ConnectionReferences>{"8cb5ae4b-f3de-4e1b-a5e3-12e0fc454f0b":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"Logic flows","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4908/logicflows/icon.png","dataSources":["WPDeleteReports"],"dependencies":["0ce8e091-1a23-46b9-82b3-29f14c4769bb"],"dependents":[],"parameterHints":{"workflowName":{"value":"aa813e65-8aaf-4161-8d11-c2f5c7dfcba3"},"workflowEntityId":{"value":"ce4a7fcf-50e0-f111-84e8-002248c80134"},"workflowDisplayName":{"value":"WPDeleteReports"},"0ce8e091-1a23-46b9-82b3-29f14c4769bb":{"value":"shared_sharepointonline"}},"parameterHintsV2":{"workflowName":{"value":"aa813e65-8aaf-4161-8d11-c2f5c7dfcba3"},"workflowEntityId":{"value":"ce4a7fcf-50e0-f111-84e8-002248c80134"},"workflowDisplayName":{"value":"WPDeleteReports"},"shared_sharepointonline":{"value":"0ce8e091-1a23-46b9-82b3-29f14c4769bb"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"0ce8e091-1a23-46b9-82b3-29f14c4769bb":{"id":"/providers/microsoft.powerapps/apis/shared_sharepointonline","displayName":"SharePoint","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png","dataSources":["WorkloadConfig","WorkloadReports"],"dependencies":[],"dependents":["8cb5ae4b-f3de-4e1b-a5e3-12e0fc454f0b"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{"https://nhs.sharepoint.com/sites/msteams_6fb023-RotaDevelopmentTeam":{"dataSources":{"WorkloadConfig":{"tableName":"c0ae966b-f084-4645-983a-16d82a51fd7d"},"WorkloadReports":{"tableName":"83595d98-6e4c-4a7d-acdc-a457b4b1062a"}}}},"apiTier":"Standard","actions":["providers/PowerPlatform.Governance/Operations/Read","providers/PowerPlatform.Governance/Operations/Write","providers/PowerPlatform.Governance/Operations/Delete"],"endpoints":[]}}</ConnectionReferences>
+      <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds","overrideValues":{"status":"NotSpecified"}},"components":[{"componentName":"CustomControl","identifier":"stdh_WorkloadTools.WorkloadPlanner","identifierType":"LogicalName","capabilities":{"pcfExternalServiceUsageAllowed":false}}]}}</DatabaseReferences>
+      <AppComponents>[]</AppComponents>
+      <AppComponentDependencies>[]</AppComponentDependencies>
+      <CanConsumeAppPass>1</CanConsumeAppPass>
+      <CanvasAppType>0</CanvasAppType>
+      <BypassConsent>0</BypassConsent>
+      <AdminControlBypassConsent>0</AdminControlBypassConsent>
+      <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+      <IntroducedVersion>1.0</IntroducedVersion>
+      <CdsDependencies>{"cdsdependencies":[{"dependencyid":"ce4a7fcf-50e0-f111-84e8-002248c80134","componenttype":29,"componenttypeplatformname":"Workflow"},{"dependencyid":"","logicalname":"stdh_WorkloadTools.WorkloadPlanner","componenttype":66,"componenttypeplatformname":"CustomControl"}]}</CdsDependencies>
+      <IsCustomizable>1</IsCustomizable>
+      <BackgroundImageUri>/CanvasApps/cr5d5_workloadfigures_5d310_BackgroundImageUri</BackgroundImageUri>
+      <DocumentUri>/CanvasApps/cr5d5_workloadfigures_5d310_DocumentUri.msapp</DocumentUri>
+      <AdditionalUris>
+        <AdditionalUri>/CanvasApps/cr5d5_workloadfigures_5d310_AdditionalUris0_identity.json</AdditionalUri>
+      </AdditionalUris>
+    </CanvasApp>
+  </CanvasApps>
+  <connectionreferences>
+    <connectionreference connectionreferencelogicalname="cr5d5_sharedsharepointonline_0dd66">
+      <connectionreferencedisplayname>SharePoint Cr96771-0dd66</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_sharepointonline</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+  </connectionreferences>
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>

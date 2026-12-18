@@ -1,0 +1,35 @@
+<ImportExportXml version="9.2.26113.157" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26113.157" OrganizationSchemaType="Core" CRMServerServiceabilityVersion="9.2.26114.00161">
+  <SolutionManifest>
+    <UniqueName>PharmacyAutomation</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Pharmacy Apps &amp; Automation" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.2.0.3</Version>
+    <Managed>1</Managed>
+    <Publisher>
+      <UniqueName>stsft_pharmacy</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="STSFT Pharmacy" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description description="South Tyneside and Sunderland NHS Foundation Trust Pharmacy Department " languagecode="1033" />
+      </Descriptions>
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>stsftpha</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>14759</CustomizationOptionValuePrefix>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="29" id="{12641fb0-aef4-f111-a5ee-002248c80134}" behavior="0" />
+      <RootComponent type="29" id="{6fbc355d-2a13-f111-8341-6045bd0b1d61}" behavior="0" />
+      <RootComponent type="29" id="{b648f9c8-38d1-f111-a05d-002248c80134}" behavior="0" />
+      <RootComponent type="29" id="{d771b1ef-66c9-f111-a05c-002248c80134}" behavior="0" />
+      <RootComponent type="29" id="{e7995305-7e0d-f111-8407-6045bd0b02fb}" behavior="0" />
+      <RootComponent type="300" schemaName="cr5d5_civsupplymanager_4844d" behavior="0" />
+      <RootComponent type="300" schemaName="cr5d5_phonebook_a96a5" behavior="0" />
+      <RootComponent type="300" schemaName="cr5d5_swapmanager_63eaa" behavior="0" />
+    </RootComponents>
+    <MissingDependencies />
+  </SolutionManifest>
+</ImportExportXml>

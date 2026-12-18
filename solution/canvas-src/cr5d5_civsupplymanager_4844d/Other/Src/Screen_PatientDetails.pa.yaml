@@ -1,0 +1,355 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_PatientDetails:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    Children:
+      - Label2:
+          Control: FluentV8/Label@1.8.6
+          Properties:
+            FontSize: =20
+            FontWeight: =FontWeight.Semibold
+            Height: =43
+            Text: =Gallery1.Selected.PatientName
+            X: =28
+            Y: =24
+      - Label3:
+          Control: FluentV8/Label@1.8.6
+          Properties:
+            FontSize: =14
+            Height: =40
+            Text: =Gallery1.Selected.PhoneNumber
+            X: =28
+            Y: =83
+      - Gallery2:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore
+          Properties:
+            BorderColor: =RGBA(153, 153, 153, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            FocusedBorderColor: =RGBA(98, 100, 167, 1)
+            FocusedBorderThickness: =2
+            Items: =Sort(Filter(CIV_MedCourses, PatientLookup.Value = Gallery1.Selected.Title && (varShowAll = true || CourseStatus.Value = "Ongoing")), CourseStatus.Value ,SortOrder.Descending)
+            TemplateSize: =77
+            Width: =1267
+            X: =28
+            Y: =123
+          Children:
+            - Rectangle2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DisabledFill: =RGBA(0,0,0,0)
+                  Fill: =RGBA(0,0,0,0)
+                  FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                  Height: =46
+                  HoverFill: =RGBA(0,0,0,0)
+                  OnSelect: =Select(Parent)
+                  PressedFill: =RGBA(0,0,0,0)
+                  TabIndex: =0
+                  Width: =538
+                  Y: =2
+            - Image2:
+                Control: Image@2.2.3
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  Height: =28
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  OnSelect: =Select(Parent)
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  RadiusBottomLeft: =3
+                  RadiusBottomRight: =3
+                  RadiusTopLeft: =3
+                  RadiusTopRight: =3
+                  Visible: =false
+                  Width: =28
+                  X: =12
+                  Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+            - Title2:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  FontSize: =20
+                  FontWeight: =FontWeight.Semibold
+                  Height: =46
+                  OnSelect: =Select(Parent)
+                  TabIndex: =-1
+                  Text: =ThisItem.MedicationName
+                  VerticalAlignment: =VerticalAlign.Top
+                  Width: =302
+                  X: =60
+                  Y: =2
+            - Subtitle2:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  FontSize: =15
+                  FontWeight: =FontWeight.Normal
+                  Height: =35
+                  OnSelect: =Select(Parent)
+                  TabIndex: =-1
+                  Text: =ThisItem.Indication
+                  VerticalAlignment: =VerticalAlign.Top
+                  Width: =227
+                  X: =62
+                  Y: =29
+            - Circle1:
+                Control: Circle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledFill: =RGBA(98, 100, 167, 1)
+                  Fill: |-
+                    =If(ThisItem.CourseStatus.Value = "Completed", Color.Blue,
+
+                    If(DateAdd(ThisItem.LastSupplyDate, 14, TimeUnit.Days) <= Today(), Color.Red, Color.Green)
+                    )
+                  Height: =40
+                  HoverFill: =
+                  OnSelect: =Select(Parent)
+                  PressedFill: =RGBA(98, 100, 167, 1)
+                  Width: =40
+                  X: =12
+                  Y: =14
+            - Label4:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  FontSize: =12
+                  FontWeight: =FontWeight.Semibold
+                  Height: =37
+                  OnSelect: =Select(Parent)
+                  Text: ="Ward"
+                  Width: =61
+                  X: =281
+            - Label5:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  Height: =35
+                  OnSelect: =Select(Parent)
+                  Text: =ThisItem.Ward
+                  Width: =73
+                  X: =262
+                  Y: =30
+            - Label4_1:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  FontSize: =12
+                  FontWeight: =FontWeight.Semibold
+                  Height: =29
+                  OnSelect: =Select(Parent)
+                  Text: ="Consultant"
+                  VerticalAlignment: =VerticalAlign.Middle
+                  Width: =134
+                  X: =367
+            - Label5_1:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  Height: =34
+                  OnSelect: =Select(Parent)
+                  Text: =ThisItem.Consultant
+                  Width: =159
+                  X: =322
+                  Y: =30
+            - Label4_2:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  FontSize: =12
+                  FontWeight: =FontWeight.Semibold
+                  Height: =29
+                  OnSelect: =Select(Parent)
+                  Text: ="Start Date"
+                  Width: =134
+                  X: =489
+            - Label5_2:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  Height: =37
+                  OnSelect: =Select(Parent)
+                  Text: =Text(ThisItem.StartDate, "dd/mm/yyyy")
+                  Width: =134
+                  X: =460
+                  Y: =27
+            - Label4_3:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Select(Parent)
+                  Text: ="Planned End Date"
+                  Width: =162
+                  X: =579
+            - Label5_3:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  Height: =27
+                  OnSelect: =Select(Parent)
+                  Text: =Text(ThisItem.PlannedStopDate, "dd/mm/yyyy")
+                  Width: =134
+                  X: =593
+                  Y: =28
+            - Button1:
+                Control: FluentV8/Button@1.5.13
+                Properties:
+                  FillColor: =RGBA(39, 113, 194, 1)
+                  FontSize: =14
+                  FontWeight: =FontWeight.Bold
+                  Height: =29
+                  OnSelect: |-
+                    =Set(varSelectedCourse, ThisItem);
+                    Navigate(Screen_LogAction)
+                  Text: ="SUPPLY"
+                  Visible: =ThisItem.CourseStatus.Value = "Ongoing"
+                  Width: =83
+                  X: =1184
+            - Label4_4:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  FontSize: =12
+                  FontWeight: =FontWeight.Semibold
+                  Height: =29
+                  OnSelect: =Select(Parent)
+                  Text: ="Last Supply Date"
+                  Width: =185
+                  X: =756
+            - Label5_4:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  Height: =29
+                  OnSelect: =Select(Parent)
+                  Text: =Text(ThisItem.LastSupplyDate, "dd/mm/yyyy")
+                  Width: =134
+                  X: =756
+                  Y: =27
+            - Button1_1:
+                Control: FluentV8/Button@1.5.13
+                Properties:
+                  FillColor: =RGBA(221, 79, 14, 1)
+                  FontSize: =14
+                  FontWeight: =FontWeight.Bold
+                  Height: =If(Button1.Visible = false, Button1.Height * 2 + 5, Button1.Height)
+                  OnSelect: |-
+                    =Set(varSelectedCourse, ThisItem);
+                    Navigate(Screen_SupplyHistory)
+                  Text: ="View"
+                  Width: =83
+                  X: =1184
+                  Y: =If(Button1.Visible = false, 0, 37)
+            - Button1_2:
+                Control: FluentV8/Button@1.5.13
+                Properties:
+                  FillColor: =RGBA(99, 139, 44, 1)
+                  FontSize: =14
+                  FontWeight: =FontWeight.Bold
+                  Height: =56
+                  OnSelect: "=If(\n    Confirm(\"Are you sure you want to mark this course as COMPLETED?\"),\n\n    // ACTION 1: Update the Course Status in CIV_MedCourses\n    Patch(\n        CIV_MedCourses,\n        ThisItem,\n        { CourseStatus: { Value: \"Completed\" } }\n    );\n\n    // ACTION 2: Create an automatic entry in the CIV_SupplyLog (Audit Trail)\n    Patch(\n        CIV_SupplyLog,\n        Defaults(CIV_SupplyLog),\n        {\n            Title: \"Course Completion\",\n            SupplyNotes: \"Treatment course marked as COMPLETED.\",\n            SuppliedDate: Now(),\n            \n            // Link it to the current medication course\n            CourseLookup: {\n                '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference\",\n                Id: ThisItem.ID,\n                Value: ThisItem.Title\n            },\n\n            // Capture the current user's details\n            SuppliedBy: {\n                '@odata.type': \"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser\",\n                Claims: \"i:0#.f|membership|\" & User().Email,\n                Department: \"\",\n                DisplayName: User().FullName,\n                Email: User().Email,\n                JobTitle: \"\",\n                Picture: \"\"\n            }\n        }\n    );\n\n    Notify(\"Course completed and audit log created.\", NotificationType.Success)\n)"
+                  Text: ="Mark As Complete"
+                  Visible: =ThisItem.CourseStatus.Value = "Ongoing"
+                  Width: =97
+                  X: =1074
+                  Y: =8
+            - Label4_5:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  FontWeight: =FontWeight.Semibold
+                  Height: =29
+                  OnSelect: =Select(Parent)
+                  Text: ="Next Due"
+                  Width: =134
+                  X: =920
+            - Label5_5:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Alignment: =Align.Center
+                  FontSize: =12
+                  Height: =48
+                  OnSelect: =Select(Parent)
+                  Text: |-
+                    =If(ThisItem.CourseStatus.Value = "Completed", "Completed",
+                    Text(DateTimeValue(ThisItem.NextSupplyDue), "dd/mm/yyyy") & 
+                    " (" & DateDiff(Today(), DateTimeValue(ThisItem.NextSupplyDue), TimeUnit.Days) & " days left)"
+                    )
+                  Visible: =If(Text(ThisItem.LastSupplyDate) = "", false, true)
+                  Width: =98
+                  X: =941
+                  Y: =24
+      - Label3_1:
+          Control: FluentV8/Label@1.8.6
+          Properties:
+            FontSize: =16
+            FontWeight: =FontWeight.Semibold
+            Text: =Gallery1.Selected.Title
+            X: =28
+            Y: =59
+      - Button7:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            OnSelect: |-
+              =NewForm(frmNewMed);
+              Set(varSelectedPatient, Gallery1.Selected);
+              Navigate(Screen_NewMedCourse)
+            Text: ="New Course"
+            X: =1181
+            Y: =59
+      - Button7_1:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            OnSelect: |-
+              =Refresh(CIV_Patients);
+              Refresh(CIV_MedCourses);
+              Refresh(CIV_SupplyLog);
+            Text: ="Refresh"
+            X: =348
+            Y: =35
+      - Button9:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            FillColor: =RGBA(179, 179, 179, 1)
+            OnSelect: =Navigate(Screen_PatientSearch)
+            Text: ="Go Back"
+            X: =486
+            Y: =35
+      - Button2_2:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            ButtonType: ='Button.ButtonType'.Primary
+            FillColor: =RGBA(39, 113, 194, 1)
+            Height: =18
+            OnSelect: =Navigate(Screen_EditPatient)
+            Text: ="Edit Patient"
+            X: =1181
+            Y: =35
+      - Button10:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            OnSelect: |-
+              =UpdateContext({varShowAll: !varShowAll})
+            Text: =If(varShowAll, "Showing All", "Ongoing Only")
+            Width: =126
+            X: =994
+            Y: =59

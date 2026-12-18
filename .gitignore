@@ -1,0 +1,12 @@
+node_modules/
+obj/
+bin/
+out/
+generated/
+# live data and staff/patient data stay in SharePoint
+*.xlsx
+*.xlsm
+*.csv
+!pharmboard/surgery_clinicians.csv
+!pharmboard/react_app/data/surgery_clinicians.csv
+!pharmboard/tests/fixtures/*

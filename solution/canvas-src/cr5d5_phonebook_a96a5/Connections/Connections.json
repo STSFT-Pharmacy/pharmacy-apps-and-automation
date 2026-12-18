@@ -1,0 +1,39 @@
+{
+  "1aa53a9e-e60d-4b6b-a3fe-ee50b89da8e1": {
+    "appActions": [
+      "providers/PowerPlatform.Governance/Operations/Read",
+      "providers/PowerPlatform.Governance/Operations/Write"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/releases/v1.0.1769/1.0.1769.4361/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://nhs.sharepoint.com/sites/msteams_6fb023": {
+        "dataSources": {
+          "pharmacistDB": {
+            "tableName": "b6088821-bc16-4825-ba80-dfa8bfa47620"
+          },
+          "phonebookDB": {
+            "tableName": "e2bd2cb4-e94e-498d-8a5e-9f2595e3f33a"
+          },
+          "technicianDB": {
+            "tableName": "b47ffa6c-e720-4ac8-a0f4-c8861e95c3db"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "pharmacistDB",
+      "technicianDB",
+      "phonebookDB"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "1aa53a9e-e60d-4b6b-a3fe-ee50b89da8e1"
+  }
+}

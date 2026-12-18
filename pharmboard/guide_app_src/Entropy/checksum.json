@@ -1,0 +1,32 @@
+{
+  "ClientPerFileChecksums": {
+    "AppCheckerResult.sarif": "C8_CmYGw1t4H/eexvX/2qjP2iQyv9MmGed7Bp+st7aRqvo=",
+    "Controls\\1.json": "C8_z1JaW0cwhcRtVqSy077Qo1+1l0K1O2dSenUOVU3la0g=",
+    "Controls\\104.json": "C8_NMaju+GicoS9zGSbz6wkXQqFK17hzHClaYbdaplu884=",
+    "Controls\\156.json": "C8_15hFgIvIKpUV+x+oeMs7T/taOMyhhQAahLQYfyKgiZo=",
+    "Controls\\18.json": "C8_MHDsAql+PopSDPWNnhAojMBNBLoG48yy+g1VacsZrVY=",
+    "Controls\\186.json": "C8_oTHdaU6eakn3IRg3gbvVtjU80v6IZjelj2OB9BA3ELU=",
+    "Controls\\4.json": "C8_mXpZqWkrERkKzR6OpwwbF9+pbruvJZqmlXvuyLcyzr4=",
+    "Controls\\49.json": "C8_XGw6o37vgNCyJHQAhUQnitlf5vOpC8eYUrc5lfPU15Y=",
+    "Controls\\74.json": "C8_fuOnAm6GpuL8mTdGFVELjx3+YOmZyij16TGeyNWApzc=",
+    "Header.json": "C8_CDHahIUGmbcCWAZjLX9udlSamqvawnusyP/r04mfBRw=",
+    "Properties.json": "C8_P5o8JuQEzSnqCTpCD6iFeUMs9dyoUcbOSiA1AaRZ35s=",
+    "References\\DataSources.json": "C8_bnI8hMEOvm1z5C+iqopxPGIkdKw+cQT8KxFPaIT3WIY=",
+    "References\\ModernThemes.json": "C8_KDQJ/3t27vgKx25iCQB/PGqxkWE34ZB7Eyb+RxNxY0k=",
+    "References\\Resources.json": "C8_s+se9qfOYnCKwfIt6gbv1FGBHW47JCt5d/CkUpqbcjk=",
+    "References\\Templates.json": "C8_MM61yjwFLA9j6pl79EDJdf7xUFqL18FVX1zj9lHhDro=",
+    "References\\Themes.json": "C8_Bj7dDynmJlCAefafebZYWcKvEmhEfsjnp0UcB5YBLnA=",
+    "Resources\\5ie1eehh.jpg": "C8_K6Ce8q7cctKmQKX+aMKcVcBkP52dObVZXnp1Z0X5NyA=",
+    "Resources\\PublishInfo.json": "C8_URMeHI0GbHD910R8hglTHdZzLfCFafsn9DE6gSO3LNI=",
+    "Src\\_EditorState.pa.yaml": "C8_jsWao4o4wnK9ipiVH0KRkHia44uIZW6Fbc63vSG1O0Y=",
+    "Src\\App.pa.yaml": "C8_bmbmTKFFAjAI8CAsH2E6mJG2/qnE2+FYQ86J3ymWT+8=",
+    "Src\\Screen_EditPatient.pa.yaml": "C8_gr0DZxtrYT98ULOnqHCuTeHhwalJ1Hjgworns8eTYs8=",
+    "Src\\Screen_LogAction.pa.yaml": "C8_kcYKW8rgoA1aeaFMR0pjFa3SLxOftu5RK3JbOfQ0Msc=",
+    "Src\\Screen_NewMedCourse.pa.yaml": "C8_Ht/DgGmExq2tbJr84yHXNczyrwYVfTbnolZYg8A4HjE=",
+    "Src\\Screen_PatientDetails.pa.yaml": "C8_6KCz3ZOlPTrODKpBNyJdeFqLVTXJPyxSsGLmU8voNSM=",
+    "Src\\Screen_PatientSearch.pa.yaml": "C8_g/p20FpMO3YneSSZsTzWfMm1eVoA3vue/ERlUQWFsqU=",
+    "Src\\Screen_RegisterPatient.pa.yaml": "C8_v4DayvFk2X1iYzr48ZCnMi1fhuwvm9NUL14Qc2OPeNQ=",
+    "Src\\Screen_SupplyHistory.pa.yaml": "C8_zS3qNVSh1L3WbnRMuiLGuXhzQcODWXYIFWmO39H5fBc="
+  },
+  "ClientStampedChecksum": "C8_Avp7txHPQ4Q2sQzHuurF5MRfuYevNLmFCvxYljk90t8="
+}

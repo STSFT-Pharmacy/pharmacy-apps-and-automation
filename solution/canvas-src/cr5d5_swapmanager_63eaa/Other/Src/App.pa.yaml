@@ -1,0 +1,45 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: |-
+      =Set(varIsAuthorised, true);
+
+      Clear(colP1Dates);
+      Clear(colP2Dates);
+
+      //RBAC
+      Set(varUserEmail, User().Email);
+
+      Set(
+          varUserRole,
+          LookUp(SS_RBAC, User.Email = varUserEmail).Role.Value
+      );
+
+      Set(varSortNewest, true);
+      Set(varOngoingOnly, true);
+      Set(varSortMode, "EarliestShift");
+
+      Set(
+          varAdminFilter,
+          Switch(
+              varUserRole,
+              "Admin", "Admin",
+              "RotaAdmin", "Rota",
+              "SuperUser", "All",
+              "All"
+          )
+      );
+
+      Set(
+          varIsAuthorised,
+          !IsBlank(LookUp(pharmacistDB, UserEmailText = varUserEmail))
+      );
+    StartScreen: =Screen_ShiftSwapHome
+    Theme: =PowerAppsTheme

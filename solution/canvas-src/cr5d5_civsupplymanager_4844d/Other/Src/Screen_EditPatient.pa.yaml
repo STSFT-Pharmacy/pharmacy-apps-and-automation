@@ -1,0 +1,408 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_EditPatient:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    Children:
+      - frmEditPatient:
+          Control: Form@2.4.4
+          Variant: Classic
+          Layout: Vertical
+          Properties:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            DataSource: =CIV_Patients
+            Item: =Gallery1.Selected
+            X: =21
+            Y: =113
+          Children:
+            - Title_DataCard3:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreTextualEditCard
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="Title"
+                  Default: =ThisItem.Title
+                  DisplayName: =DataSourceInfo([@CIV_Patients],DataSourceInfo.DisplayName,'Title')
+                  MaxLength: =DataSourceInfo([@CIV_Patients], DataSourceInfo.MaxLength, 'Title')
+                  Required: =true
+                  Update: =DataCardValue20.Value
+                  Width: =266
+                  X: =0
+                  Y: =0
+                Children:
+                  - DataCardKey23:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - DataCardValue20:
+                      Control: FluentV8/TextBox@1.7.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DisplayMode: =Parent.DisplayMode
+                        Required: =Parent.Required
+                        Tooltip: =Parent.DisplayName
+                        Value: =Parent.Default
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey23.Y + DataCardKey23.Height + 4
+                  - ErrorMessage22:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue20.Y + DataCardValue20.Height
+                  - StarVisible22:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =30
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey23.Y
+            - PatientName_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreTextualEditCard
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="PatientName"
+                  Default: =ThisItem.PatientName
+                  DisplayName: =DataSourceInfo([@CIV_Patients],DataSourceInfo.DisplayName,'PatientName')
+                  MaxLength: =DataSourceInfo([@CIV_Patients], DataSourceInfo.MaxLength, 'PatientName')
+                  Required: =true
+                  Update: =DataCardValue21.Value
+                  Width: =266
+                  X: =1
+                  Y: =0
+                Children:
+                  - DataCardKey24:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - DataCardValue21:
+                      Control: FluentV8/TextBox@1.7.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DisplayMode: =Parent.DisplayMode
+                        Required: =Parent.Required
+                        Tooltip: =Parent.DisplayName
+                        Value: =Parent.Default
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey24.Y + DataCardKey24.Height + 4
+                  - ErrorMessage23:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue21.Y + DataCardValue21.Height
+                  - StarVisible23:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =30
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey24.Y
+            - PhoneNumber_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreTextualEditCard
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="PhoneNumber"
+                  Default: =ThisItem.PhoneNumber
+                  DisplayName: =DataSourceInfo([@CIV_Patients],DataSourceInfo.DisplayName,'PhoneNumber')
+                  MaxLength: =DataSourceInfo([@CIV_Patients], DataSourceInfo.MaxLength, 'PhoneNumber')
+                  Required: =true
+                  Update: =DataCardValue22.Value
+                  Width: =266
+                  X: =2
+                  Y: =0
+                Children:
+                  - DataCardKey25:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - DataCardValue22:
+                      Control: FluentV8/TextBox@1.7.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DisplayMode: =Parent.DisplayMode
+                        Required: =Parent.Required
+                        Tooltip: =Parent.DisplayName
+                        Value: =Parent.Default
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey25.Y + DataCardKey25.Height + 4
+                  - ErrorMessage24:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue22.Y + DataCardValue22.Height
+                  - StarVisible24:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =30
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey25.Y
+            - CommunityProvider_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreTextualEditCard
+                IsLocked: true
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="CommunityProvider"
+                  Default: =ThisItem.CommunityProvider
+                  DisplayName: =DataSourceInfo([@CIV_Patients],DataSourceInfo.DisplayName,'CommunityProvider')
+                  MaxLength: =DataSourceInfo([@CIV_Patients], DataSourceInfo.MaxLength, 'CommunityProvider')
+                  Required: =false
+                  Update: =DataCardValue23.Value
+                  Width: =266
+                  X: =0
+                  Y: =1
+                Children:
+                  - DataCardKey26:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - DataCardValue23:
+                      Control: FluentV8/TextBox@1.7.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DisplayMode: =Parent.DisplayMode
+                        Required: =Parent.Required
+                        Tooltip: =Parent.DisplayName
+                        Value: =Parent.Default
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey26.Y + DataCardKey26.Height + 4
+                  - ErrorMessage25:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue23.Y + DataCardValue23.Height
+                  - StarVisible25:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =30
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey26.Y
+            - PatientStatus_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreComboBoxEditCard
+                IsLocked: true
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="PatientStatus"
+                  Default: =ThisItem.PatientStatus
+                  DisplayName: =DataSourceInfo([@CIV_Patients],DataSourceInfo.DisplayName,'PatientStatus')
+                  Required: =false
+                  Update: =DataCardValue24.Selected
+                  Width: =266
+                  X: =1
+                  Y: =1
+                Children:
+                  - DataCardKey27:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - DataCardValue24:
+                      Control: Classic/ComboBox@2.4.0
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =If(Parent.Required, Substitute("{0}. Required.", "{0}", Parent.DisplayName), Parent.DisplayName)
+                        BorderColor: =RGBA(243, 242, 241, 1)
+                        ChevronBackground: =RGBA(243, 242, 241, 1)
+                        ChevronDisabledBackground: =RGBA(243, 242, 241, 1)
+                        ChevronDisabledFill: =RGBA(200, 198, 196, 1)
+                        ChevronFill: =RGBA(96, 94, 92, 1)
+                        ChevronHoverBackground: =RGBA(243, 242, 241, 1)
+                        ChevronHoverFill: =RGBA(96, 94, 92, 1)
+                        Color: =RGBA(37, 36, 35, 1)
+                        DefaultSelectedItems: =Parent.Default
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(200, 198, 196, 1)
+                        DisabledFill: =RGBA(243, 242, 241, 1)
+                        DisplayFields: =["Value"]
+                        DisplayMode: =Parent.DisplayMode
+                        Fill: =RGBA(243, 242, 241, 1)
+                        FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                        FocusedBorderThickness: =2
+                        Font: =Font.'Segoe UI'
+                        Height: =32
+                        HoverBorderColor: =ColorFade(RGBA(98, 100, 167, 1), -30%)
+                        HoverColor: =RGBA(37, 36, 35, 1)
+                        HoverFill: =RGBA(243, 242, 241, 1)
+                        Items: =Choices([@CIV_Patients].'PatientStatus')
+                        PaddingLeft: =12
+                        PressedBorderColor: =ColorFade(RGBA(98, 100, 167, 1), -30%)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(243, 242, 241, 1)
+                        SearchFields: =["Value"]
+                        SelectMultiple: =false
+                        SelectionColor: =RGBA(37, 36, 35, 1)
+                        SelectionFill: =RGBA(237, 235, 233, 1)
+                        Size: =10.5
+                        Tooltip: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey27.Y + DataCardKey27.Height + 4
+                  - ErrorMessage26:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue24.Y + DataCardValue24.Height
+                  - StarVisible26:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =20
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey27.Y
+      - Button5_2:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            DisplayMode: =If(frmEditPatient.Valid, DisplayMode.Edit, DisplayMode.Disabled)
+            FillColor: =RGBA(54, 176, 75, 1)
+            OnSelect: |-
+              =SubmitForm(frmEditPatient);
+              Notify("Patient Information Updated Successfully", NotificationType.Success);
+              Back()
+            Text: ="Save"
+            X: =60
+            Y: =585
+      - Button6_2:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            FillColor: =RGBA(255, 0, 0, 1)
+            OnSelect: |-
+              =ResetForm(frmEditPatient);
+              Back()
+            Text: ="Cancel"
+            X: =195
+            Y: =585
+      - Label7_1:
+          Control: FluentV8/Label@1.8.6
+          Properties:
+            FontSize: =30
+            FontWeight: =FontWeight.Bold
+            Height: =55
+            Text: ="Edit Patient Details"
+            Width: =574
+            X: =52
+            Y: =32

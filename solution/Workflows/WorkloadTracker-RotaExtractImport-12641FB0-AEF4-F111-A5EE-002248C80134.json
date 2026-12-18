@@ -1,0 +1,94 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedexcelonlinebusiness_a6d96"
+        },
+        "runtimeSource": "invoker"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "Export_Rota": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "me",
+              "drive": "b!bP5I8KOPNkGo2za8TmabcUSdl2mGnCJBtl0i13xU9CJAJgJcggr_SqJb88OhV6Pn",
+              "file": "01CXORYGAQ3EMZJA73R5DZMBBOS272NUME",
+              "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01CXORYGCZ56LUG7WTDNFYQO3AICGZQOOP"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "RunScriptProd",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "01CXORYGDQGHI7475JOBEZIP5CJHULXMTH": "/Projects/ROTA PROJECT/TEST ROTA 2.xlsm",
+            "tableId": null,
+            "01CXORYGAQ3EMZJA73R5DZMBBOS272NUME": "/Projects/ROTA PROJECT/TEST ROTA 3.xlsm"
+          }
+        },
+        "Import_Rota": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "me",
+              "drive": "b!bP5I8KOPNkGo2za8TmabcUSdl2mGnCJBtl0i13xU9CJAJgJcggr_SqJb88OhV6Pn",
+              "file": "01CXORYGBUZ73WJNXVMJDZRREWN3LOBZSX",
+              "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01CXORYGH4OW52CHLJ45EZIZPGRLB347OM",
+              "ScriptParameters/rows": "@outputs('Export_Rota')?['body/result']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "RunScriptProd",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "Export_Rota": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "01CXORYGBUZ73WJNXVMJDZRREWN3LOBZSX": "/Projects/ROTA PROJECT/test workload tracker.xlsx",
+            "tableId": null
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

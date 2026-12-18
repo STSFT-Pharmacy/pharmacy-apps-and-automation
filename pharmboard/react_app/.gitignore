@@ -1,0 +1,9 @@
+node_modules/
+out/
+obj/
+bin/
+WardDashboard/generated/
+WardDashboard/css/app.css
+WardDashboard/clinicians.ts
+WardDashboard/guide.ts
+data/guide-original.pdf

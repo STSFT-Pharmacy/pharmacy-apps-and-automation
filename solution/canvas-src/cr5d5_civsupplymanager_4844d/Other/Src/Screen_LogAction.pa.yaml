@@ -1,0 +1,343 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_LogAction:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    Children:
+      - Form2:
+          Control: Form@2.4.4
+          Variant: Classic
+          Layout: Vertical
+          Properties:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            DataSource: =CIV_SupplyLog
+            DefaultMode: =FormMode.New
+            Height: =675
+            Width: =1306
+            X: =40
+            Y: =40
+          Children:
+            - CourseLookup_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreComboBoxEditCard
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="CourseLookup"
+                  Default: =varSelectedCourse
+                  DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'CourseLookup')
+                  Required: =false
+                  Update: |-
+                    ={
+                        '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",
+                        Id: varSelectedCourse.ID,
+                        Value: varSelectedCourse.MedicationName 
+                    }
+                  Width: =870
+                  X: =0
+                  Y: =0
+                Children:
+                  - DataCardKey8:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =16
+                        FontWeight: =FontWeight.Bold
+                        Height: =22
+                        Text: =varSelectedCourse.MedicationName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - ErrorMessage8:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =
+                  - StarVisible8:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =20
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey8.Y
+            - SuppliedBy_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreComboBoxEditCard
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="SuppliedBy"
+                  Default: =ThisItem.SuppliedBy
+                  DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'SuppliedBy')
+                  Required: =false
+                  Update: |-
+                    ={
+                        Claims: "i:0#.f|membership|" & User().Email,
+                        Department: "",
+                        DisplayName: User().FullName,
+                        Email: User().Email,
+                        JobTitle: "",
+                        Picture: ""
+                    }
+                  Width: =870
+                  X: =0
+                  Y: =1
+                Children:
+                  - DataCardKey9:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        FontWeight: =FontWeight.Bold
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - ErrorMessage9:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =
+                  - StarVisible9:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =20
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey9.Y
+                  - Label8:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Text: =User().FullName
+                        X: =63
+                        Y: =34
+                  - Image3:
+                      Control: Image@2.2.3
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        Height: =28
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Image: =User().Image
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        RadiusBottomLeft: =3
+                        RadiusBottomRight: =3
+                        RadiusTopLeft: =3
+                        RadiusTopRight: =3
+                        Width: =35
+                        X: =24
+                        Y: =34
+                  - Label8_1:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Text: =User().Email
+                        X: =383
+                        Y: =30
+            - SuppliedDate_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreDateTimeEditCard
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="SuppliedDate"
+                  Default: =ThisItem.SuppliedDate
+                  DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'SuppliedDate')
+                  Required: =false
+                  Update: =Now()
+                  Width: =870
+                  X: =0
+                  Y: =2
+                Children:
+                  - DataCardKey10:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        FontWeight: =FontWeight.Bold
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - ErrorMessage10:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =
+                  - StarVisible10:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =20
+                        Text: ="*"
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey10.Y
+                  - Label6:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Text: =Text(Now(), "dd/mm/yyyy - hh:mm AM/PM")
+                        X: =24
+                        Y: =36
+            - SupplyNotes_DataCard2:
+                Control: TypedDataCard@1.0.7
+                Variant: PcfCoreTextualEditCard
+                IsLocked: true
+                Properties:
+                  BorderColor: =RGBA(243, 242, 241, 1)
+                  DataField: ="SupplyNotes"
+                  Default: =ThisItem.SupplyNotes
+                  DisplayName: =DataSourceInfo([@CIV_SupplyLog],DataSourceInfo.DisplayName,'SupplyNotes')
+                  Height: =187
+                  MaxLength: =DataSourceInfo([@CIV_SupplyLog], DataSourceInfo.MaxLength, 'SupplyNotes')
+                  Required: =false
+                  Update: =DataCardValue9.Value
+                  Width: =1305
+                  X: =0
+                  Y: =3
+                Children:
+                  - DataCardKey11:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontSize: =9
+                        FontWeight: =FontWeight.Bold
+                        Height: =22
+                        Text: =Parent.DisplayName
+                        Tooltip: =Parent.DisplayName
+                        VerticalAlignment: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - DataCardValue9:
+                      Control: FluentV8/TextBox@1.7.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DisplayMode: =Parent.DisplayMode
+                        Height: =147
+                        Mode: ='TextBox.Mode'.Multiline
+                        Required: =Parent.Required
+                        Tooltip: =Parent.DisplayName
+                        Value: =Parent.Default
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey11.Y + DataCardKey11.Height + 4
+                  - ErrorMessage11:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        AutoHeight: =true
+                        Color: =Color.Red
+                        FontSize: =9
+                        Height: =30
+                        Text: =Parent.Error
+                        Tooltip: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue9.Y + DataCardValue9.Height
+                  - StarVisible11:
+                      Control: FluentV8/Label@1.8.6
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Alignment: =Align.Center
+                        Height: =30
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey11.Y
+      - Button3:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            FillColor: =RGBA(54, 176, 75, 1)
+            Height: =49
+            OnSelect: |-
+              =// This sends the Form data (Notes, hidden User, hidden Date, hidden Lookup) to List C
+              SubmitForm(Form2);
+
+              // This updates the 'Last Supply Date' in List B so the traffic light turns green
+              Patch(
+                  CIV_MedCourses,
+                  varSelectedCourse,
+                  { LastSupplyDate: Today() }
+              );
+
+              Notify("Success", NotificationType.Success);
+              Navigate(Screen_PatientDetails);
+            Text: ="Submit & Save"
+            Width: =152
+            X: =1164
+            Y: =652
+      - Button3_1:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            FillColor: =RGBA(255, 0, 0, 1)
+            Height: =49
+            OnSelect: |-
+              =// This sends the Form data (Notes, hidden User, hidden Date, hidden Lookup) to List C
+              ResetForm(Form2);
+
+              Navigate(Screen_PatientDetails);
+            Text: ="Cancel"
+            Width: =152
+            X: =944
+            Y: =652

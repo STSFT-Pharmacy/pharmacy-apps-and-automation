@@ -1,0 +1,816 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_RequestDetails:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =Refresh(SS_Requests);
+        Set(
+            varCurrentRequest, 
+            LookUp(SS_Requests, RequestID = varCurrentRequest.RequestID)
+        )
+    Children:
+      - ScreenContainer2:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer4:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - Label8:
+                      Control: FluentV8/Label@1.8.6
+                      Properties:
+                        Alignment: =Align.Center
+                        AutoHeight: =true
+                        FillPortions: =1
+                        FontSize: =25
+                        FontWeight: =FontWeight.Bold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: =varCurrentRequest.RequestID
+            - MainContainer4:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - FormViewer1:
+                      Control: FormViewer@2.3.4
+                      Layout: Vertical
+                      Properties:
+                        BorderColor: =RGBA(0, 18, 107, 1)
+                        DataSource: =SS_Requests
+                        Item: =varCurrentRequest
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        NumberOfColumns: =2
+                      Children:
+                        - RequestType_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RequestType"
+                              Default: =ThisItem.RequestType
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RequestType)
+                              Required: =false
+                              Width: =659
+                              X: =0
+                              Y: =0
+                            Children:
+                              - DataCardKey3:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Color: =RGBA(40, 134, 222, 1)
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                              - DataCardValue3:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 18, 107, 1)
+                                    ChevronBackground: =RGBA(56, 96, 178, 1)
+                                    ChevronFill: =RGBA(255, 255, 255, 1)
+                                    ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+                                    ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                                    DefaultSelectedItems: =Parent.Default
+                                    DisplayFields: =["Value"]
+                                    DisplayMode: =DisplayMode.View
+                                    FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                                    Font: =Font.'Open Sans'
+                                    Height: =32
+                                    HoverFill: =RGBA(186, 202, 226, 1)
+                                    Items: =Choices([@SS_Requests].RequestType)
+                                    PaddingLeft: =12
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 18, 107, 1)
+                                    SearchFields: =["Value"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(56, 96, 178, 1)
+                                    Size: =12
+                                    Tooltip: =Parent.DisplayName
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey3.Y + DataCardKey3.Height + 4
+                        - ShiftType_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="ShiftType"
+                              Default: =ThisItem.ShiftType
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,ShiftType)
+                              Required: =false
+                              Width: =659
+                              X: =1
+                              Y: =0
+                            Children:
+                              - DataCardKey8:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Color: =RGBA(40, 134, 222, 1)
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                              - DataCardValue8:
+                                  Control: Classic/ComboBox@2.4.0
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    BorderColor: =RGBA(0, 18, 107, 1)
+                                    ChevronBackground: =RGBA(56, 96, 178, 1)
+                                    ChevronFill: =RGBA(255, 255, 255, 1)
+                                    ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+                                    ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                                    DefaultSelectedItems: =Parent.Default
+                                    DisplayMode: =DisplayMode.View
+                                    FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                                    Font: =Font.'Open Sans'
+                                    Height: =32
+                                    HoverFill: =RGBA(186, 202, 226, 1)
+                                    Items: =Choices([@SS_Requests].ShiftType)
+                                    PaddingLeft: =12
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 18, 107, 1)
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(56, 96, 178, 1)
+                                    Size: =12
+                                    Tooltip: =Parent.DisplayName
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey8.Y + DataCardKey8.Height + 4
+                        - Requester_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(128, 128, 128, 1)
+                              DataField: ="Requester"
+                              Default: =ThisItem.Requester
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Requester)
+                              Height: =DataCardValue2.Height + DataCardKey2.Height
+                              Required: =false
+                              Width: =659
+                              X: =0
+                              Y: =1
+                            Children:
+                              - DataCardKey2:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Color: =RGBA(240, 98, 15, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =10
+                              - DataCardValue2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    Text: |-
+                                      =Trim(
+                                          Left(
+                                              varCurrentRequest.Requester.DisplayName,
+                                              Find("(", varCurrentRequest.Requester.DisplayName) - 1
+                                          )
+                                      )
+                                    X: =24
+                                    Y: =32
+                        - RequesterDates_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreTextualViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RequesterDates"
+                              Default: =ThisItem.RequesterDates
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RequesterDates)
+                              Height: |
+                                =DataCardValue4.Height + DataCardKey4.Height + 30
+                              Required: =false
+                              Width: =659
+                              X: =1
+                              Y: =1
+                            Children:
+                              - DataCardKey4:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Color: =RGBA(240, 98, 15, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =10
+                              - DataCardValue4:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =60
+                                    HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                                    Size: =12
+                                    X: =24
+                                    Y: =36
+                        - Recipient_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="Recipient"
+                              Default: =ThisItem.Recipient
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Recipient)
+                              Required: =false
+                              Width: =659
+                              X: =0
+                              Y: =2
+                            Children:
+                              - DataCardValue5:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    Text: |-
+                                      =Trim(
+                                          Left(
+                                              varCurrentRequest.Recipient.DisplayName,
+                                              Find("(", varCurrentRequest.Recipient.DisplayName) - 1
+                                          )
+                                      )
+                                    X: =29
+                                    Y: =25
+                              - DataCardKey5:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Color: =RGBA(52, 152, 47, 1)
+                                    Font: =Font.'Open Sans'
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =1
+                        - RecipientDates_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreTextualViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RecipientDates"
+                              Default: =ThisItem.RecipientDates
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RecipientDates)
+                              Required: =false
+                              Width: =659
+                              X: =1
+                              Y: =2
+                            Children:
+                              - DataCardValue6:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =60
+                                    HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                                    Size: =12
+                                    X: =30
+                                    Y: =25
+                              - DataCardKey6:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    Color: =RGBA(52, 152, 47, 1)
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =20
+                        - RestDays_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreTextualViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RestDays"
+                              Default: =ThisItem.RestDays
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RestDays)
+                              Required: =false
+                              Width: =659
+                              X: =0
+                              Y: =3
+                            Children:
+                              - DataCardKey1:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: ="Rest Days"
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =30
+                              - DataCardValue1:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =60
+                                    HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                                    Size: =12
+                                    Width: =Parent.Width - 150
+                                    X: =35
+                                    Y: =25
+                        - RecipientResponse_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RecipientResponse"
+                              Default: =ThisItem.RecipientResponse
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RecipientResponse)
+                              Height: =76
+                              Required: =false
+                              Width: =1318
+                              X: =0
+                              Y: =4
+                            Children:
+                              - DataCardKey7:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: ="Recipient Response"
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                              - DataCardValue7:
+                                  Control: Classic/ComboBox@2.4.0
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    BorderColor: =RGBA(0, 18, 107, 1)
+                                    ChevronBackground: =RGBA(56, 96, 178, 1)
+                                    ChevronFill: =RGBA(255, 255, 255, 1)
+                                    ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+                                    ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                                    DefaultSelectedItems: =Parent.Default
+                                    DisplayMode: =DisplayMode.View
+                                    FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                                    Font: =Font.'Open Sans'
+                                    Height: =32
+                                    HoverFill: =RGBA(186, 202, 226, 1)
+                                    Items: =Choices([@SS_Requests].RecipientResponse)
+                                    PaddingLeft: =12
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 18, 107, 1)
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(56, 96, 178, 1)
+                                    Size: =12
+                                    Tooltip: =Parent.DisplayName
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey7.Y + DataCardKey7.Height + 4
+                        - RotaAdminRequired_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            IsLocked: true
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RotaAdminRequired"
+                              Default: =ThisItem.RotaAdminRequired
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RotaAdminRequired)
+                              Required: =false
+                              Visible: =If(ThisItem.RotaAdminRequired.Value = "No", false, true)
+                              Width: =659
+                              X: =0
+                              Y: =5
+                            Children:
+                              - DataCardKey12:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    AutoHeight: =true
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =10
+                              - DataCardValue11:
+                                  Control: Classic/ComboBox@2.4.0
+                                  MetadataKey: FieldValue
+                                  Properties:
+                                    BorderColor: =RGBA(0, 18, 107, 1)
+                                    ChevronBackground: =RGBA(56, 96, 178, 1)
+                                    ChevronFill: =RGBA(255, 255, 255, 1)
+                                    ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+                                    ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                                    DefaultSelectedItems: =Parent.Default
+                                    DisplayMode: =DisplayMode.View
+                                    FocusedBorderColor: =RGBA(98, 100, 167, 1)
+                                    Font: =Font.'Open Sans'
+                                    Height: =32
+                                    HoverFill: =RGBA(186, 202, 226, 1)
+                                    Items: =Choices([@SS_Requests].RotaAdminRequired)
+                                    PaddingLeft: =12
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 18, 107, 1)
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(56, 96, 178, 1)
+                                    Size: =12
+                                    Tooltip: =Parent.DisplayName
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =DataCardKey12.Y + DataCardKey12.Height + 4
+                        - RotaAdmin_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RotaAdmin"
+                              Default: =ThisItem.RotaAdmin
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RotaAdmin)
+                              Required: =false
+                              Visible: =If(ThisItem.RotaAdminRequired.Value = "No", false, true)
+                              Width: =659
+                              X: =1
+                              Y: =5
+                            Children:
+                              - DataCardKey11:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    AutoHeight: =true
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: ="Rota Admin"
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =10
+                              - DataCardValue5_2:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    Text: |-
+                                      =Trim(
+                                          Left(
+                                              varCurrentRequest.RotaAdmin.DisplayName,
+                                              Find("(", varCurrentRequest.RotaAdmin.DisplayName) - 1
+                                          )
+                                      )
+                                    X: =24
+                                    Y: =40
+                        - RotaAdminNotes_DataCard2:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreTextualViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="RotaAdminNotes"
+                              Default: =ThisItem.RotaAdminNotes
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,RotaAdminNotes)
+                              Required: =false
+                              Visible: =If(ThisItem.RotaAdminRequired.Value = "No", false, true)
+                              Width: =659
+                              X: =0
+                              Y: =6
+                            Children:
+                              - DataCardKey14:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    AutoHeight: =true
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    Text: ="Rota Admin Notes"
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =10
+                              - DataCardValue4_6:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =60
+                                    HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                                    Size: =12
+                                    Width: =Parent.Width - 50
+                                    X: =23
+                                    Y: =37
+                        - Admin_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="Admin"
+                              Default: =ThisItem.Admin
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Admin)
+                              Required: =false
+                              Width: =659
+                              X: =0
+                              Y: =7
+                            Children:
+                              - DataCardKey13:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    AutoHeight: =true
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: ="GROUP 3 Admin"
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                                    Y: =10
+                              - DataCardValue5_3:
+                                  Control: FluentV8/Label@1.8.6
+                                  Properties:
+                                    FontSize: =12
+                                    Text: |-
+                                      =Trim(
+                                          Left(
+                                              varCurrentRequest.Admin.DisplayName,
+                                              Find("(", varCurrentRequest.Admin.DisplayName) - 1
+                                          )
+                                      )
+                                    X: =23
+                                    Y: =39
+                        - AdminNotes_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreTextualViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="AdminNotes"
+                              Default: =ThisItem.AdminNotes
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,AdminNotes)
+                              Required: =false
+                              Width: =659
+                              X: =0
+                              Y: =8
+                            Children:
+                              - DataCardKey9:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: ="GROUP 3 Admin Notes"
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                              - DataCardValue4_5:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =60
+                                    HtmlText: =Substitute(Parent.Default, Char(10), "<br>")
+                                    Size: =12
+                                    Width: =Parent.Width - 50
+                                    X: =23
+                                    Y: =32
+                        - Status_DataCard1:
+                            Control: TypedDataCard@1.0.8
+                            Variant: PcfCoreComboBoxViewCard
+                            Properties:
+                              BorderColor: =RGBA(0, 18, 107, 1)
+                              DataField: ="Status"
+                              Default: =ThisItem.Status
+                              DisplayName: =DataSourceInfo([@SS_Requests],DataSourceInfo.DisplayName,Status)
+                              Required: =false
+                              Width: =659
+                              X: =0
+                              Y: =9
+                            Children:
+                              - DataCardKey10:
+                                  Control: FluentV8/Label@1.8.6
+                                  MetadataKey: FieldName
+                                  Properties:
+                                    Color: =RGBA(0, 0, 0, 1)
+                                    Font: =Font.'Open Sans'
+                                    FontSize: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    Text: =Parent.DisplayName
+                                    TextRole: ='Label.TextRole'.Default
+                                    Tooltip: =Parent.DisplayName
+                                    VerticalAlignment: =VerticalAlign.Bottom
+                                    Width: =Parent.Width - 48
+                                    X: =24
+                              - HtmlText5:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    Font: =Font.'Open Sans'
+                                    HtmlText: |-
+                                      =Switch(
+                                          varCurrentRequest.Status.Value,
+                                          "With_Recipient",
+                                          "<span style='background-color:#FF69B4;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Waiting for Colleague</span>",
+                                          "With_RotaAdmin",
+                                          "<span style='background-color:#FFA500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Short-Notice (Rota Admin)</span>",
+                                          "With_Admin",
+                                          "<span style='background-color:#00BFFF;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Pending GROUP 3 Admin</span>",
+                                          "Approved",
+                                          "<span style='background-color:#32CD32;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Swap Approved</span>",
+                                          "Declined_by_Recipient",
+                                          "<span style='background-color:#FF4500;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Declined by " & Trim(
+                                              If(
+                                                  Find(
+                                                      "(",
+                                                      varCurrentRequest.Recipient.DisplayName & "("
+                                                  ) > 0,
+                                                  Left(
+                                                      varCurrentRequest.Recipient.DisplayName,
+                                                      Find(
+                                                          "(",
+                                                          varCurrentRequest.Recipient.DisplayName
+                                                      ) - 1
+                                                  ),
+                                                  varCurrentRequest.Recipient.DisplayName
+                                              )
+                                          ) & "</span>",
+                                          "Rejected_by_Admin",
+                                          "<span style='background-color:#cc0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by GROUP 3 Admin</span>",
+                                          "Rejected_by_RotaAdmin",
+                                          "<span style='background-color:#DC143C;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Rejected by Rota Admin</span>",
+                                          "Cancelled_by_User",
+                                          "<span style='background-color:#808080;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Request Cancelled by User</span>",
+                                          "<span style='background-color:#444444;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Unknown Status</span>",
+                                          "Expired",
+                                          "<span style='background-color:#8B0000;color:white;padding:2px 10px;border-radius:12px;font-weight:bold;font-family:Segoe UI,sans-serif;font-size:13px;'>Expired</span>"
+                                      )
+                                    Width: =Parent.Width-30
+                                    X: =24
+                                    Y: =30
+            - FooterContainer2:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - cancelRequest:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: =10
+                        FillColor: =RGBA(255, 56, 96, 1)
+                        FontSize: =12
+                        Height: =40
+                        HoverFillColor: =RGBA(232, 49, 85, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: "=If(\n    Confirm(\n        \"Are you sure you want to cancel request \" & varCurrentRequest.RequestID & \"?\",\n        {\n            Title: \"Confirm Cancellation\",\n            ConfirmButton: \"Yes, Cancel\",\n            CancelButton: \"No, Go Back\"\n        }\n    ),\n    \n    // If they click 'Yes', execute these:\n    Patch(\n        SS_Requests,\n        varCurrentRequest,\n        { Status: { Value: \"Cancelled_by_User\" } }\n    );\n\n    // Refresh our variable so the status label on this screen updates instantly\n    Set(varCurrentRequest, LookUp(SS_Requests, ID = varCurrentRequest.ID));\n\n    Notify(\"Request successfully cancelled.\", NotificationType.Success)\n)"
+                        PressedFillColor: =RGBA(207, 45, 78, 1)
+                        Text: ="Cancel Request"
+                        Visible: =varCurrentRequest.Requester.Email = User().Email && (varCurrentRequest.Status.Value = "With_Recipient" || varCurrentRequest.Status.Value = "With_RotaAdmin" || varCurrentRequest.Status.Value = "With_Admin")
+                        Width: =120
+                  - AcceptSwap:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: =10
+                        FillColor: =RGBA(35, 209, 96, 1)
+                        FontSize: =If(App.Width < 400, 10, 12)
+                        Height: =40
+                        HoverFillColor: =RGBA(29, 173, 80, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: "=If(\n    Confirm(\"Accept this swap? It will be sent for further approval.\"),\n    \n    // 1. Update SharePoint\n    Patch(\n        SS_Requests,\n        varCurrentRequest,\n        {\n            RecipientResponse: { Value: \"Accepted\" },\n            \n            // CONDITION: Check if Rota Admin is required\n            Status: { \n                Value: If(\n                    varCurrentRequest.RotaAdminRequired.Value = \"Yes\", \n                    \"With_RotaAdmin\", \n                    \"With_Admin\"\n                ) \n            }\n        }\n    );\n\n    // 2. Refresh the local variable to update the UI\n    Set(varCurrentRequest, LookUp(SS_Requests, ID = varCurrentRequest.ID));\n\n    // 3. Notify the user with a dynamic message\n    Notify(\n        If(\n            varCurrentRequest.RotaAdminRequired.Value = \"Yes\",\n            \"Swap accepted. Pending Rota Admin review.\",\n            \"Swap accepted. Pending Admin approval.\"\n        ), \n        NotificationType.Success\n    );\n\n    // 4. Return to Inbox\n    Back()\n)"
+                        Text: ="Accept Swap"
+                        Visible: =If(varCurrentRequest.Recipient.Email = User().Email, varCurrentRequest.Status.Value = "With_Recipient", false)
+                        Width: =If(App.Width < 400, 100, 120)
+                  - DeclineSwap:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: =10
+                        FillColor: =RGBA(255, 56, 96, 1)
+                        FontSize: =If(App.Width < 400, 10, 12)
+                        Height: =40
+                        HoverFillColor: =RGBA(227, 50, 85, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =If(
+                              Confirm("Are you sure you want to decline this swap?"),
+                              Patch(
+                                  SS_Requests,
+                                  varCurrentRequest,
+                                  {
+                                      RecipientResponse: { Value: "Declined" },
+                                      Status: { Value: "Declined_by_Recipient" }
+                                  }
+                              );
+                              Set(varCurrentRequest, LookUp(SS_Requests, ID = varCurrentRequest.ID));
+                              Refresh(SS_Requests);
+                              Notify("Request declined.", NotificationType.Error);
+                              Back()
+                          )
+                        Text: ="Decline Swap"
+                        Visible: =If(varCurrentRequest.Recipient.Email = User().Email, varCurrentRequest.Status.Value = "With_Recipient", false)
+                        Width: =If(App.Width < 400, 100, 120)
+                  - Back:
+                      Control: FluentV8/Button@1.5.13
+                      Properties:
+                        BorderRadius: |+
+                          =10
+                        FillColor: =RGBA(122, 138, 143, 1)
+                        FontSize: =12
+                        Height: =40
+                        HoverFillColor: =RGBA(79, 90, 94, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Back()
+                        PressedFillColor: =RGBA(79, 90, 94, 1)
+                        Text: ="Back"

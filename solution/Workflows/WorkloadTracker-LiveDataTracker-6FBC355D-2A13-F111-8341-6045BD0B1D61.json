@@ -1,0 +1,170 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedexcelonlinebusiness_a6d96"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_7ff8f"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "interval": 10,
+            "frequency": "Minute"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_variable": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "SnapshotTime",
+                "type": "string",
+                "value": "@formatDateTime(utcNow(), 'yyyy-MM-dd HH:mm:ss')"
+              }
+            ]
+          },
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "greaterOrEquals": [
+                  "@formatDateTime(utcNow(), 'HH:mm')",
+                  "07:50"
+                ]
+              },
+              {
+                "lessOrEquals": [
+                  "@formatDateTime(utcNow(), 'HH:mm')",
+                  "17:10"
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "SURG": {
+          "type": "Scope",
+          "actions": {
+            "Surg_Table": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "source": "groups/7952607e-44c6-491e-9217-08001364ccd6",
+                  "drive": "b!5LMYOZnd2UWJhbaSa_bvnjeMLl-v2CxJhJWsW3GQAOcIX29p9BWhSIbEk749GBmU",
+                  "file": "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF",
+                  "table": "{68E9B5D9-0E43-4CC0-8992-A66687B6F2E5}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                  "operationId": "GetItems",
+                  "connectionName": "shared_excelonlinebusiness"
+                }
+              },
+              "metadata": {
+                "01KYIDJHQL73URHY6SPFFYKTC77DX4Z7JR": "/Surgery Workload Tracker.xlsx",
+                "01KYIDJHQTOQEDEHBLJVH2RC6GE3VMWXDS": "/excel-users.xlsx",
+                "tableId": "{68E9B5D9-0E43-4CC0-8992-A66687B6F2E5}",
+                "01GMOIFFRQAEC7I7QEUZBYOBQWWV6ZPWDF": "/Admin/Apps/Workload Tracker.xlsx"
+              }
+            },
+            "Apply_to_each_1": {
+              "type": "Foreach",
+              "foreach": "@outputs('Surg_Table')?['body/value']",
+              "actions": {
+                "Create_item_1": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://nhs.sharepoint.com/sites/msteams_6fb023",
+                      "table": "4d2f316e-7c8e-4103-9b2f-abe0e3b63097",
+                      "item/Title": "@variables('SnapshotTime')",
+                      "item/Time": "@variables('SnapshotTime')",
+                      "item/Directorate": "SURG",
+                      "item/Ward": "@items('Apply_to_each_1')?['Ward']",
+                      "item/PharmacistAM": "@items('Apply_to_each_1')?['Pharmacist AM']",
+                      "item/PharmacistPM": "@items('Apply_to_each_1')?['Pharmacist PM']",
+                      "item/TechAM": "@items('Apply_to_each_1')?['Tech AM']",
+                      "item/TechPM": "@items('Apply_to_each_1')?['Tech PM']",
+                      "item/Trainee": "@items('Apply_to_each_1')?['Trainee']",
+                      "item/Patients": "@items('Apply_to_each_1')?['Pts']",
+                      "item/PCP": "@items('Apply_to_each_1')?['PCPs']",
+                      "item/TTO": "@items('Apply_to_each_1')?['TTO']",
+                      "item/UQ": "@items('Apply_to_each_1')?['UQ']",
+                      "item/MB": "@items('Apply_to_each_1')?['MB']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "PostItem",
+                      "connectionName": "shared_sharepointonline"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Surg_Table": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

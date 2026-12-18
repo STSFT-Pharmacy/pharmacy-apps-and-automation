@@ -1,0 +1,83 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen_SupplyHistory:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(98, 100, 167, 1)
+    Children:
+      - Gallery_SupplyHistory:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore
+          Properties:
+            BorderColor: =RGBA(243, 242, 241, 1)
+            FocusedBorderColor: =RGBA(98, 100, 167, 1)
+            FocusedBorderThickness: =2
+            Height: =637
+            Items: =Filter(CIV_SupplyLog, CourseLookup.Id = varSelectedCourse.ID)
+            TemplateSize: =HtmlText1.Height + Title3.Height + 30
+            Width: =1288
+            X: =28
+            Y: =83
+          Children:
+            - Title3:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  FontWeight: =FontWeight.Bold
+                  Height: =24
+                  OnSelect: =Select(Parent)
+                  TabIndex: =-1
+                  Text: =ThisItem.SuppliedDate
+                  VerticalAlignment: =VerticalAlign.Top
+                  Width: =Parent.TemplateWidth - Self.X - 8
+                  X: =
+            - Subtitle3:
+                Control: FluentV8/Label@1.8.6
+                Properties:
+                  Color: =RGBA(0, 0, 0, 1)
+                  FontSize: =9
+                  FontWeight: =FontWeight.Semibold
+                  Height: =24
+                  OnSelect: =Select(Parent)
+                  TabIndex: =-1
+                  Text: =ThisItem.SuppliedBy.DisplayName
+                  VerticalAlignment: =VerticalAlign.Top
+                  Width: =Title3.Width
+                  X: =Title3.X
+                  Y: =Title3.Y + Title3.Height - 6
+            - HtmlText1:
+                Control: HtmlViewer@2.1.0
+                Properties:
+                  AutoHeight: =true
+                  Color: =RGBA(128, 128, 128, 1)
+                  DisabledBorderColor: =RGBA(200, 198, 196, 1)
+                  Font: =Font.'Segoe UI'
+                  HtmlText: =Substitute(ThisItem.SupplyNotes, Char(10), "<br>")
+                  OnSelect: =Select(Parent)
+                  Size: =10.5
+                  Width: =Parent.Width
+                  Y: =35
+      - Label7_2:
+          Control: FluentV8/Label@1.8.6
+          Properties:
+            FontSize: =30
+            FontWeight: =FontWeight.Bold
+            Height: =73
+            Text: ="Supply History"
+            Width: =574
+            X: =28
+            Y: =18
+      - Button9_1:
+          Control: FluentV8/Button@1.5.13
+          Properties:
+            FillColor: =RGBA(179, 179, 179, 1)
+            OnSelect: =Back()
+            Text: ="Go Back"
+            X: =347
+            Y: =39

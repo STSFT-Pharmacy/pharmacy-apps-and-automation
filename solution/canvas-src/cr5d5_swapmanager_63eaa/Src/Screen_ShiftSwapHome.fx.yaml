@@ -1,0 +1,357 @@
+"Screen_ShiftSwapHome As screen.'autoLayout_HeaderFooter_ver1.0'":
+    OnVisible: |+
+        =Concurrent(
+            Refresh(SS_Requests),
+            Refresh(pharmacistDB),
+            Refresh(SS_RBAC)
+        );
+        
+
+    ScreenContainer3 As groupContainer.verticalAutoLayoutContainer:
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =16
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        Visible: =varIsAuthorised
+        Width: =Parent.Width
+        ZIndex: =1
+
+        HeaderContainer2 As groupContainer.horizontalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =75
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            ZIndex: =2
+
+            ButtonCanvas2 As Button:
+                AccessibleLabel: ="Feedback"
+                Align: =Align.Center
+                BasePaletteColor: =RGBA(5, 102, 178, 1)
+                BorderColor: =
+                BorderRadius: |
+                    =60
+                DisplayMode: =DisplayMode.Edit
+                FontColor: =
+                FontSize: =35
+                Height: =50
+                Icon: ="Mail"
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnSelect: =Navigate(Screen_Feedback)
+                Text: =
+                VerticalAlign: =VerticalAlign.Middle
+                Width: =50
+                X: =23
+                Y: =16
+                ZIndex: =1
+
+            Label5 As Label:
+                Alignment: =Align.Center
+                AutoHeight: =true
+                Color: =
+                DisplayMode: =DisplayMode.Edit
+                FillPortions: =1
+                FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 35)
+                FontWeight: =FontWeight.Bold
+                Height: =32
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnChange: =false
+                Text: ="SHIFT SWAP APP"
+                Width: =320
+                X: =0
+                Y: =0
+                ZIndex: =2
+
+            ButtonCanvas1 As Button:
+                AccessibleLabel: ="App User Guide"
+                Align: =Align.Center
+                Appearance: ='ButtonCanvas.Appearance'.Primary
+                BasePaletteColor: =RGBA(5, 102, 178, 1)
+                BorderColor: =
+                BorderRadius: |
+                    =72
+                DisplayMode: =DisplayMode.Edit
+                FontColor: =
+                FontSize: =45
+                Height: =50
+                Icon: ="ErrorCircle"
+                IconStyle: ="Outline"
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                OnSelect: =Navigate(Screen_Guide)
+                PaddingLeft: =
+                PCFTeamsTheme: ="default"
+                Text: =
+                VerticalAlign: =VerticalAlign.Middle
+                Width: =50
+                X: =1275
+                Y: =13
+                ZIndex: =3
+
+        MainContainer2 As groupContainer.verticalAutoLayoutContainer:
+            Fill: =RGBA(255, 255, 255, 1)
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            ZIndex: =3
+
+            Container5 As groupContainer.gridLayoutContainer:
+                DropShadow: =DropShadow.None
+                LayoutGap: =8
+                LayoutGridColumnMinWidth: =5
+                LayoutGridColumns: =2
+                LayoutGridRowMinHeight: =5
+                LayoutGridRows: =2
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                LayoutMode: =LayoutMode.Grid
+                ZIndex: =2
+
+                btnNewRequest As Button:
+                    BorderColor: =
+                    BorderRadius: =20
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(0, 209, 178, 1)
+                    FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                    FontWeight: =FontWeight.Bold
+                    Height: =32
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(0, 179, 152, 1)
+                    HoverTextColor: =
+                    LayoutGridColumnEnd: =
+                    LayoutGridColumnStart: =
+                    LayoutGridRowEnd: =
+                    LayoutGridRowStart: =
+                    OnChange: =false
+                    OnSelect: =Navigate(Screen_NewRequest_Pharmacist)
+                    PCFTeamsTheme: ="default"
+                    PressedBorderColor: =RGBA(0, 148, 126, 1)
+                    PressedFillColor: =RGBA(0, 145, 124, 1)
+                    PressedTextColor: =
+                    Text: ="NEW"
+                    TextColor: =
+                    Width: =96
+                    X: =40
+                    Y: =40
+                    ZIndex: =1
+
+                btnMyRequests As Button:
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    Alignment: ="center"
+                    BorderColor: =
+                    BorderRadius: =20
+                    BorderStyle: =""
+                    BorderThickness: =0
+                    ButtonType: ="Primary"
+                    ContentLanguage: =""
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(32, 156, 238, 1)
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: |
+                        =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                    FontWeight: =FontWeight.Bold
+                    Height: =32
+                    HideFromAssistiveTechnologies: =false
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(28, 138, 212, 1)
+                    HoverTextColor: =
+                    Italic: =false
+                    LayoutGridColumnEnd: =
+                    LayoutGridColumnStart: =
+                    LayoutGridRowEnd: =
+                    LayoutGridRowStart: =
+                    OnChange: =false
+                    OnSelect: =Navigate(Screen_MyRequests)
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(25, 115, 176, 1)
+                    PressedTextColor: =
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="REQUESTS"
+                    TextColor: =
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =96
+                    X: =28
+                    Y: =28
+                    ZIndex: =2
+
+                btnMyInbox As Button:
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    Alignment: ="center"
+                    BorderColor: =
+                    BorderRadius: =20
+                    BorderStyle: =""
+                    BorderThickness: =0
+                    ButtonType: ="Primary"
+                    ContentLanguage: =""
+                    DisabledBorderColor: =
+                    DisabledFillColor: =
+                    DisabledTextColor: =
+                    DisplayMode: =DisplayMode.Edit
+                    FillColor: =RGBA(250, 216, 80, 1)
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                    FontWeight: =FontWeight.Bold
+                    Height: =32
+                    HideFromAssistiveTechnologies: =false
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(230, 199, 76, 1)
+                    HoverTextColor: =
+                    Italic: =false
+                    LayoutGridColumnEnd: =
+                    LayoutGridColumnStart: =
+                    LayoutGridRowEnd: =
+                    LayoutGridRowStart: =
+                    OnChange: =false
+                    OnSelect: =Navigate(Screen_MyInbox)
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(189, 162, 55, 1)
+                    PressedTextColor: =
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="INBOX"
+                    TextColor: =
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =96
+                    X: =671
+                    Y: =28
+                    ZIndex: =3
+
+                btnAdminPage As Button:
+                    AcceptsFocus: =true
+                    AccessibleLabel: =""
+                    Alignment: ="center"
+                    BorderColor: =
+                    BorderRadius: =20
+                    BorderStyle: =""
+                    BorderThickness: =0
+                    ButtonType: ="Primary"
+                    ContentLanguage: =""
+                    DisabledBorderColor: =RGBA(117, 7, 7, 1)
+                    DisabledFillColor: =RGBA(120, 104, 107, 1)
+                    DisabledTextColor: =
+                    DisplayMode: |-
+                        =If(
+                            varUserRole = "Admin" || varUserRole = "RotaAdmin" || varUserRole = "SuperUser" || varUserRole = "Member", 
+                            DisplayMode.Edit, 
+                            DisplayMode.Disabled
+                        )
+                    FillColor: =RGBA(255, 56, 96, 1)
+                    Font: ="'Segoe UI', 'Open Sans', sans-serif"
+                    FontSize: =If(Screen_ShiftSwapHome.Size = ScreenSize.Small, 20, 40)
+                    FontWeight: =FontWeight.Bold
+                    Height: =32
+                    HideFromAssistiveTechnologies: =false
+                    HoverBorderColor: =
+                    HoverFillColor: =RGBA(224, 49, 84, 1)
+                    HoverTextColor: =
+                    Italic: =false
+                    LayoutGridColumnEnd: =
+                    LayoutGridColumnStart: =
+                    LayoutGridRowEnd: =
+                    LayoutGridRowStart: =
+                    OnChange: =false
+                    OnSelect: =Navigate(Screen_AdminDashboard)
+                    PaddingBottom: =0
+                    PaddingEnd: =0
+                    PaddingStart: =0
+                    PaddingTop: =0
+                    PCFTeamsTheme: ="default"
+                    PressedBorderColor: =
+                    PressedFillColor: =RGBA(171, 41, 67, 1)
+                    PressedTextColor: =
+                    Strikethrough: =false
+                    TabIndex: =0
+                    Text: ="ADMIN"
+                    TextColor: =
+                    Tooltip: =""
+                    Underline: =false
+                    VerticalAlignment: ="middle"
+                    Visible: =true
+                    Width: =96
+                    X: =28
+                    Y: =326
+                    ZIndex: =4
+
+    UnAuthorizedText1 As modernText:
+        Align: =Align.Center
+        Color: =RGBA(255, 0, 0, 1)
+        Fill: =RGBA(255, 184, 174, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =336
+        Size: =30
+        Text: ="You are not Authorized to Access this app. Please contact Rota Team if this an error."
+        Visible: =!varIsAuthorised
+        Width: =401
+        X: =Screen_ShiftSwapHome.Width / 2 - UnAuthorizedText1.Width /2
+        Y: =Screen_ShiftSwapHome.Height / 2 - UnAuthorizedText1.Height /2
+        ZIndex: =2
+
