@@ -1,6 +1,6 @@
 # STSFT Pharmacy automation
 
-Start with [HANDOVER.md](HANDOVER.md).
+Start with [MAINTENANCE.md](MAINTENANCE.md).
 
 **Keep this repository private.** It holds staff names and emails, and the tracker sheet password is in the scripts.
 
