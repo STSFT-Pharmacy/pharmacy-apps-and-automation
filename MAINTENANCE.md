@@ -1,7 +1,5 @@
 # STSFT Pharmacy Apps and Automation: Maintenance Guide
 
-December 2026
-
 ## 1. Overview
 
 | System | What it does | Part |
@@ -159,6 +157,22 @@ For scripts run by a flow (the rota scripts), open the flow's **run history** an
 | No rota entries found | Sheet names must start `Week ` |
 
 If the message is unclear, check what changed recently, then compare the script with the copy in `workload-tracker/scripts/`.
+
+### Older tracker (version 1.5)
+
+Version 1.5 is the earlier, **Surgery only** tracker. Version 2.0 is the one described in this guide.
+
+| | Version 1.5 | Version 2.0 |
+|---|---|---|
+| Ward sheets | SURG | COTE, EMRG, MEDS, SURG, PAED, ST |
+| Patient script | `auto_populate_v1.ts` | `auto_populate.ts` |
+| Rota scripts | Not used | `ExtractRota`, `ImportRota` |
+
+Both patient scripts have the same code. They fill any table whose name ends `_workload`, so each works with its own tracker.
+
+To use it on version 1.5: add `workload-tracker/v1.5/auto_populate_v1.ts` as below, then paste into `Import` and run it. It does not fill the `SURG_PCP_PRIORITY` table.
+
+The version 1.5 workbook is kept outside GitHub because it holds staff details.
 
 ### Add or update a script
 
